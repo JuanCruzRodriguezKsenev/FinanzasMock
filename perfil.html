@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanzIA - Mi Perfil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="globals.css">
+    <link rel="stylesheet" href="perfil.css">
+</head>
+<body>
+<div class="app-container">
+
+    <finanz-sidebar active="perfil"></finanz-sidebar>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN
+    ════════════════════════════════════════════ -->
+    <main class="main-wrapper">
+
+        <!-- Header -->
+        <header class="global-header" style="border-bottom: none; padding-bottom: 0.5rem;">
+            <div>
+                <div class="header-greeting">Mi perfil</div>
+                <div class="header-subtitle">Administra tu información personal y preferencias de cuenta.</div>
+            </div>
+        </header>
+
+        <!-- Layout 2 columnas -->
+        <div class="prf-layout">
+
+            <!-- ══════════════════════════
+                 COLUMNA IZQUIERDA
+            ═══════════════════════════ -->
+            <div class="prf-left-col">
+
+                <!-- ── Información personal ── -->
+                <div class="prf-card">
+                    <div class="prf-card-header">
+                        <div class="prf-card-title">Información personal</div>
+                        <button class="btn btn-primary">Guardar cambios</button>
+                    </div>
+
+                    <div class="prf-info-body">
+
+                        <!-- Avatar -->
+                        <div class="prf-avatar-col">
+                            <div class="prf-avatar-wrap">
+                                <div class="prf-avatar">AL</div>
+                                <button class="prf-avatar-edit-btn" aria-label="Cambiar foto">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                </button>
+                            </div>
+                            <div class="prf-avatar-hint">JPG, PNG o GIF. Máx. 2MB.</div>
+                        </div>
+
+                        <!-- Formulario -->
+                        <div class="prf-form">
+                            <!-- Nombre completo -->
+                            <div class="prf-form-row">
+                                <div class="prf-form-group">
+                                    <label class="prf-label">Nombre completo</label>
+                                    <input class="prf-input" type="text" value="Alejandro López">
+                                </div>
+                            </div>
+
+                            <!-- Correo -->
+                            <div class="prf-form-row">
+                                <div class="prf-form-group">
+                                    <label class="prf-label">Correo electrónico</label>
+                                    <input class="prf-input" type="email" value="alejandro@correo.com">
+                                </div>
+                            </div>
+
+                            <!-- Teléfono + Idioma -->
+                            <div class="prf-form-row two-col">
+                                <div class="prf-form-group">
+                                    <label class="prf-label">Teléfono</label>
+                                    <input class="prf-input" type="tel" value="+52 55 1234 5678">
+                                </div>
+                                <div class="prf-form-group">
+                                    <label class="prf-label">Idioma</label>
+                                    <select class="prf-select">
+                                        <option selected>Español</option>
+                                        <option>English</option>
+                                        <option>Português</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Moneda + Zona horaria -->
+                            <div class="prf-form-row two-col">
+                                <div class="prf-form-group">
+                                    <label class="prf-label">Moneda principal</label>
+                                    <select class="prf-select">
+                                        <option selected>Peso mexicano (MXN)</option>
+                                        <option>Dólar estadounidense (USD)</option>
+                                        <option>Euro (EUR)</option>
+                                        <option>Peso argentino (ARS)</option>
+                                    </select>
+                                </div>
+                                <div class="prf-form-group">
+                                    <label class="prf-label">Zona horaria</label>
+                                    <select class="prf-select">
+                                        <option selected>(GMT-06:00) Ciudad de México</option>
+                                        <option>(GMT-05:00) Bogotá, Lima</option>
+                                        <option>(GMT-03:00) Buenos Aires</option>
+                                        <option>(GMT+00:00) Londres</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Bio -->
+                            <div class="prf-form-row">
+                                <div class="prf-form-group">
+                                    <label class="prf-label">Bio</label>
+                                    <textarea class="prf-textarea" maxlength="200" id="bioTextarea">Apasionado por las finanzas y la tecnología. Me gusta usar los datos para tomar mejores decisiones.</textarea>
+                                    <div class="prf-char-count" id="bioCount">87/200</div>
+                                </div>
+                            </div>
+                        </div><!-- /prf-form -->
+
+                    </div><!-- /prf-info-body -->
+                </div>
+
+                <!-- ── Preferencias de la aplicación ── -->
+                <div class="prf-card">
+                    <div class="prf-card-title" style="margin-bottom: 0.25rem;">Preferencias de la aplicación</div>
+
+                    <div class="prf-pref-list">
+
+                        <!-- Tema de la aplicación -->
+                        <div class="prf-pref-row">
+                            <div class="prf-pref-icon" style="background-color:#eff6ff;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                            </div>
+                            <div class="prf-pref-body">
+                                <div class="prf-pref-label">Tema de la aplicación</div>
+                                <div class="prf-pref-desc">Elige cómo quieres ver la plataforma.</div>
+                            </div>
+                            <div class="prf-pref-control">
+                                <select class="prf-select">
+                                    <option selected>Claro</option>
+                                    <option>Oscuro</option>
+                                    <option>Sistema</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Inicio de sesión rápido (toggle) -->
+                        <div class="prf-pref-row">
+                            <div class="prf-pref-icon" style="background-color:#f0fdf4;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                            </div>
+                            <div class="prf-pref-body">
+                                <div class="prf-pref-label">Inicio de sesión rápido</div>
+                                <div class="prf-pref-desc">Mantenerme conectado en este navegador</div>
+                            </div>
+                            <label class="prf-toggle">
+                                <input type="checkbox" checked>
+                                <span class="prf-toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <!-- Vista predeterminada -->
+                        <div class="prf-pref-row">
+                            <div class="prf-pref-icon" style="background-color:#fff7ed;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-warning)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                            </div>
+                            <div class="prf-pref-body">
+                                <div class="prf-pref-label">Vista predeterminada</div>
+                                <div class="prf-pref-desc">Página que se mostrará al iniciar sesión.</div>
+                            </div>
+                            <div class="prf-pref-control">
+                                <select class="prf-select">
+                                    <option selected>Dashboard</option>
+                                    <option>Cuentas</option>
+                                    <option>Transacciones</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Formato de números -->
+                        <div class="prf-pref-row">
+                            <div class="prf-pref-icon" style="background-color:#f5f3ff;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </div>
+                            <div class="prf-pref-body">
+                                <div class="prf-pref-label">Formato de números</div>
+                                <div class="prf-pref-desc">Define cómo se mostrarán los números y cantidades.</div>
+                            </div>
+                            <div class="prf-pref-control">
+                                <select class="prf-select">
+                                    <option selected>1,234.56</option>
+                                    <option>1.234,56</option>
+                                    <option>1 234.56</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Formato de fecha -->
+                        <div class="prf-pref-row">
+                            <div class="prf-pref-icon" style="background-color:#eff6ff;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </div>
+                            <div class="prf-pref-body">
+                                <div class="prf-pref-label">Formato de fecha</div>
+                                <div class="prf-pref-desc">Elige cómo se mostrarán las fechas.</div>
+                            </div>
+                            <div class="prf-pref-control">
+                                <select class="prf-select">
+                                    <option selected>DD/MM/YYYY</option>
+                                    <option>MM/DD/YYYY</option>
+                                    <option>YYYY-MM-DD</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div><!-- /prf-left-col -->
+
+            <!-- ══════════════════════════
+                 COLUMNA DERECHA
+            ═══════════════════════════ -->
+            <div class="prf-right-col">
+
+                <!-- Cuenta y plan -->
+                <div class="prf-widget">
+                    <div class="prf-widget-title">Cuenta y plan</div>
+
+                    <div class="prf-plan-row">
+                        <span class="prf-plan-key">Plan actual</span>
+                        <span class="prf-plan-val"><span class="prf-badge-pro">Pro</span></span>
+                    </div>
+                    <div class="prf-plan-row">
+                        <span class="prf-plan-key">Próximo cobro</span>
+                        <span class="prf-plan-val">15 jun 2024</span>
+                    </div>
+                    <div class="prf-plan-row">
+                        <span class="prf-plan-key">Método de pago</span>
+                        <span class="prf-plan-val">
+                            <span class="prf-visa-logo">VISA</span>
+                            <span>•••• 4242</span>
+                        </span>
+                    </div>
+
+                    <button class="prf-manage-btn">Administrar suscripción</button>
+                </div>
+
+                <!-- Actividad de la cuenta -->
+                <div class="prf-widget">
+                    <div class="prf-widget-title">Actividad de la cuenta</div>
+
+                    <div class="prf-activity-row">
+                        <span class="prf-activity-key">Miembro desde</span>
+                        <span class="prf-activity-val">12 ene 2024</span>
+                    </div>
+                    <div class="prf-activity-row">
+                        <span class="prf-activity-key">Último acceso</span>
+                        <span class="prf-activity-val">31 may 2024, 08:30 AM</span>
+                    </div>
+                    <div class="prf-activity-row">
+                        <span class="prf-activity-key">Sesiones activas</span>
+                        <span class="prf-activity-val link">2 dispositivos</span>
+                    </div>
+
+                    <button class="prf-activity-btn">Ver actividad reciente</button>
+                </div>
+
+                <!-- Exportar mis datos -->
+                <div class="prf-widget">
+                    <div class="prf-widget-title">Exportar mis datos</div>
+                    <p class="prf-export-desc">Descarga una copia de toda tu información y datos almacenados en FinanzIA.</p>
+                    <button class="prf-export-btn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Exportar datos
+                    </button>
+                </div>
+
+            </div><!-- /prf-right-col -->
+
+        </div><!-- /prf-layout -->
+
+    </main>
+</div><!-- /app-container -->
+
+<script>
+    // Contador de caracteres del bio
+    const textarea = document.getElementById('bioTextarea');
+    const counter  = document.getElementById('bioCount');
+    if (textarea && counter) {
+        textarea.addEventListener('input', () => {
+            counter.textContent = `${textarea.value.length}/200`;
+        });
+    }
+</script>
+
+<script src="sidebar.js"></script>
+</body>
+</html>

@@ -1,0 +1,553 @@
+/* ==========================================================================
+   FinanzIA - Integraciones Module CSS
+   Dependencia: globals.css
+   ========================================================================== */
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL: contenido + sidebar derecha
+   ========================================================================== */
+.int-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.int-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.int-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ==========================================================================
+   BANNER HERO
+   ========================================================================== */
+.int-hero-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 2rem 2rem 2rem 2rem;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    overflow: hidden;
+}
+
+.int-hero-title {
+    font-size: var(--fs-lg);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+    margin-bottom: 0.6rem;
+}
+
+.int-hero-desc {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+    max-width: 480px;
+}
+
+.int-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    background-color: var(--bg-card);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-sm);
+}
+.int-hero-btn:hover {
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary);
+}
+
+/* Ilustración puzzle SVG -->  */
+.int-hero-illustration {
+    width: 200px;
+    height: 120px;
+    flex-shrink: 0;
+    position: relative;
+}
+
+/* ==========================================================================
+   SECCIÓN GENÉRICA
+   ========================================================================== */
+.int-section {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.int-section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+}
+
+.int-section-title {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+}
+
+.int-section-link {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+    white-space: nowrap;
+    margin-top: 0.1rem;
+}
+.int-section-link:hover { text-decoration: underline; }
+
+.int-section-desc {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   GRID CUENTAS BANCARIAS
+   ========================================================================== */
+.int-bank-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.int-bank-card {
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    transition: var(--transition-smooth);
+    background-color: var(--bg-card);
+}
+.int-bank-card:hover { box-shadow: var(--shadow-md); }
+
+.int-bank-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+}
+
+.int-bank-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.int-bank-name {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.int-connected-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 100px;
+    background-color: var(--color-success-light);
+    color: var(--color-success-text);
+}
+
+.int-bank-desc {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    line-height: 1.4;
+    flex: 1;
+}
+
+.int-bank-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.25rem;
+}
+
+.int-sync-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.int-sync-label {
+    font-size: 10px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.int-sync-time {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.int-settings-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    background-color: var(--bg-app);
+}
+.int-settings-btn:hover {
+    background-color: var(--border-subtle);
+    color: var(--text-main);
+}
+
+/* Tarjeta "Conectar otra cuenta" -->  */
+.int-add-bank-card {
+    border: 1.5px dashed var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    text-align: center;
+    min-height: 160px;
+    background-color: var(--bg-app);
+}
+.int-add-bank-card:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+.int-add-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    font-size: 22px;
+    background-color: var(--bg-card);
+}
+
+.int-add-label {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.int-add-sub {
+    font-size: 11px;
+    color: var(--text-light);
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   GRID OTRAS INTEGRACIONES (apps)
+   ========================================================================== */
+.int-apps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.int-app-card {
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: var(--transition-smooth);
+    background-color: var(--bg-card);
+}
+.int-app-card:hover { box-shadow: var(--shadow-md); }
+
+.int-app-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.2rem;
+}
+
+.int-app-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.int-app-name {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.int-popular-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.5rem;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 100px;
+    background-color: var(--color-purple-light);
+    color: var(--color-purple);
+    margin-left: 0.35rem;
+}
+
+.int-app-desc {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    line-height: 1.45;
+    flex: 1;
+}
+
+.int-connect-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.55rem;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--color-primary);
+    background-color: var(--bg-card);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    margin-top: 0.25rem;
+}
+.int-connect-btn:hover {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+/* ==========================================================================
+   BANNER DE SEGURIDAD
+   ========================================================================== */
+.int-security-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.int-security-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.int-security-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #eff6ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.int-security-title {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.1rem;
+}
+
+.int-security-desc {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+}
+
+.int-security-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+    white-space: nowrap;
+    cursor: pointer;
+}
+.int-security-link:hover { text-decoration: underline; }
+
+/* ==========================================================================
+   COLUMNA DERECHA: RESUMEN + ACTIVIDAD
+   ========================================================================== */
+.int-widget-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.int-widget-title {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.1rem;
+}
+
+/* Resumen de integraciones */
+.int-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.int-summary-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+.int-summary-item:last-child { border-bottom: none; }
+
+.int-summary-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.int-summary-label {
+    flex: 1;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.int-summary-value {
+    font-size: var(--fs-base);
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.int-summary-value.success { color: var(--color-success); }
+.int-summary-value.primary { color: var(--color-primary); }
+.int-summary-value.warning { color: var(--color-warning); }
+
+/* Actividad reciente */
+.int-activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.int-activity-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+.int-activity-item:last-child { border-bottom: none; }
+
+.int-activity-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 9px;
+    font-weight: 800;
+    color: white;
+    overflow: hidden;
+}
+
+.int-activity-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.int-activity-name {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.3;
+}
+
+.int-activity-time {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 2px;
+}
+
+.int-activity-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+.int-badge-exito     { background-color: var(--color-success-light); color: var(--color-success-text); }
+.int-badge-importado { background-color: #dbeafe; color: #1d4ed8; }
+
+.int-see-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+    margin-top: 1rem;
+}
+.int-see-all-link:hover { text-decoration: underline; }

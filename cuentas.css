@@ -1,0 +1,382 @@
+/* ==========================================================================
+   FinanzIA - Cuentas Module CSS
+   Dependencia: globals.css
+   ========================================================================== */
+
+/* ==========================================================================
+   LAYOUT SUPERIOR: tarjeta saldo + sub-métricas
+   ========================================================================== */
+.accounts-top-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    align-items: stretch;
+}
+
+/* Tarjeta azul oscura - Saldo Total */
+.saldo-total-card {
+    background: linear-gradient(145deg, #0a3fa8 0%, #0d2b6e 100%);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    min-height: 140px;
+}
+
+.saldo-total-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+}
+
+.saldo-total-label {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 0.01em;
+}
+
+.saldo-total-value {
+    font-size: clamp(1.6rem, 2vw, 2rem);
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+}
+
+.saldo-total-trend {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+}
+
+.saldo-total-trend span {
+    color: #4ade80;
+    font-weight: 700;
+}
+
+.saldo-sparkline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    opacity: 0.4;
+}
+
+/* Sub-métricas: grid 4 columnas */
+.sub-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.sub-metric-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sub-metric-top {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.25rem;
+}
+
+.sub-metric-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.icon-blue {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.sub-metric-label {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+.sub-metric-value {
+    font-size: var(--fs-md);
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+}
+
+.sub-metric-value.danger {
+    color: var(--color-danger);
+}
+
+.sub-metric-count {
+    font-size: var(--fs-xs);
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   CONTROLES: TABS + BÚSQUEDA + FILTROS
+   ========================================================================== */
+.accounts-controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-card);
+    margin-bottom: 0;
+}
+
+.tabs-group {
+    display: flex;
+    gap: 0;
+}
+
+.tab-item {
+    padding: 0.85rem 1.25rem;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    position: relative;
+    transition: var(--transition-smooth);
+    white-space: nowrap;
+}
+
+.tab-item:hover {
+    color: var(--text-main);
+}
+
+.tab-item.active {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.tab-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-primary);
+    border-radius: 2px 2px 0 0;
+}
+
+.controls-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.65rem;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 0.85rem;
+    color: var(--text-light);
+    pointer-events: none;
+}
+
+.search-input {
+    padding: 0.55rem 1rem 0.55rem 2.4rem;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    width: 220px;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+}
+
+.search-input::placeholder {
+    color: var(--text-light);
+}
+
+.search-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(10, 82, 245, 0.1);
+    outline: none;
+}
+
+/* ==========================================================================
+   TABLA DE CUENTAS
+   ========================================================================== */
+.table-container {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table th {
+    background-color: var(--bg-card);
+    padding: 1rem 1.5rem;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-card);
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 1.1rem 1.5rem;
+    font-size: var(--fs-sm);
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tbody tr:hover td {
+    background-color: #fafbfc;
+}
+
+/* Celda de cuenta: logo + nombre */
+.account-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.bank-logo-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.account-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.account-name {
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    color: var(--text-main);
+}
+
+.account-number {
+    font-size: 11px;
+    color: var(--text-light);
+}
+
+/* Badges de tipo */
+.type-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 100px;
+    white-space: nowrap;
+}
+
+.badge-bancaria  { background-color: #eff6ff; color: #3b82f6; }
+.badge-credito   { background-color: var(--color-purple-light); color: var(--color-purple); }
+.badge-inversion { background-color: var(--color-success-light); color: var(--color-success); }
+.badge-otro      { background-color: var(--border-subtle); color: var(--text-muted); }
+
+/* Saldos */
+.balance-positive { color: var(--color-success); font-weight: 700; }
+.balance-negative { color: var(--color-danger);  font-weight: 700; }
+
+/* Texto secundario */
+.institution-text { color: var(--text-main); font-weight: 500; }
+.currency-text    { color: var(--text-muted); font-size: var(--fs-xs); font-weight: 600; }
+.update-text      { color: var(--text-muted); font-size: var(--fs-xs); }
+
+/* Botón tres puntos */
+.action-dots-btn {
+    color: var(--text-light);
+    font-size: 16px;
+    letter-spacing: 1px;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.action-dots-btn:hover {
+    background-color: var(--border-subtle);
+    color: var(--text-main);
+}
+
+/* Fila "Agregar cuenta" */
+.add-account-row td {
+    padding: 1rem 1.5rem;
+    border-bottom: none;
+}
+
+.add-account-row:hover td {
+    background-color: #f0f5ff !important;
+    cursor: pointer;
+}
+
+.add-account-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.add-account-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px dashed var(--border-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.add-account-label {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.add-account-sublabel {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 0.1rem;
+}

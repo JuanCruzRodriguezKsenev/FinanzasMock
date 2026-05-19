@@ -1,0 +1,525 @@
+/* ==========================================================================
+   FinanzIA - Core Sistema de Diseño y Componentes Globales (globals.css)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. VARIABLES Y TOKENS DEL SISTEMA (:root)
+   ========================================================================== */
+:root {
+    /* Paleta de Colores de Marca */
+    --color-primary: #0a52f5;
+    --color-primary-light: #edf2ff;
+    --color-primary-hover: #0843c9;
+
+    /* Estados Semánticos */
+    --color-success: #10b981;
+    --color-success-light: #ecfdf5;
+    --color-success-text: #065f46;
+
+    --color-danger: #f43f5e;
+    --color-danger-light: #fff1f2;
+    --color-danger-text: #9f1239;
+
+    --color-warning: #f59e0b;
+    --color-warning-light: #fffbeb;
+    --color-warning-text: #92400e;
+
+    --color-purple: #8b5cf6;
+    --color-purple-light: #f5f3ff;
+    --color-purple-text: #6d28d9;
+
+    /* Superficies y Fondos */
+    --bg-app: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-sidebar: #ffffff;
+
+    /* Jerarquía del Texto */
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-light: #94a3b8;
+
+    /* Bordes y Separadores */
+    --border-card: #e2e8f0;
+    --border-subtle: #f1f5f9;
+
+    /* Tipografía y Escala Dinámica */
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --fs-xs: clamp(0.75rem, 0.7rem + 0.2vw, 0.85rem);
+    --fs-sm: clamp(0.85rem, 0.8rem + 0.25vw, 0.95rem);
+    --fs-base: clamp(0.95rem, 0.9rem + 0.3vw, 1.05rem);
+    --fs-md: clamp(1.15rem, 1.1rem + 0.4vw, 1.35rem);
+    --fs-lg: clamp(1.4rem, 1.3rem + 0.5vw, 1.65rem);
+    --fs-xl: clamp(1.75rem, 1.6rem + 0.7vw, 2.25rem);
+
+    /* Radios y Sombras */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+
+    --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.03), 0 1px 3px 0 rgba(0,0,0,0.02);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.04);
+    --shadow-lg: 0 10px 24px -4px rgba(0,0,0,0.10), 0 4px 8px -2px rgba(0,0,0,0.06);
+
+    /* Dimensiones Estructurales */
+    --sidebar-width: clamp(220px, 17vw, 260px);
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   2. RESET
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    color: var(--text-main);
+    background-color: var(--bg-app);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+button, input, select {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    outline: none;
+}
+
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+/* ==========================================================================
+   3. LAYOUT ESTRUCTURAL (App Shell)
+   ========================================================================== */
+.app-container {
+    display: flex;
+    width: 100vw;
+    min-height: 100vh;
+}
+
+.sidebar-wrapper {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-card);
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem 1.25rem 1.5rem;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Scrollbar personalizada para el sidebar */
+.sidebar-wrapper::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+}
+
+.sidebar-wrapper:hover::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.main-wrapper {
+    flex-grow: 1;
+    background-color: var(--bg-app);
+    padding: clamp(1.5rem, 3vw, 3rem);
+    max-width: calc(100vw - var(--sidebar-width));
+}
+
+/* ==========================================================================
+   4. SIDEBAR: MARCA
+   ========================================================================== */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 2rem;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   4b. SIDEBAR: MENÚ NAV
+   ========================================================================== */
+.sidebar-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin-bottom: auto;
+    flex-shrink: 0;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-smooth);
+    white-space: nowrap;
+}
+
+.sidebar-link svg {
+    flex-shrink: 0;
+    opacity: 0.7;
+    transition: var(--transition-smooth);
+}
+
+.sidebar-link:hover {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.sidebar-link:hover svg {
+    opacity: 1;
+}
+
+.sidebar-link.active {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.sidebar-link.active svg {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   4c. SIDEBAR: PLAN BOX
+   ========================================================================== */
+.sidebar-plan-box {
+    background-color: var(--bg-app);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+    flex-shrink: 0;
+}
+
+.plan-box-title {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--text-main);
+}
+
+.plan-box-text {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 0.85rem;
+}
+
+/* ==========================================================================
+   4d. SIDEBAR: PERFIL + DROPDOWN
+   ========================================================================== */
+.sidebar-profile-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-card);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.5rem;
+    transition: var(--transition-smooth);
+    border-top: 1px solid var(--border-card);
+    margin-top: 0;
+}
+
+.sidebar-profile:hover {
+    background-color: var(--border-subtle);
+}
+
+.profile-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+}
+
+.profile-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--border-subtle);
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+    border: 2px solid var(--border-card);
+}
+
+.profile-info {
+    min-width: 0;
+}
+
+.profile-name {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.profile-email {
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.profile-chevron {
+    color: var(--text-light);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.sidebar-profile.open .profile-chevron {
+    transform: rotate(180deg);
+}
+
+/* Dropdown del perfil */
+.profile-dropdown {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 100;
+}
+
+.profile-dropdown.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Cabecera del dropdown */
+.profile-dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1rem 0.85rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.profile-dropdown-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+    border: 2px solid var(--border-card);
+}
+
+.profile-dropdown-name {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.profile-dropdown-email {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    margin-top: 1px;
+}
+
+/* Items del dropdown */
+.profile-dropdown-menu {
+    list-style: none;
+    padding: 0.4rem 0;
+}
+
+.profile-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.profile-dropdown-item:hover {
+    background-color: var(--border-subtle);
+    color: var(--text-main);
+}
+
+.profile-dropdown-item.danger {
+    color: var(--color-danger);
+}
+
+.profile-dropdown-item.danger:hover {
+    background-color: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+.profile-dropdown-item svg {
+    flex-shrink: 0;
+    opacity: 0.7;
+}
+
+.profile-dropdown-divider {
+    height: 1px;
+    background-color: var(--border-subtle);
+    margin: 0.3rem 0;
+}
+
+/* ==========================================================================
+   5. HEADER GLOBAL
+   ========================================================================== */
+.global-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    width: 100%;
+}
+
+.header-greeting {
+    font-size: var(--fs-lg);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+    color: var(--text-main);
+}
+
+.header-subtitle {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-datepicker {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+
+.notification-btn {
+    width: 40px;
+    height: 40px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+
+.notification-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background-color: var(--color-primary);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   6. BOTONES GLOBALES
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-card);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+    background-color: var(--border-subtle);
+}
