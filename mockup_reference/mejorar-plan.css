@@ -1,0 +1,473 @@
+/* ==========================================================================
+   FinanzIA - Mejorar Plan CSS
+   Dependencia: globals.css
+   ========================================================================== */
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL
+   ========================================================================== */
+.plan-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.plan-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.plan-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ==========================================================================
+   BANNER HERO
+   ========================================================================== */
+.plan-hero-banner {
+    background: linear-gradient(135deg, #eef3ff 0%, #f5f0ff 100%);
+    border: 1px solid #dde5ff;
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.plan-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.plan-hero-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0a52f5, #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.plan-hero-title {
+    font-size: var(--fs-base);
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 0.2rem;
+}
+
+.plan-hero-desc {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.plan-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 1rem;
+    background-color: var(--color-success-light);
+    border: 1px solid #a7f3d0;
+    border-radius: 100px;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-success-text);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   TOGGLE MENSUAL / ANUAL
+   ========================================================================== */
+.plan-billing-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+.plan-billing-label {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: var(--transition-smooth);
+}
+
+.plan-billing-label.active {
+    color: var(--text-main);
+}
+
+/* Toggle pill */
+.plan-toggle-switch {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.plan-toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.plan-toggle-track {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: var(--color-primary);
+    border-radius: 100px;
+    transition: var(--transition-smooth);
+}
+
+.plan-toggle-track::before {
+    content: '';
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: var(--transition-smooth);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    transform: translateX(20px);
+}
+
+.plan-toggle-switch input:not(:checked) + .plan-toggle-track::before {
+    transform: translateX(0px);
+}
+
+.plan-savings-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    background-color: var(--color-success-light);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-success);
+}
+
+/* ==========================================================================
+   GRID DE PLANES (3 columnas)
+   ========================================================================== */
+.plan-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+/* Tarjeta base */
+.plan-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+.plan-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+/* Tarjeta Pro destacada */
+.plan-card.featured {
+    border: 2px solid var(--color-primary);
+    box-shadow: 0 8px 24px rgba(10, 82, 245, 0.12);
+    padding-top: 2.75rem;
+}
+
+.plan-card.featured:hover {
+    box-shadow: 0 12px 32px rgba(10, 82, 245, 0.18);
+    transform: translateY(-2px);
+}
+
+/* Badge "MÁS POPULAR" */
+.plan-popular-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--color-primary);
+    color: white;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.45rem 0;
+    border-radius: calc(var(--radius-md) - 2px) calc(var(--radius-md) - 2px) 0 0;
+}
+
+.plan-name {
+    font-size: var(--fs-md);
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 0.35rem;
+}
+
+.plan-name.pro { color: var(--color-primary); }
+
+.plan-tagline {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 1.25rem;
+    min-height: 2.8em;
+}
+
+.plan-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    margin-bottom: 0.3rem;
+}
+
+.plan-price {
+    font-size: clamp(1.8rem, 2.5vw, 2.25rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--text-main);
+}
+
+.plan-price-unit {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.plan-billing-note {
+    font-size: var(--fs-xs);
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    min-height: 1.4em;
+}
+
+/* Botones de plan */
+.plan-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    margin-bottom: 1.5rem;
+}
+
+.plan-btn.current {
+    background-color: var(--bg-card);
+    border: 1.5px solid var(--border-card);
+    color: var(--text-muted);
+    cursor: default;
+}
+
+.plan-btn.primary {
+    background-color: var(--color-primary);
+    border: none;
+    color: white;
+}
+.plan-btn.primary:hover { background-color: var(--color-primary-hover); }
+
+.plan-btn.outline {
+    background-color: var(--bg-card);
+    border: 1.5px solid var(--border-card);
+    color: var(--text-main);
+}
+.plan-btn.outline:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+/* Lista de features */
+.plan-features-label {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 0.85rem;
+}
+
+.plan-features-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.plan-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--fs-xs);
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.plan-feature-check {
+    color: var(--color-success);
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   BANNER GARANTÍA
+   ========================================================================== */
+.plan-guarantee-banner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.5rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.plan-guarantee-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-success-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.plan-guarantee-title {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.15rem;
+}
+
+.plan-guarantee-desc {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   COLUMNA DERECHA: POR QUÉ PRO + FAQ
+   ========================================================================== */
+.plan-widget-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.plan-widget-title {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+    margin-bottom: 1.25rem;
+}
+
+/* Beneficios */
+.plan-benefits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.plan-benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+.plan-benefit-item:last-child { border-bottom: none; }
+
+.plan-benefit-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.plan-benefit-body { min-width: 0; }
+
+.plan-benefit-title {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.2rem;
+}
+
+.plan-benefit-desc {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* FAQ */
+.plan-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.plan-faq-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.plan-faq-item:last-child { border-bottom: none; }
+.plan-faq-item:hover .plan-faq-question { color: var(--color-primary); }
+
+.plan-faq-question {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+}
+
+.plan-faq-chevron {
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.plan-faq-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+    margin-top: 1rem;
+}
+.plan-faq-link:hover { text-decoration: underline; }

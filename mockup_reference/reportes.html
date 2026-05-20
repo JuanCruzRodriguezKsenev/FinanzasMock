@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanzIA - Reportes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="globals.css">
+    <link rel="stylesheet" href="reportes.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <finanz-sidebar active="reportes"></finanz-sidebar>
+
+    <main class="main-wrapper">
+
+        <!-- Header -->
+        <header class="global-header">
+            <div>
+                <h1 class="header-greeting" style="font-size:var(--fs-xl);margin-bottom:0.25rem;">Reportes</h1>
+                <p class="header-subtitle">Analiza tu información financiera y toma mejores decisiones.</p>
+            </div>
+            <div class="header-actions">
+                <div class="header-datepicker">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                    <span>1 may 2024 – 31 may 2024</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <button class="btn btn-secondary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                    Filtros
+                </button>
+                <button class="btn btn-primary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                    Exportar
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Tabs de navegación -->
+        <div class="rep-nav-tabs">
+            <div class="rep-nav-tab active">Resumen</div>
+            <div class="rep-nav-tab">Ingresos</div>
+            <div class="rep-nav-tab">Gastos</div>
+            <div class="rep-nav-tab">Flujo de efectivo</div>
+            <div class="rep-nav-tab">Cuentas</div>
+            <div class="rep-nav-tab">Inversiones</div>
+            <div class="rep-nav-tab">Impuestos</div>
+        </div>
+
+        <!-- Métricas superiores: 5 tarjetas -->
+        <div class="rep-metrics-grid">
+
+            <div class="rep-metric-card">
+                <div class="rep-metric-label">
+                    Ingresos totales
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="rep-metric-value">$24,650.00</div>
+                <div class="rep-metric-trend up">↑ 18.6% <span>vs. 1 abr – 30 abr 2024</span></div>
+                <div class="rep-metric-icon" style="background:#ecfdf5;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+            </div>
+
+            <div class="rep-metric-card">
+                <div class="rep-metric-label">
+                    Gastos totales
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="rep-metric-value">$16,380.00</div>
+                <div class="rep-metric-trend warn">↑ 9.4% <span>vs. 1 abr – 30 abr 2024</span></div>
+                <div class="rep-metric-icon" style="background:#fff7ed;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </div>
+            </div>
+
+            <div class="rep-metric-card">
+                <div class="rep-metric-label">
+                    Ahorro neto
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="rep-metric-value">$8,270.00</div>
+                <div class="rep-metric-trend up">↑ 32.1% <span>vs. 1 abr – 30 abr 2024</span></div>
+                <div class="rep-metric-icon" style="background:#f5f3ff;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+            </div>
+
+            <div class="rep-metric-card">
+                <div class="rep-metric-label">
+                    Tasa de ahorro
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="rep-metric-value">33.5%</div>
+                <div class="rep-metric-trend up">↑ 7.2 pp <span>vs. 1 abr – 30 abr 2024</span></div>
+                <div class="rep-metric-icon" style="background:#eff6ff;">
+                    <span style="font-size:18px;font-weight:800;color:#3b82f6;">%</span>
+                </div>
+            </div>
+
+            <div class="rep-metric-card">
+                <div class="rep-metric-label">
+                    Flujo de efectivo
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="rep-metric-value">$7,890.00</div>
+                <div class="rep-metric-trend up">↑ 14.8% <span>vs. 1 abr – 30 abr 2024</span></div>
+                <div class="rep-metric-icon" style="background:#ecfdf5;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Grid principal: 3 columnas -->
+        <div class="rep-main-grid">
+
+            <!-- INGRESOS Y GASTOS -->
+            <div class="rep-widget-card">
+                <div class="rep-widget-header">
+                    <div class="rep-widget-title">
+                        Ingresos y gastos
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                    </div>
+                    <div class="rep-period-select">
+                        Mensual
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+
+                <div class="rep-ig-legend">
+                    <div class="rep-legend-item"><span class="rep-legend-dot" style="background:#10b981;"></span> Ingresos</div>
+                    <div class="rep-legend-item"><span class="rep-legend-dot" style="background:#f59e0b;"></span> Gastos</div>
+                    <div class="rep-legend-item"><span class="rep-legend-dash"></span> Ahorro neto</div>
+                </div>
+
+                <div class="rep-ig-chart-area">
+                    <svg class="rep-ig-svg" viewBox="0 0 340 180" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="rg1" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#10b981" stop-opacity="0.12"/>
+                                <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Grid lines -->
+                        <line x1="0" y1="20"  x2="340" y2="20"  stroke="#f1f5f9" stroke-width="1"/>
+                        <line x1="0" y1="60"  x2="340" y2="60"  stroke="#f1f5f9" stroke-width="1"/>
+                        <line x1="0" y1="100" x2="340" y2="100" stroke="#f1f5f9" stroke-width="1"/>
+                        <line x1="0" y1="140" x2="340" y2="140" stroke="#f1f5f9" stroke-width="1"/>
+                        <line x1="0" y1="175" x2="340" y2="175" stroke="#f1f5f9" stroke-width="1"/>
+
+                        <!-- Eje Y labels -->
+                        <text x="0" y="18"  font-size="9" fill="#94a3b8">$30k</text>
+                        <text x="0" y="58"  font-size="9" fill="#94a3b8">$20k</text>
+                        <text x="0" y="98"  font-size="9" fill="#94a3b8">$10k</text>
+                        <text x="0" y="138" font-size="9" fill="#94a3b8">$0</text>
+                        <text x="0" y="178" font-size="9" fill="#94a3b8">-$10k</text>
+
+                        <!-- Barras verdes: ingresos (Dic→May) -->
+                        <!-- Dic -->
+                        <rect x="32"  y="108" width="14" height="32"  fill="#10b981" rx="2"/>
+                        <!-- Ene -->
+                        <rect x="80"  y="90"  width="14" height="50"  fill="#10b981" rx="2"/>
+                        <!-- Feb -->
+                        <rect x="128" y="80"  width="14" height="60"  fill="#10b981" rx="2"/>
+                        <!-- Mar -->
+                        <rect x="176" y="65"  width="14" height="75"  fill="#10b981" rx="2"/>
+                        <!-- Abr -->
+                        <rect x="224" y="55"  width="14" height="85"  fill="#10b981" rx="2"/>
+                        <!-- May -->
+                        <rect x="272" y="38"  width="14" height="102" fill="#10b981" rx="2"/>
+
+                        <!-- Barras naranja: gastos -->
+                        <rect x="48"  y="118" width="14" height="22"  fill="#f59e0b" rx="2"/>
+                        <rect x="96"  y="100" width="14" height="40"  fill="#f59e0b" rx="2"/>
+                        <rect x="144" y="94"  width="14" height="46"  fill="#f59e0b" rx="2"/>
+                        <rect x="192" y="80"  width="14" height="60"  fill="#f59e0b" rx="2"/>
+                        <rect x="240" y="72"  width="14" height="68"  fill="#f59e0b" rx="2"/>
+                        <rect x="288" y="60"  width="14" height="80"  fill="#f59e0b" rx="2"/>
+
+                        <!-- Línea ahorro neto (azul punteada) -->
+                        <polyline
+                            points="39,148 87,132 135,120 183,108 231,96 279,84"
+                            fill="none"
+                            stroke="#3b82f6"
+                            stroke-width="2"
+                            stroke-dasharray="5 4"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+
+                        <!-- Puntos en línea -->
+                        <circle cx="39"  cy="148" r="4" fill="white" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="87"  cy="132" r="4" fill="white" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="135" cy="120" r="4" fill="white" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="183" cy="108" r="4" fill="white" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="231" cy="96"  r="4" fill="white" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="279" cy="84"  r="4" fill="white" stroke="#3b82f6" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <div class="rep-ig-x-axis">
+                    <span>Dic</span><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span>
+                </div>
+
+                <div class="rep-ig-tip-banner">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                    <span>Tu ahorro neto en mayo fue de <strong style="color:var(--color-primary);">$8,270.00</strong>, un 32.1% más que el mes anterior.</span>
+                    <a class="rep-widget-link" style="margin-top:0;white-space:nowrap;">Ver detalle →</a>
+                </div>
+            </div>
+
+            <!-- GASTOS POR CATEGORÍA -->
+            <div class="rep-widget-card">
+                <div class="rep-widget-header">
+                    <div class="rep-widget-title">
+                        Gastos por categoría
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                    </div>
+                    <div class="rep-dropdown-select">
+                        Porcentaje
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+
+                <div class="rep-cat-donut-row">
+                    <!-- Donut: Vivienda 28%, Alimentación 17%, Transporte 14%, Entretenimiento 11%, Servicios 10%, Salud 8%, Otros 12% -->
+                    <!-- r=60, circ=376.9 -->
+                    <!-- Vivienda:105.5, Alim:64.1, Transp:52.8, Entret:41.5, Serv:37.7, Salud:30.2, Otros:45.2 -->
+                    <div class="rep-cat-donut-wrap">
+                        <svg class="rep-cat-donut-svg" viewBox="0 0 160 160">
+                            <!-- Vivienda 28% azul -->
+                            <circle cx="80" cy="80" r="60" fill="none" stroke="#3b82f6" stroke-width="18"
+                                stroke-dasharray="105.5 271.4"
+                                stroke-dashoffset="94.2"
+                                transform="rotate(-90 80 80)"/>
+                            <!-- Alimentación 17% verde -->
+                            <circle cx="80" cy="80" r="60" fill="none" stroke="#10b981" stroke-width="18"
+                                stroke-dasharray="64.1 312.8"
+                                stroke-dashoffset="-11.3"
+                                transform="rotate(-90 80 80)"/>
+                            <!-- Transporte 14% amarillo -->
+                            <circle cx="80" cy="80" r="60" fill="none" stroke="#f59e0b" stroke-width="18"
+                                stroke-dasharray="52.8 324.1"
+                                stroke-dashoffset="-75.4"
+                                transform="rotate(-90 80 80)"/>
+                            <!-- Entretenimiento 11% rojo -->
+                            <circle cx="80" cy="80" r="60" fill="none" stroke="#f43f5e" stroke-width="18"
+                                stroke-dasharray="41.5 335.4"
+                                stroke-dashoffset="-128.2"
+                                transform="rotate(-90 80 80)"/>
+                            <!-- Servicios 10% morado -->
+                            <circle cx="80" cy="80" r="60" fill="none" stroke="#8b5cf6" stroke-width="18"
+                                stroke-dasharray="37.7 339.2"
+                                stroke-dashoffset="-169.7"
+                                transform="rotate(-90 80 80)"/>
+                            <!-- Salud 8% verde lima -->
+                            <circle cx="80" cy="80" r="60" fill="none" stroke="#34d399" stroke-width="18"
+                                stroke-dasharray="30.2 346.7"
+                                stroke-dashoffset="-207.4"
+                                transform="rotate(-90 80 80)"/>
+                            <!-- Otros 12% gris -->
+                            <circle cx="80" cy="80" r="60" fill="none" stroke="#cbd5e1" stroke-width="18"
+                                stroke-dasharray="45.2 331.7"
+                                stroke-dashoffset="-237.6"
+                                transform="rotate(-90 80 80)"/>
+                            <circle cx="80" cy="80" r="50" fill="white"/>
+                        </svg>
+                        <div class="rep-cat-donut-center">
+                            <span class="rep-cat-donut-value">$16,380.00</span>
+                            <span class="rep-cat-donut-label">Total</span>
+                        </div>
+                    </div>
+
+                    <div class="rep-cat-legend">
+                        <div class="rep-cat-row">
+                            <span class="rep-cat-dot" style="background:#3b82f6;"></span>
+                            <span class="rep-cat-name">Vivienda</span>
+                            <span class="rep-cat-pct">28%</span>
+                            <span class="rep-cat-val">$4,598.40</span>
+                        </div>
+                        <div class="rep-cat-row">
+                            <span class="rep-cat-dot" style="background:#10b981;"></span>
+                            <span class="rep-cat-name">Alimentación</span>
+                            <span class="rep-cat-pct">17%</span>
+                            <span class="rep-cat-val">$2,784.60</span>
+                        </div>
+                        <div class="rep-cat-row">
+                            <span class="rep-cat-dot" style="background:#f59e0b;"></span>
+                            <span class="rep-cat-name">Transporte</span>
+                            <span class="rep-cat-pct">14%</span>
+                            <span class="rep-cat-val">$2,295.20</span>
+                        </div>
+                        <div class="rep-cat-row">
+                            <span class="rep-cat-dot" style="background:#f43f5e;"></span>
+                            <span class="rep-cat-name">Entretenimiento</span>
+                            <span class="rep-cat-pct">11%</span>
+                            <span class="rep-cat-val">$1,802.80</span>
+                        </div>
+                        <div class="rep-cat-row">
+                            <span class="rep-cat-dot" style="background:#8b5cf6;"></span>
+                            <span class="rep-cat-name">Servicios</span>
+                            <span class="rep-cat-pct">10%</span>
+                            <span class="rep-cat-val">$1,638.00</span>
+                        </div>
+                        <div class="rep-cat-row">
+                            <span class="rep-cat-dot" style="background:#34d399;"></span>
+                            <span class="rep-cat-name">Salud</span>
+                            <span class="rep-cat-pct">8%</span>
+                            <span class="rep-cat-val">$1,310.40</span>
+                        </div>
+                        <div class="rep-cat-row">
+                            <span class="rep-cat-dot" style="background:#cbd5e1;"></span>
+                            <span class="rep-cat-name">Otros</span>
+                            <span class="rep-cat-pct">12%</span>
+                            <span class="rep-cat-val">$1,950.60</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a class="rep-widget-link">
+                    Ver todas las categorías →
+                </a>
+            </div>
+
+            <!-- FLUJO DE EFECTIVO (waterfall) -->
+            <div class="rep-widget-card">
+                <div class="rep-widget-header">
+                    <div class="rep-widget-title">
+                        Flujo de efectivo
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                    </div>
+                    <div class="rep-period-select">
+                        Mensual
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+
+                <div class="rep-wf-chart-area">
+                    <svg class="rep-wf-svg" viewBox="0 0 340 200" preserveAspectRatio="none">
+                        <!-- Grid lines -->
+                        <line x1="0" y1="10"  x2="340" y2="10"  stroke="#f1f5f9" stroke-width="1"/>
+                        <line x1="0" y1="50"  x2="340" y2="50"  stroke="#f1f5f9" stroke-width="1"/>
+                        <line x1="0" y1="100" x2="340" y2="100" stroke="#f1f5f9" stroke-width="1"/>
+                        <line x1="0" y1="150" x2="340" y2="150" stroke="#f1f5f9" stroke-width="1"/>
+                        <line x1="0" y1="190" x2="340" y2="190" stroke="#f1f5f9" stroke-width="1"/>
+
+                        <!-- Eje Y labels -->
+                        <text x="0" y="9"   font-size="9" fill="#94a3b8">$20k</text>
+                        <text x="0" y="49"  font-size="9" fill="#94a3b8">$15k</text>
+                        <text x="0" y="99"  font-size="9" fill="#94a3b8">$10k</text>
+                        <text x="0" y="149" font-size="9" fill="#94a3b8">$5k</text>
+                        <text x="0" y="189" font-size="9" fill="#94a3b8">$0</text>
+
+                        <!-- Saldo inicial: verde $24,650 -->
+                        <rect x="20"  y="12"  width="44" height="178" fill="#10b981" rx="3"/>
+                        <!-- Label encima -->
+                        <text x="42"  y="9"   font-size="9" fill="#10b981" text-anchor="middle" font-weight="700">$24,650</text>
+
+                        <!-- Gastos: rojo $16,380 (flotante desde arriba) -->
+                        <rect x="80"  y="12"  width="44" height="130" fill="#f43f5e" rx="3"/>
+                        <text x="102" y="9"   font-size="9" fill="#f43f5e" text-anchor="middle" font-weight="700">$16,380</text>
+
+                        <!-- Ingresos por dividendos: verde claro $1,280 (pequeño, flotante) -->
+                        <rect x="140" y="148" width="44" height="10"  fill="#10b981" rx="2"/>
+                        <text x="162" y="145" font-size="9" fill="#10b981" text-anchor="middle" font-weight="700">$1,280</text>
+
+                        <!-- Otros ingresos: verde claro $1,950 -->
+                        <rect x="200" y="135" width="44" height="15"  fill="#10b981" rx="2"/>
+                        <text x="222" y="132" font-size="9" fill="#10b981" text-anchor="middle" font-weight="700">$1,950</text>
+
+                        <!-- Saldo final: azul $7,890 -->
+                        <rect x="260" y="128" width="44" height="62"  fill="#3b82f6" rx="3"/>
+                        <text x="282" y="125" font-size="9" fill="#3b82f6" text-anchor="middle" font-weight="700">$7,890</text>
+
+                        <!-- Línea base -->
+                        <line x1="18" y1="190" x2="322" y2="190" stroke="#e2e8f0" stroke-width="1.5"/>
+                    </svg>
+                </div>
+
+                <div class="rep-wf-x-axis">
+                    <span>Saldo inicial<br>inicial</span>
+                    <span>Gastos</span>
+                    <span>Ingresos<br>por dividendos</span>
+                    <span>Otros<br>ingresos</span>
+                    <span>Saldo final</span>
+                </div>
+
+                <a class="rep-widget-link">
+                    Ver flujo de efectivo detallado →
+                </a>
+            </div>
+
+        </div>
+        <!-- fin rep-main-grid -->
+
+        <!-- Grid inferior: 3 columnas -->
+        <div class="rep-bottom-grid">
+
+            <!-- RESUMEN POR CUENTA -->
+            <div class="rep-widget-card">
+                <div class="rep-widget-header">
+                    <div class="rep-widget-title">
+                        Resumen por cuenta
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                    </div>
+                </div>
+
+                <table class="rep-account-table">
+                    <thead>
+                        <tr>
+                            <th>Cuenta</th>
+                            <th style="text-align:right;">Ingresos</th>
+                            <th style="text-align:right;">Gastos</th>
+                            <th style="text-align:right;">Neto</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="rep-acc-cell">
+                                    <div class="rep-acc-icon" style="background:#004481;">
+                                        <span style="color:white;font-size:8px;font-weight:800;">BBVA</span>
+                                    </div>
+                                    <span class="rep-acc-name">Cuenta Corriente</span>
+                                </div>
+                            </td>
+                            <td class="rep-acc-value">$14,250.00</td>
+                            <td class="rep-acc-value">$8,450.00</td>
+                            <td class="rep-acc-net-pos">$5,800.00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="rep-acc-cell">
+                                    <div class="rep-acc-icon" style="background:#eb5757;">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                                    </div>
+                                    <span class="rep-acc-name">Tarjeta de Crédito</span>
+                                </div>
+                            </td>
+                            <td class="rep-acc-value">$0.00</td>
+                            <td class="rep-acc-value">$3,250.00</td>
+                            <td class="rep-acc-net-neg">-$3,250.00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="rep-acc-cell">
+                                    <div class="rep-acc-icon" style="background:#e63946;">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                    </div>
+                                    <span class="rep-acc-name">Cuenta de Ahorros</span>
+                                </div>
+                            </td>
+                            <td class="rep-acc-value">$6,800.00</td>
+                            <td class="rep-acc-value">$1,480.00</td>
+                            <td class="rep-acc-net-pos">$5,320.00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="rep-acc-cell">
+                                    <div class="rep-acc-icon" style="background:#1db954;">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>
+                                    </div>
+                                    <span class="rep-acc-name">Inversiones</span>
+                                </div>
+                            </td>
+                            <td class="rep-acc-value">$1,600.00</td>
+                            <td class="rep-acc-value">$0.00</td>
+                            <td class="rep-acc-net-pos">$1,600.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <a class="rep-widget-link">
+                    Ver reporte por cuentas →
+                </a>
+            </div>
+
+            <!-- TOP GASTOS -->
+            <div class="rep-widget-card">
+                <div class="rep-widget-header">
+                    <div class="rep-widget-title">
+                        Top gastos
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                    </div>
+                    <div class="rep-dropdown-select">
+                        Por monto
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+
+                <div class="rep-top-list">
+                    <div class="rep-top-item">
+                        <div class="rep-top-icon" style="background:#eff6ff;">🏠</div>
+                        <span class="rep-top-name">Renta / Hipoteca</span>
+                        <div class="rep-top-bar-wrap">
+                            <div class="rep-top-track"><div class="rep-top-fill" style="width:100%;background:#f59e0b;"></div></div>
+                            <span class="rep-top-pct">18%</span>
+                        </div>
+                        <span class="rep-top-val">$2,950.00</span>
+                    </div>
+                    <div class="rep-top-item">
+                        <div class="rep-top-icon" style="background:#ecfdf5;">🛒</div>
+                        <span class="rep-top-name">Supermercado</span>
+                        <div class="rep-top-bar-wrap">
+                            <div class="rep-top-track"><div class="rep-top-fill" style="width:61%;background:#f59e0b;"></div></div>
+                            <span class="rep-top-pct">11%</span>
+                        </div>
+                        <span class="rep-top-val">$1,850.00</span>
+                    </div>
+                    <div class="rep-top-item">
+                        <div class="rep-top-icon" style="background:#fff1f2;">🍽️</div>
+                        <span class="rep-top-name">Restaurantes</span>
+                        <div class="rep-top-bar-wrap">
+                            <div class="rep-top-track"><div class="rep-top-fill" style="width:50%;background:#f59e0b;"></div></div>
+                            <span class="rep-top-pct">9%</span>
+                        </div>
+                        <span class="rep-top-val">$1,430.00</span>
+                    </div>
+                    <div class="rep-top-item">
+                        <div class="rep-top-icon" style="background:#fef3c7;">🚗</div>
+                        <span class="rep-top-name">Transporte</span>
+                        <div class="rep-top-bar-wrap">
+                            <div class="rep-top-track"><div class="rep-top-fill" style="width:44%;background:#f59e0b;"></div></div>
+                            <span class="rep-top-pct">8%</span>
+                        </div>
+                        <span class="rep-top-val">$1,250.00</span>
+                    </div>
+                    <div class="rep-top-item">
+                        <div class="rep-top-icon" style="background:#f5f3ff;">⚡</div>
+                        <span class="rep-top-name">Servicios públicos</span>
+                        <div class="rep-top-bar-wrap">
+                            <div class="rep-top-track"><div class="rep-top-fill" style="width:33%;background:#f59e0b;"></div></div>
+                            <span class="rep-top-pct">6%</span>
+                        </div>
+                        <span class="rep-top-val">$980.00</span>
+                    </div>
+                </div>
+
+                <a class="rep-widget-link">
+                    Ver todos los gastos →
+                </a>
+            </div>
+
+            <!-- REPORTES GUARDADOS -->
+            <div class="rep-widget-card">
+                <div class="rep-widget-header">
+                    <div class="rep-widget-title">
+                        Reportes guardados
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                    </div>
+                </div>
+
+                <div class="rep-saved-list">
+                    <div class="rep-saved-item">
+                        <div class="rep-saved-icon" style="background:#eff6ff;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><rect x="3" y="14" width="3" height="6" rx="1"/><rect x="9" y="9" width="3" height="11" rx="1"/><rect x="15" y="4" width="3" height="16" rx="1"/></svg>
+                        </div>
+                        <div class="rep-saved-body">
+                            <div class="rep-saved-name">Resumen mensual - Mayo 2024</div>
+                            <div class="rep-saved-sub">Generado el 1 jun 2024</div>
+                        </div>
+                        <span class="rep-saved-dots">•••</span>
+                    </div>
+                    <div class="rep-saved-item">
+                        <div class="rep-saved-icon" style="background:#ecfdf5;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                        </div>
+                        <div class="rep-saved-body">
+                            <div class="rep-saved-name">Análisis de gastos por categoría</div>
+                            <div class="rep-saved-sub">Generado el 31 may 2024</div>
+                        </div>
+                        <svg class="rep-saved-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    </div>
+                    <div class="rep-saved-item">
+                        <div class="rep-saved-icon" style="background:#fffbeb;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <div class="rep-saved-body">
+                            <div class="rep-saved-name">Flujo de efectivo - Q2 2024</div>
+                            <div class="rep-saved-sub">Generado el 30 may 2024</div>
+                        </div>
+                        <svg class="rep-saved-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    </div>
+                    <div class="rep-saved-item">
+                        <div class="rep-saved-icon" style="background:#f5f3ff;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                        </div>
+                        <div class="rep-saved-body">
+                            <div class="rep-saved-name">Rendimiento de inversiones</div>
+                            <div class="rep-saved-sub">Generado el 28 may 2024</div>
+                        </div>
+                        <svg class="rep-saved-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    </div>
+                </div>
+
+                <a class="rep-widget-link">
+                    Ver todos los reportes guardados →
+                </a>
+            </div>
+
+        </div>
+        <!-- fin rep-bottom-grid -->
+
+        <!-- Banner inferior -->
+        <div class="rep-tip-banner">
+            <div class="rep-tip-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                <span>¿Necesitas un reporte personalizado? Crea reportes a la medida o programa envíos automáticos.</span>
+            </div>
+            <a class="rep-tip-link">
+                Crear reporte personalizado →
+            </a>
+        </div>
+
+    </main>
+</div>
+
+<script src="sidebar.js"></script>
+<script>
+    document.querySelectorAll('.rep-nav-tab').forEach(tab => {
+        tab.addEventListener('click', function () {
+            document.querySelectorAll('.rep-nav-tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>

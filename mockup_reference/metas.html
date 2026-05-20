@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanzIA - Metas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="globals.css">
+    <link rel="stylesheet" href="metas.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <finanz-sidebar active="metas"></finanz-sidebar>
+
+    <main class="main-wrapper">
+
+        <!-- Header -->
+        <header class="global-header">
+            <div>
+                <h1 class="header-greeting" style="font-size:var(--fs-xl);margin-bottom:0.25rem;">Metas</h1>
+                <p class="header-subtitle">Alcanza tus objetivos financieros y construye tu futuro.</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+                    Nueva meta
+                </button>
+            </div>
+        </header>
+
+        <!-- Métricas superiores: 5 tarjetas -->
+        <div class="metas-metrics-grid">
+
+            <div class="metas-metric-card">
+                <div class="metas-metric-top">
+                    <span class="metas-metric-label">Total metas</span>
+                    <div class="metas-metric-icon" style="background:#eff6ff;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                    </div>
+                </div>
+                <div class="metas-metric-value">7</div>
+                <div class="metas-metric-sub">activas</div>
+            </div>
+
+            <div class="metas-metric-card">
+                <div class="metas-metric-top">
+                    <span class="metas-metric-label">Monto objetivo total</span>
+                    <div class="metas-metric-icon" style="background:#ecfdf5;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                    </div>
+                </div>
+                <div class="metas-metric-value">$68,500.00</div>
+                <div class="metas-metric-sub">en todas tus metas</div>
+            </div>
+
+            <div class="metas-metric-card">
+                <div class="metas-metric-top">
+                    <span class="metas-metric-label">Ahorrado total</span>
+                    <div class="metas-metric-icon" style="background:#f5f3ff;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><path d="M19 7H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 3v4M8 3v4"/><circle cx="12" cy="13" r="2"/></svg>
+                    </div>
+                </div>
+                <div class="metas-metric-value">$24,350.00</div>
+                <div class="metas-metric-sub">35% del total</div>
+            </div>
+
+            <div class="metas-metric-card">
+                <div class="metas-metric-top">
+                    <span class="metas-metric-label">Completadas</span>
+                    <div class="metas-metric-icon" style="background:#ecfdf5;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                </div>
+                <div class="metas-metric-value">1</div>
+                <div class="metas-metric-sub">meta completada</div>
+            </div>
+
+            <div class="metas-metric-card">
+                <div class="metas-metric-top">
+                    <span class="metas-metric-label">Por completar</span>
+                    <div class="metas-metric-icon" style="background:#fffbeb;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                </div>
+                <div class="metas-metric-value">6</div>
+                <div class="metas-metric-sub">metas activas</div>
+            </div>
+
+        </div>
+
+        <!-- Grid principal -->
+        <div class="metas-main-grid">
+
+            <!-- ==================== PANEL IZQUIERDO ==================== -->
+            <div class="metas-list-panel">
+                <div class="metas-list-header">
+                    <div class="metas-list-title">Todas las metas</div>
+                    <div class="metas-search-row">
+                        <div class="metas-search-box">
+                            <svg class="metas-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+                            <input type="text" class="metas-search-input" placeholder="Buscar meta...">
+                        </div>
+                        <button class="metas-filter-btn">
+                            Estado: Todas
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="4" x2="20" y1="6" y2="6"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="12" x2="12" y1="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <ul class="metas-list-items">
+
+                    <!-- Viaje a Japón (ACTIVA) -->
+                    <li class="meta-list-item active" onclick="selectMeta(this)">
+                        <div class="meta-item-icon" style="background:#eff6ff;">✈️</div>
+                        <div class="meta-item-body">
+                            <div class="meta-item-top">
+                                <span class="meta-item-name">Viaje a Japón</span>
+                                <span class="meta-item-amounts">$1,450.00 / $5,000.00</span>
+                            </div>
+                            <div class="meta-item-priority">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                Meta prioritaria
+                            </div>
+                            <div class="meta-item-progress-row">
+                                <div class="meta-item-track">
+                                    <div class="meta-item-fill" style="width:29%; background:#0a52f5;"></div>
+                                </div>
+                                <span class="meta-item-pct">29%</span>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Fondo de emergencia -->
+                    <li class="meta-list-item" onclick="selectMeta(this)">
+                        <div class="meta-item-icon" style="background:#ecfdf5;">🛡️</div>
+                        <div class="meta-item-body">
+                            <div class="meta-item-top">
+                                <span class="meta-item-name">Fondo de emergencia</span>
+                                <span class="meta-item-amounts">$3,200.00 / $10,000.00</span>
+                            </div>
+                            <div class="meta-item-progress-row" style="margin-top:0.55rem;">
+                                <div class="meta-item-track">
+                                    <div class="meta-item-fill" style="width:32%; background:#10b981;"></div>
+                                </div>
+                                <span class="meta-item-pct">32%</span>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Enganche casa -->
+                    <li class="meta-list-item" onclick="selectMeta(this)">
+                        <div class="meta-item-icon" style="background:#fef3c7;">🏠</div>
+                        <div class="meta-item-body">
+                            <div class="meta-item-top">
+                                <span class="meta-item-name">Enganche casa</span>
+                                <span class="meta-item-amounts">$12,000.00 / $25,000.00</span>
+                            </div>
+                            <div class="meta-item-progress-row" style="margin-top:0.55rem;">
+                                <div class="meta-item-track">
+                                    <div class="meta-item-fill" style="width:48%; background:#8b5cf6;"></div>
+                                </div>
+                                <span class="meta-item-pct">48%</span>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Nueva laptop -->
+                    <li class="meta-list-item" onclick="selectMeta(this)">
+                        <div class="meta-item-icon" style="background:#fff1f2;">💻</div>
+                        <div class="meta-item-body">
+                            <div class="meta-item-top">
+                                <span class="meta-item-name">Nueva laptop</span>
+                                <span class="meta-item-amounts">$850.00 / $1,200.00</span>
+                            </div>
+                            <div class="meta-item-progress-row" style="margin-top:0.55rem;">
+                                <div class="meta-item-track">
+                                    <div class="meta-item-fill" style="width:71%; background:#f59e0b;"></div>
+                                </div>
+                                <span class="meta-item-pct">71%</span>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Educación -->
+                    <li class="meta-list-item" onclick="selectMeta(this)">
+                        <div class="meta-item-icon" style="background:#ecfdf5;">🎓</div>
+                        <div class="meta-item-body">
+                            <div class="meta-item-top">
+                                <span class="meta-item-name">Educación</span>
+                                <span class="meta-item-amounts">$2,300.00 / $8,000.00</span>
+                            </div>
+                            <div class="meta-item-progress-row" style="margin-top:0.55rem;">
+                                <div class="meta-item-track">
+                                    <div class="meta-item-fill" style="width:29%; background:#10b981;"></div>
+                                </div>
+                                <span class="meta-item-pct">29%</span>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Retiro -->
+                    <li class="meta-list-item" onclick="selectMeta(this)">
+                        <div class="meta-item-icon" style="background:#fff1f2;">🌴</div>
+                        <div class="meta-item-body">
+                            <div class="meta-item-top">
+                                <span class="meta-item-name">Retiro</span>
+                                <span class="meta-item-amounts">$4,400.00 / $15,000.00</span>
+                            </div>
+                            <div class="meta-item-progress-row" style="margin-top:0.55rem;">
+                                <div class="meta-item-track">
+                                    <div class="meta-item-fill" style="width:29%; background:#f43f5e;"></div>
+                                </div>
+                                <span class="meta-item-pct">29%</span>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Auto nuevo -->
+                    <li class="meta-list-item" onclick="selectMeta(this)">
+                        <div class="meta-item-icon" style="background:#eff6ff;">🚗</div>
+                        <div class="meta-item-body">
+                            <div class="meta-item-top">
+                                <span class="meta-item-name">Auto nuevo</span>
+                                <span class="meta-item-amounts">$0.00 / $4,300.00</span>
+                            </div>
+                            <div class="meta-item-progress-row" style="margin-top:0.55rem;">
+                                <div class="meta-item-track">
+                                    <div class="meta-item-fill" style="width:0%; background:#0a52f5;"></div>
+                                </div>
+                                <span class="meta-item-pct">0%</span>
+                            </div>
+                        </div>
+                    </li>
+
+                </ul>
+
+                <div class="add-meta-row">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+                    Nueva meta
+                </div>
+            </div>
+
+            <!-- ==================== PANEL DERECHO ==================== -->
+            <div class="meta-detail-panel">
+
+                <!-- Tarjeta detalle principal -->
+                <div class="meta-detail-card">
+                    <div class="meta-detail-header">
+                        <div class="meta-detail-title-group">
+                            <div class="meta-detail-icon" style="background:#eff6ff;">✈️</div>
+                            <div class="meta-detail-text">
+                                <h2>Viaje a Japón</h2>
+                                <p>Viaje a Japón durante 2 semanas para conocer Tokio, Kioto y Osaka.</p>
+                                <div>
+                                    <span class="meta-priority-badge">
+                                        <svg width="11" height="11" viewBox="0 0 24 24" fill="#0a52f5" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                        Meta prioritaria
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="meta-detail-actions">
+                            <button class="btn-edit-meta">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                Editar meta
+                            </button>
+                            <button class="btn-dots-meta">•••</button>
+                        </div>
+                    </div>
+
+                    <!-- Donut + stats -->
+                    <div class="meta-detail-body">
+                        <div class="meta-stat-group">
+                            <span class="meta-stat-label">Ahorrado</span>
+                            <span class="meta-stat-value">$1,450.00</span>
+                        </div>
+
+                        <div class="meta-donut-wrap">
+                            <svg class="meta-donut-svg" viewBox="0 0 120 120">
+                                <!-- Fondo del donut -->
+                                <circle cx="60" cy="60" r="48" fill="none" stroke="#f1f5f9" stroke-width="12"/>
+                                <!-- Progreso 29% = 0.29 * 2 * PI * 48 ≈ 87.4; circunferencia completa ≈ 301.6 -->
+                                <circle cx="60" cy="60" r="48" fill="none" stroke="#0a52f5" stroke-width="12"
+                                    stroke-dasharray="87.4 214.2"
+                                    stroke-dashoffset="75.4"
+                                    stroke-linecap="round"
+                                    transform="rotate(-90 60 60)"/>
+                            </svg>
+                            <div class="meta-donut-center">
+                                <span class="meta-donut-pct">29%</span>
+                                <span class="meta-donut-label">Completado</span>
+                            </div>
+                        </div>
+
+                        <div class="meta-stat-group" style="align-items:flex-end;">
+                            <span class="meta-stat-label">Faltante</span>
+                            <span class="meta-stat-value neutral">$3,550.00</span>
+                        </div>
+                    </div>
+
+                    <!-- 4 info-items -->
+                    <div class="meta-info-grid">
+                        <div class="meta-info-item">
+                            <span class="meta-info-label">Monto objetivo</span>
+                            <span class="meta-info-value">$5,000.00</span>
+                        </div>
+                        <div class="meta-info-item">
+                            <span class="meta-info-label">Fecha objetivo</span>
+                            <span class="meta-info-value">31 dic 2025</span>
+                        </div>
+                        <div class="meta-info-item">
+                            <span class="meta-info-label">Ahorro mensual</span>
+                            <span class="meta-info-value">$300.00</span>
+                        </div>
+                        <div class="meta-info-item">
+                            <span class="meta-info-label">Creada el</span>
+                            <span class="meta-info-value">15 abr 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta gráfico de progreso -->
+                <div class="meta-chart-card">
+                    <div class="meta-chart-header">
+                        <span class="meta-chart-title">Progreso de ahorro</span>
+                        <div style="display:flex;align-items:center;gap:1.5rem;">
+                            <div class="meta-chart-legend">
+                                <div class="meta-chart-legend-item">
+                                    <span class="legend-dot-solid"></span>
+                                    Ahorrado
+                                </div>
+                                <div class="meta-chart-legend-item">
+                                    <span class="legend-dot-dashed"></span>
+                                    Proyección
+                                </div>
+                            </div>
+                            <div class="meta-period-select">
+                                Este año
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meta-chart-area">
+                        <svg class="meta-chart-svg" viewBox="0 0 700 180" preserveAspectRatio="none">
+                            <!-- Grid lines horizontales -->
+                            <line x1="0" y1="0"   x2="700" y2="0"   stroke="#f1f5f9" stroke-width="1"/>
+                            <line x1="0" y1="36"  x2="700" y2="36"  stroke="#f1f5f9" stroke-width="1"/>
+                            <line x1="0" y1="72"  x2="700" y2="72"  stroke="#f1f5f9" stroke-width="1"/>
+                            <line x1="0" y1="108" x2="700" y2="108" stroke="#f1f5f9" stroke-width="1"/>
+                            <line x1="0" y1="144" x2="700" y2="144" stroke="#f1f5f9" stroke-width="1"/>
+                            <line x1="0" y1="180" x2="700" y2="180" stroke="#f1f5f9" stroke-width="1"/>
+
+                            <!-- Área bajo curva real (azul) -->
+                            <defs>
+                                <linearGradient id="blueGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#0a52f5" stop-opacity="0.12"/>
+                                    <stop offset="100%" stop-color="#0a52f5" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M0,170 L58,162 L116,148 L174,132 L232,118 L290,105 L348,95 L348,180 L0,180 Z"
+                                fill="url(#blueGrad)"/>
+
+                            <!-- Línea sólida: ahorrado (Ene→Jul) -->
+                            <polyline
+                                points="0,170 58,162 116,148 174,132 232,118 290,105 348,95"
+                                fill="none"
+                                stroke="#0a52f5"
+                                stroke-width="2.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"/>
+
+                            <!-- Puntos en línea real -->
+                            <circle cx="0"   cy="170" r="4.5" fill="white" stroke="#0a52f5" stroke-width="2"/>
+                            <circle cx="58"  cy="162" r="4.5" fill="white" stroke="#0a52f5" stroke-width="2"/>
+                            <circle cx="116" cy="148" r="4.5" fill="white" stroke="#0a52f5" stroke-width="2"/>
+                            <circle cx="174" cy="132" r="4.5" fill="white" stroke="#0a52f5" stroke-width="2"/>
+                            <circle cx="232" cy="118" r="4.5" fill="white" stroke="#0a52f5" stroke-width="2"/>
+                            <circle cx="290" cy="105" r="4.5" fill="white" stroke="#0a52f5" stroke-width="2"/>
+                            <circle cx="348" cy="95"  r="4.5" fill="white" stroke="#0a52f5" stroke-width="2"/>
+
+                            <!-- Línea punteada: proyección (Jul→Dic) -->
+                            <polyline
+                                points="348,95 406,82 464,68 522,52 580,36 638,20 700,4"
+                                fill="none"
+                                stroke="#94a3b8"
+                                stroke-width="2"
+                                stroke-dasharray="6 5"
+                                stroke-linecap="round"/>
+                        </svg>
+
+                        <!-- Labels eje Y -->
+                        <div style="position:absolute;left:-2px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:var(--text-light);font-weight:500;pointer-events:none;">
+                            <span>$5k</span><span>$4k</span><span>$3k</span><span>$2k</span><span>$1k</span><span>$0</span>
+                        </div>
+                    </div>
+
+                    <div class="meta-chart-x-axis" style="padding-left:14px;">
+                        <span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span>
+                        <span>May</span><span>Jun</span><span>Jul</span><span>Ago</span>
+                        <span>Sep</span><span>Oct</span><span>Nov</span>
+                    </div>
+                </div>
+
+                <!-- Grid inferior: actividad + consejos -->
+                <div class="meta-bottom-grid">
+
+                    <!-- Actividad reciente -->
+                    <div class="meta-bottom-card">
+                        <div class="meta-bottom-header">
+                            <span class="meta-bottom-title">Actividad reciente</span>
+                        </div>
+                        <div class="meta-activity-list">
+                            <div class="meta-activity-item">
+                                <div class="meta-activity-icon" style="background:#ecfdf5;">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                                </div>
+                                <div class="meta-activity-body">
+                                    <div class="meta-activity-name">Transferencia desde Cuenta Corriente</div>
+                                    <div class="meta-activity-sub">31 may 2024</div>
+                                </div>
+                                <div style="text-align:right;">
+                                    <div class="meta-activity-amount">+$300.00</div>
+                                </div>
+                            </div>
+                            <div class="meta-activity-item">
+                                <div class="meta-activity-icon" style="background:#ecfdf5;">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                                </div>
+                                <div class="meta-activity-body">
+                                    <div class="meta-activity-name">Transferencia desde Cuenta Corriente</div>
+                                    <div class="meta-activity-sub">30 abr 2024</div>
+                                </div>
+                                <div style="text-align:right;">
+                                    <div class="meta-activity-amount">+$300.00</div>
+                                </div>
+                            </div>
+                            <div class="meta-activity-item">
+                                <div class="meta-activity-icon" style="background:#eff6ff;">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                </div>
+                                <div class="meta-activity-body">
+                                    <div class="meta-activity-name">Ajuste de meta</div>
+                                    <div class="meta-activity-sub">Meta actualizada a $5,000.00</div>
+                                </div>
+                                <div style="text-align:right;">
+                                    <div style="font-size:11px;color:var(--text-light);">15 abr 2024</div>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="meta-see-all">Ver toda la actividad</a>
+                    </div>
+
+                    <!-- Consejos -->
+                    <div class="meta-bottom-card">
+                        <div class="meta-bottom-header">
+                            <span class="meta-bottom-title">Consejos para alcanzar tu meta</span>
+                        </div>
+                        <div class="meta-tips-list">
+                            <div class="meta-tip-item">
+                                <div class="meta-tip-icon" style="background:#ecfdf5;">🎯</div>
+                                <p class="meta-tip-text">Estás ahorrando $50.00 más que tu objetivo mensual. ¡Sigue así!</p>
+                            </div>
+                            <div class="meta-tip-item">
+                                <div class="meta-tip-icon" style="background:#fffbeb;">💡</div>
+                                <p class="meta-tip-text">Considera aumentar tu ahorro mensual a $350.00 para alcanzarla antes.</p>
+                            </div>
+                            <div class="meta-tip-item">
+                                <div class="meta-tip-icon" style="background:#fff1f2;">📊</div>
+                                <p class="meta-tip-text">Revisa tus gastos en la categoría Entretenimiento para ahorrar más.</p>
+                            </div>
+                        </div>
+                        <a class="meta-see-all">Ver más consejos</a>
+                    </div>
+
+                </div>
+            </div>
+            <!-- fin panel derecho -->
+
+        </div>
+        <!-- fin metas-main-grid -->
+
+    </main>
+</div>
+
+<script src="sidebar.js"></script>
+<script>
+    function selectMeta(el) {
+        document.querySelectorAll('.meta-list-item').forEach(item => item.classList.remove('active'));
+        el.classList.add('active');
+    }
+</script>
+</body>
+</html>

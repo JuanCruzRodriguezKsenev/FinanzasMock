@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanzIA - Facturación</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="globals.css">
+    <link rel="stylesheet" href="facturacion.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <finanz-sidebar active="facturacion"></finanz-sidebar>
+
+    <main class="main-wrapper">
+
+        <!-- Header -->
+        <header class="global-header">
+            <div>
+                <h1 class="header-greeting" style="font-size:var(--fs-xl);margin-bottom:0.25rem;">Facturación</h1>
+                <p class="header-subtitle">Gestiona tus facturas, clientes y cobros de manera eficiente.</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                    Exportar
+                </button>
+                <button class="btn btn-primary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+                    Nueva factura
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Métricas superiores -->
+        <div class="fac-metrics-grid">
+
+            <!-- Ingresos facturados -->
+            <div class="fac-metric-card">
+                <div class="fac-metric-label">
+                    Ingresos facturados
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="fac-metric-value">$24,650.00</div>
+                <div class="fac-metric-trend up">↑ 18.6% <span>vs. abr 2024</span></div>
+                <svg class="fac-metric-sparkline" viewBox="0 0 110 48" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="fg1" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.15"/>
+                            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M0,38 Q28,28 55,18 T110,4 L110,48 L0,48 Z" fill="url(#fg1)"/>
+                    <path d="M0,38 Q28,28 55,18 T110,4" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- Cobrado -->
+            <div class="fac-metric-card">
+                <div class="fac-metric-label">
+                    Cobrado
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="fac-metric-value">$21,350.00</div>
+                <div class="fac-metric-trend up">↑ 15.2% <span>vs. abr 2024</span></div>
+                <svg class="fac-metric-sparkline" viewBox="0 0 110 48" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="fg2" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.15"/>
+                            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M0,36 Q30,24 60,14 T110,4 L110,48 L0,48 Z" fill="url(#fg2)"/>
+                    <path d="M0,36 Q30,24 60,14 T110,4" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- Pendiente de cobro -->
+            <div class="fac-metric-card">
+                <div class="fac-metric-label">
+                    Pendiente de cobro
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="fac-metric-value">$3,300.00</div>
+                <div class="fac-metric-trend warn">↑ 5.8% <span>vs. abr 2024</span></div>
+                <div class="fac-metric-icon" style="background:#fffbeb;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+            </div>
+
+            <!-- Facturas emitidas -->
+            <div class="fac-metric-card">
+                <div class="fac-metric-label">
+                    Facturas emitidas
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="fac-metric-value">28</div>
+                <div class="fac-metric-trend up">↑ 7 <span>vs. abr 2024</span></div>
+                <div class="fac-metric-icon" style="background:#eff6ff;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Grid principal -->
+        <div class="fac-main-grid">
+
+            <!-- ==================== COLUMNA IZQUIERDA ==================== -->
+            <div class="fac-left-col">
+
+                <!-- Gráfico ingresos por facturación -->
+                <div class="fac-chart-card">
+                    <div class="fac-chart-header">
+                        <div class="fac-chart-title">
+                            Ingresos por facturación
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                        </div>
+                        <div class="fac-period-select">
+                            Este año
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                    </div>
+
+                    <div class="fac-chart-legend">
+                        <div class="fac-legend-item"><span class="fac-legend-dot" style="background:#10b981;"></span> Cobrado</div>
+                        <div class="fac-legend-item"><span class="fac-legend-dot" style="background:#f59e0b;"></span> Pendiente</div>
+                        <div class="fac-legend-item"><span class="fac-legend-dash"></span> Proyectado</div>
+                    </div>
+
+                    <div class="fac-chart-wrapper">
+                        <div class="fac-y-axis">
+                            <span>$25k</span><span>$20k</span><span>$15k</span><span>$10k</span><span>$5k</span><span>$0</span>
+                        </div>
+                        <div class="fac-chart-inner">
+                            <div class="fac-grid-lines">
+                                <div class="fac-grid-line"></div><div class="fac-grid-line"></div>
+                                <div class="fac-grid-line"></div><div class="fac-grid-line"></div>
+                                <div class="fac-grid-line"></div><div class="fac-grid-line"></div>
+                            </div>
+                            <div class="fac-bars-row">
+                                <!-- Ene: cobrado 30%, pendiente 8% -->
+                                <div class="fac-bar-group">
+                                    <div class="fac-bar-stack">
+                                        <div class="fac-bar-segment pendiente" style="height:8%;"></div>
+                                        <div class="fac-bar-segment cobrado" style="height:28%; border-radius:3px 3px 0 0;"></div>
+                                    </div>
+                                </div>
+                                <!-- Feb -->
+                                <div class="fac-bar-group">
+                                    <div class="fac-bar-stack">
+                                        <div class="fac-bar-segment pendiente" style="height:10%;"></div>
+                                        <div class="fac-bar-segment cobrado" style="height:32%; border-radius:3px 3px 0 0;"></div>
+                                    </div>
+                                </div>
+                                <!-- Mar -->
+                                <div class="fac-bar-group">
+                                    <div class="fac-bar-stack">
+                                        <div class="fac-bar-segment pendiente" style="height:9%;"></div>
+                                        <div class="fac-bar-segment cobrado" style="height:35%; border-radius:3px 3px 0 0;"></div>
+                                    </div>
+                                </div>
+                                <!-- Abr -->
+                                <div class="fac-bar-group">
+                                    <div class="fac-bar-stack">
+                                        <div class="fac-bar-segment pendiente" style="height:14%;"></div>
+                                        <div class="fac-bar-segment cobrado" style="height:52%; border-radius:3px 3px 0 0;"></div>
+                                    </div>
+                                </div>
+                                <!-- May -->
+                                <div class="fac-bar-group">
+                                    <div class="fac-bar-stack">
+                                        <div class="fac-bar-segment pendiente" style="height:12%;"></div>
+                                        <div class="fac-bar-segment cobrado" style="height:60%; border-radius:3px 3px 0 0;"></div>
+                                    </div>
+                                </div>
+                                <!-- Jun -->
+                                <div class="fac-bar-group">
+                                    <div class="fac-bar-stack">
+                                        <div class="fac-bar-segment pendiente" style="height:16%;"></div>
+                                        <div class="fac-bar-segment cobrado" style="height:68%; border-radius:3px 3px 0 0;"></div>
+                                    </div>
+                                </div>
+                                <!-- Jul proyectado -->
+                                <div class="fac-bar-group">
+                                    <div class="fac-bar-stack">
+                                        <div class="fac-bar-segment proyectado" style="height:72%;"></div>
+                                    </div>
+                                </div>
+                                <!-- Ago proyectado -->
+                                <div class="fac-bar-group">
+                                    <div class="fac-bar-stack">
+                                        <div class="fac-bar-segment proyectado" style="height:76%;"></div>
+                                    </div>
+                                </div>
+                                <!-- Sep proyectado -->
+                                <div class="fac-bar-group">
+                                    <div class="fac-bar-stack">
+                                        <div class="fac-bar-segment proyectado" style="height:78%;"></div>
+                                    </div>
+                                </div>
+                                <!-- Oct proyectado -->
+                                <div class="fac-bar-group">
+                                    <div class="fac-bar-stack">
+                                        <div class="fac-bar-segment proyectado" style="height:82%;"></div>
+                                    </div>
+                                </div>
+                                <!-- Nov proyectado -->
+                                <div class="fac-bar-group">
+                                    <div class="fac-bar-stack">
+                                        <div class="fac-bar-segment proyectado" style="height:84%;"></div>
+                                    </div>
+                                </div>
+                                <!-- Dic proyectado -->
+                                <div class="fac-bar-group">
+                                    <div class="fac-bar-stack">
+                                        <div class="fac-bar-segment proyectado" style="height:80%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fac-chart-x-axis">
+                        <span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span>
+                        <span>May</span><span>Jun</span><span>Jul</span><span>Ago</span>
+                        <span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span>
+                    </div>
+                </div>
+
+                <!-- Tabla todas las facturas -->
+                <div class="fac-table-card">
+                    <div class="fac-table-top">
+                        <span class="fac-table-title">Todas las facturas</span>
+                        <div class="fac-table-controls">
+                            <div class="fac-search-box">
+                                <svg class="fac-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+                                <input type="text" class="fac-search-input" placeholder="Buscar factura, cliente...">
+                            </div>
+                            <button class="fac-filter-btn">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                                Filtros
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="fac-status-tabs">
+                        <div class="fac-status-tab active">Todas</div>
+                        <div class="fac-status-tab">Borrador</div>
+                        <div class="fac-status-tab">Enviada</div>
+                        <div class="fac-status-tab">Vencida</div>
+                        <div class="fac-status-tab">Pagada</div>
+                        <div class="fac-status-tab">Anulada</div>
+                    </div>
+
+                    <table class="fac-data-table">
+                        <thead>
+                            <tr>
+                                <th>Factura</th>
+                                <th>Cliente</th>
+                                <th>
+                                    Fecha
+                                    <svg class="sort-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="8 9 12 5 16 9"/><polyline points="16 15 12 19 8 15"/></svg>
+                                </th>
+                                <th>Vencimiento</th>
+                                <th>Estado</th>
+                                <th>Monto</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fac-factura-num">F-0028</td>
+                                <td class="fac-client-name">INNOVA Soluciones</td>
+                                <td class="fac-date-cell">15 may 2024</td>
+                                <td class="fac-date-cell">20 may 2024</td>
+                                <td><span class="fac-status-badge fac-badge-vencida">Vencida</span></td>
+                                <td><span class="fac-amount-overdue">$1,250.00</span></td>
+                                <td><button class="fac-dots-btn">•••</button></td>
+                            </tr>
+                            <tr>
+                                <td class="fac-factura-num">F-0027</td>
+                                <td class="fac-client-name">TechPro México</td>
+                                <td class="fac-date-cell">14 may 2024</td>
+                                <td class="fac-date-cell">28 may 2024</td>
+                                <td><span class="fac-status-badge fac-badge-enviada">Enviada</span></td>
+                                <td><span class="fac-amount-neutral">$2,450.00</span></td>
+                                <td><button class="fac-dots-btn">•••</button></td>
+                            </tr>
+                            <tr>
+                                <td class="fac-factura-num">F-0026</td>
+                                <td class="fac-client-name">Consultoría ABC</td>
+                                <td class="fac-date-cell">10 may 2024</td>
+                                <td class="fac-date-cell">24 may 2024</td>
+                                <td><span class="fac-status-badge fac-badge-pagada">Pagada</span></td>
+                                <td><span class="fac-amount-paid">$1,850.00</span></td>
+                                <td><button class="fac-dots-btn">•••</button></td>
+                            </tr>
+                            <tr>
+                                <td class="fac-factura-num">F-0025</td>
+                                <td class="fac-client-name">Diseño Creativo S.A.</td>
+                                <td class="fac-date-cell">08 may 2024</td>
+                                <td class="fac-date-cell">25 may 2024</td>
+                                <td><span class="fac-status-badge fac-badge-enviada">Enviada</span></td>
+                                <td><span class="fac-amount-pending">$950.00</span></td>
+                                <td><button class="fac-dots-btn">•••</button></td>
+                            </tr>
+                            <tr>
+                                <td class="fac-factura-num">F-0024</td>
+                                <td class="fac-client-name">Soluciones Integrales</td>
+                                <td class="fac-date-cell">05 may 2024</td>
+                                <td class="fac-date-cell">20 may 2024</td>
+                                <td><span class="fac-status-badge fac-badge-pagada">Pagada</span></td>
+                                <td><span class="fac-amount-paid">$3,200.00</span></td>
+                                <td><button class="fac-dots-btn">•••</button></td>
+                            </tr>
+                            <tr>
+                                <td class="fac-factura-num">F-0023</td>
+                                <td class="fac-client-name">Grupo Empresarial Z</td>
+                                <td class="fac-date-cell">02 may 2024</td>
+                                <td class="fac-date-cell">16 may 2024</td>
+                                <td><span class="fac-status-badge fac-badge-pagada">Pagada</span></td>
+                                <td><span class="fac-amount-paid">$2,800.00</span></td>
+                                <td><button class="fac-dots-btn">•••</button></td>
+                            </tr>
+                            <tr>
+                                <td class="fac-factura-num">F-0022</td>
+                                <td class="fac-client-name">Marketing Digital MX</td>
+                                <td class="fac-date-cell">30 abr 2024</td>
+                                <td class="fac-date-cell">28 may 2024</td>
+                                <td><span class="fac-status-badge fac-badge-enviada">Enviada</span></td>
+                                <td><span class="fac-amount-pending">$850.00</span></td>
+                                <td><button class="fac-dots-btn">•••</button></td>
+                            </tr>
+                            <tr>
+                                <td class="fac-factura-num">F-0021</td>
+                                <td class="fac-client-name">Logística Avanzada</td>
+                                <td class="fac-date-cell">28 abr 2024</td>
+                                <td class="fac-date-cell">15 may 2024</td>
+                                <td><span class="fac-status-badge fac-badge-pagada">Pagada</span></td>
+                                <td><span class="fac-amount-paid">$1,950.00</span></td>
+                                <td><button class="fac-dots-btn">•••</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="fac-pagination">
+                        <span class="fac-pagination-info">Mostrando 1 a 8 de 28 facturas</span>
+                        <div class="fac-pagination-controls">
+                            <button class="fac-page-btn disabled">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                            </button>
+                            <button class="fac-page-btn active">1</button>
+                            <button class="fac-page-btn">2</button>
+                            <button class="fac-page-btn">3</button>
+                            <span class="fac-page-ellipsis">...</span>
+                            <button class="fac-page-btn">4</button>
+                            <button class="fac-page-btn">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- fin col izquierda -->
+
+            <!-- ==================== COLUMNA DERECHA ==================== -->
+            <div class="fac-right-col">
+
+                <!-- Resumen de pagos -->
+                <div class="fac-widget-card">
+                    <div class="fac-widget-header">
+                        <div class="fac-widget-title">
+                            Resumen de pagos
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                        </div>
+                    </div>
+
+                    <div class="fac-donut-row">
+                        <!-- Donut: Pagado 81%, Pendiente 13%, Vencido 6% -->
+                        <!-- r=44, circ=276.5 | Pagado:223.9 | Pendiente:35.9 | Vencido:16.6 -->
+                        <div class="fac-donut-wrap">
+                            <svg class="fac-donut-svg" viewBox="0 0 110 110">
+                                <!-- Pagado 81% verde -->
+                                <circle cx="55" cy="55" r="44" fill="none" stroke="#10b981" stroke-width="12"
+                                    stroke-dasharray="223.9 52.6"
+                                    stroke-dashoffset="69.1"
+                                    transform="rotate(-90 55 55)"/>
+                                <!-- Pendiente 13% naranja -->
+                                <circle cx="55" cy="55" r="44" fill="none" stroke="#f59e0b" stroke-width="12"
+                                    stroke-dasharray="35.9 240.6"
+                                    stroke-dashoffset="-154.8"
+                                    transform="rotate(-90 55 55)"/>
+                                <!-- Vencido 6% rojo -->
+                                <circle cx="55" cy="55" r="44" fill="none" stroke="#f43f5e" stroke-width="12"
+                                    stroke-dasharray="16.6 259.9"
+                                    stroke-dashoffset="-190.7"
+                                    transform="rotate(-90 55 55)"/>
+                                <circle cx="55" cy="55" r="37" fill="white"/>
+                            </svg>
+                            <div class="fac-donut-center">
+                                <span class="fac-donut-value">$21,350.00</span>
+                                <span class="fac-donut-label">Total cobrado</span>
+                            </div>
+                        </div>
+
+                        <div class="fac-payment-legend">
+                            <div class="fac-payment-row">
+                                <div class="fac-payment-left">
+                                    <span class="fac-payment-dot" style="background:#10b981;"></span>
+                                    Pagado
+                                </div>
+                                <div class="fac-payment-right">
+                                    <span class="fac-payment-pct">81%</span>
+                                    <span class="fac-payment-val">$21,350.00</span>
+                                </div>
+                            </div>
+                            <div class="fac-payment-row">
+                                <div class="fac-payment-left">
+                                    <span class="fac-payment-dot" style="background:#f59e0b;"></span>
+                                    Pendiente
+                                </div>
+                                <div class="fac-payment-right">
+                                    <span class="fac-payment-pct">13%</span>
+                                    <span class="fac-payment-val">$3,300.00</span>
+                                </div>
+                            </div>
+                            <div class="fac-payment-row">
+                                <div class="fac-payment-left">
+                                    <span class="fac-payment-dot" style="background:#f43f5e;"></span>
+                                    Vencido
+                                </div>
+                                <div class="fac-payment-right">
+                                    <span class="fac-payment-pct">6%</span>
+                                    <span class="fac-payment-val">$1,250.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="fac-detail-btn">Ver detalle de pagos</button>
+                </div>
+
+                <!-- Facturas pendientes -->
+                <div class="fac-widget-card">
+                    <div class="fac-widget-header">
+                        <div class="fac-widget-title">
+                            Facturas pendientes
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                        </div>
+                        <a class="fac-widget-link">Ver todas</a>
+                    </div>
+
+                    <div class="fac-pending-list">
+                        <div class="fac-pending-item">
+                            <div class="fac-client-avatar" style="background:#1d4ed8;">IN</div>
+                            <div class="fac-pending-body">
+                                <div class="fac-pending-name">INNOVA Soluciones</div>
+                                <div class="fac-pending-num">F-0028</div>
+                            </div>
+                            <div class="fac-pending-right">
+                                <div class="fac-pending-amount">$1,250.00</div>
+                                <div class="fac-pending-due">Vence: 20 may 2024</div>
+                            </div>
+                        </div>
+                        <div class="fac-pending-item">
+                            <div class="fac-client-avatar" style="background:#dc2626;">DC</div>
+                            <div class="fac-pending-body">
+                                <div class="fac-pending-name">Diseño Creativo S.A.</div>
+                                <div class="fac-pending-num">F-0025</div>
+                            </div>
+                            <div class="fac-pending-right">
+                                <div class="fac-pending-amount">$950.00</div>
+                                <div class="fac-pending-due">Vence: 25 may 2024</div>
+                            </div>
+                        </div>
+                        <div class="fac-pending-item">
+                            <div class="fac-client-avatar" style="background:#059669;">MB</div>
+                            <div class="fac-pending-body">
+                                <div class="fac-pending-name">Marketing Digital MX</div>
+                                <div class="fac-pending-num">F-0022</div>
+                            </div>
+                            <div class="fac-pending-right">
+                                <div class="fac-pending-amount">$850.00</div>
+                                <div class="fac-pending-due">Vence: 28 may 2024</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="fac-see-all-link">
+                        Ver todas las pendientes
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+
+                <!-- Acciones rápidas -->
+                <div class="fac-widget-card">
+                    <div class="fac-widget-header">
+                        <div class="fac-widget-title">Acciones rápidas</div>
+                    </div>
+
+                    <div class="fac-quick-actions">
+                        <div class="fac-quick-item">
+                            <div class="fac-quick-icon" style="background:#eff6ff;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" x2="12" y1="11" y2="17"/><line x1="9" x2="15" y1="14" y2="14"/></svg>
+                            </div>
+                            <div class="fac-quick-body">
+                                <div class="fac-quick-name">Nueva factura</div>
+                                <div class="fac-quick-sub">Crea y envía una nueva factura</div>
+                            </div>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                        </div>
+                        <div class="fac-quick-item">
+                            <div class="fac-quick-icon" style="background:#ecfdf5;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+                            </div>
+                            <div class="fac-quick-body">
+                                <div class="fac-quick-name">Nuevo cliente</div>
+                                <div class="fac-quick-sub">Agrega un nuevo cliente</div>
+                            </div>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                        </div>
+                        <div class="fac-quick-item">
+                            <div class="fac-quick-icon" style="background:#fffbeb;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                            </div>
+                            <div class="fac-quick-body">
+                                <div class="fac-quick-name">Productos y servicios</div>
+                                <div class="fac-quick-sub">Gestiona tus productos y servicios</div>
+                            </div>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                        </div>
+                        <div class="fac-quick-item">
+                            <div class="fac-quick-icon" style="background:#f5f3ff;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+                            </div>
+                            <div class="fac-quick-body">
+                                <div class="fac-quick-name">Plantillas de factura</div>
+                                <div class="fac-quick-sub">Personaliza tus plantillas</div>
+                            </div>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- fin col derecha -->
+
+        </div>
+        <!-- fin fac-main-grid -->
+
+    </main>
+</div>
+
+<script src="sidebar.js"></script>
+<script>
+    document.querySelectorAll('.fac-status-tab').forEach(tab => {
+        tab.addEventListener('click', function () {
+            document.querySelectorAll('.fac-status-tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>

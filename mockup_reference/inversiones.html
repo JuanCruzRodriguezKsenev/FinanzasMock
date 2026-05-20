@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanzIA - Inversiones</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="globals.css">
+    <link rel="stylesheet" href="inversiones.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <finanz-sidebar active="inversiones"></finanz-sidebar>
+
+    <main class="main-wrapper">
+
+        <!-- Header -->
+        <header class="global-header">
+            <div>
+                <h1 class="header-greeting" style="font-size:var(--fs-xl);margin-bottom:0.25rem;">Inversiones</h1>
+                <p class="header-subtitle">Administra y monitorea todas tus inversiones en un solo lugar.</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                    Transferir fondos
+                </button>
+                <button class="btn btn-secondary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                    Todos los portafolios
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <button class="btn btn-primary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+                    Nueva inversión
+                </button>
+            </div>
+        </header>
+
+        <!-- Métricas superiores: 5 tarjetas -->
+        <div class="inv-metrics-grid">
+
+            <!-- Valor total del portafolio -->
+            <div class="inv-metric-card">
+                <div class="inv-metric-label">
+                    Valor total del portafolio
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="inv-metric-value">$68,530.00</div>
+                <div class="inv-metric-trend">
+                    ↑ 12.45% <span>vs. abr 2024</span>
+                </div>
+                <svg class="inv-metric-sparkline" viewBox="0 0 100 48" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.18"/>
+                            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M0,40 Q25,30 50,20 T100,4 L100,48 L0,48 Z" fill="url(#sg1)"/>
+                    <path d="M0,40 Q25,30 50,20 T100,4" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- Ganancia / Pérdida -->
+            <div class="inv-metric-card">
+                <div class="inv-metric-label">
+                    Ganancia / Pérdida
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="inv-metric-value success">+$7,560.00</div>
+                <div class="inv-metric-trend">
+                    ↑ 12.45% <span>vs. abr 2024</span>
+                </div>
+                <svg class="inv-metric-sparkline" viewBox="0 0 100 48" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="sg2" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.18"/>
+                            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M0,38 Q30,22 60,16 T100,6 L100,48 L0,48 Z" fill="url(#sg2)"/>
+                    <path d="M0,38 Q30,22 60,16 T100,6" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- Rendimiento anual (YTD) -->
+            <div class="inv-metric-card">
+                <div class="inv-metric-label">
+                    Rendimiento anual (YTD)
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="inv-metric-value success">↑ 14.72%</div>
+                <div class="inv-metric-trend">+$8,782.40</div>
+                <div class="inv-metric-icon" style="background:#ecfdf5;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                </div>
+            </div>
+
+            <!-- Ingresos por dividendos -->
+            <div class="inv-metric-card">
+                <div class="inv-metric-label">
+                    Ingresos por dividendos
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="inv-metric-value">$1,280.00</div>
+                <div class="inv-metric-sub">Este año</div>
+                <div class="inv-metric-icon" style="background:#eff6ff;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+            </div>
+
+            <!-- Asignación de activos -->
+            <div class="inv-metric-card">
+                <div class="inv-metric-label">
+                    Asignación de activos
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="inv-metric-value">6</div>
+                <div class="inv-metric-sub">Clases de activos</div>
+                <div class="inv-metric-icon" style="background:#f5f3ff;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Grid principal -->
+        <div class="inv-main-grid">
+
+            <!-- ==================== COLUMNA IZQUIERDA ==================== -->
+            <div class="inv-left-col">
+
+                <!-- Gráfico evolución -->
+                <div class="inv-chart-card">
+                    <div class="inv-chart-header">
+                        <span class="inv-chart-title">Evolución del portafolio</span>
+                        <div style="display:flex;align-items:center;gap:0.75rem;">
+                            <div class="inv-period-tabs">
+                                <span class="inv-period-tab">1D</span>
+                                <span class="inv-period-tab">1S</span>
+                                <span class="inv-period-tab">1M</span>
+                                <span class="inv-period-tab active">6M</span>
+                                <span class="inv-period-tab">YTD</span>
+                                <span class="inv-period-tab">1A</span>
+                                <span class="inv-period-tab">Todo</span>
+                            </div>
+                            <div class="inv-currency-select">
+                                En pesos (MXN)
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inv-chart-area">
+                        <svg class="inv-chart-svg" viewBox="0 0 700 200" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#0a52f5" stop-opacity="0.15"/>
+                                    <stop offset="100%" stop-color="#0a52f5" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Grid lines -->
+                            <line x1="0" y1="0"   x2="700" y2="0"   stroke="#f1f5f9" stroke-width="1"/>
+                            <line x1="0" y1="40"  x2="700" y2="40"  stroke="#f1f5f9" stroke-width="1"/>
+                            <line x1="0" y1="80"  x2="700" y2="80"  stroke="#f1f5f9" stroke-width="1"/>
+                            <line x1="0" y1="120" x2="700" y2="120" stroke="#f1f5f9" stroke-width="1"/>
+                            <line x1="0" y1="160" x2="700" y2="160" stroke="#f1f5f9" stroke-width="1"/>
+                            <line x1="0" y1="200" x2="700" y2="200" stroke="#f1f5f9" stroke-width="1"/>
+                            <!-- Área relleno -->
+                            <path d="M0,168 C30,162 60,155 100,148 C140,141 160,138 200,130 C240,122 270,120 310,112 C350,104 380,96 420,88 C460,80 490,72 530,60 C560,50 590,40 630,28 C660,18 680,12 700,6 L700,200 L0,200 Z"
+                                  fill="url(#areaGrad)"/>
+                            <!-- Línea del portafolio -->
+                            <path d="M0,168 C30,162 60,155 100,148 C140,141 160,138 200,130 C240,122 270,120 310,112 C350,104 380,96 420,88 C460,80 490,72 530,60 C560,50 590,40 630,28 C660,18 680,12 700,6"
+                                  fill="none" stroke="#0a52f5" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+
+                        <!-- Labels eje Y -->
+                        <div style="position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:var(--text-light);font-weight:500;pointer-events:none;">
+                            <span>$70k</span><span>$60k</span><span>$50k</span><span>$40k</span><span>$30k</span><span>$20k</span>
+                        </div>
+                    </div>
+
+                    <div class="inv-chart-x-axis" style="padding-left:24px;">
+                        <span>Dic 2023</span><span>Ene 2024</span><span>Feb 2024</span>
+                        <span>Mar 2024</span><span>Abr 2024</span><span>May 2024</span>
+                    </div>
+                </div>
+
+                <!-- Tabla mis inversiones -->
+                <div class="inv-table-card">
+                    <div class="inv-table-header">
+                        <span class="inv-table-title">Mis inversiones</span>
+                        <div class="inv-table-actions">
+                            <button class="inv-action-btn">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="14" width="3" height="6" rx="1"/><rect x="9" y="9" width="3" height="11" rx="1"/><rect x="15" y="4" width="3" height="16" rx="1"/></svg>
+                                Ver análisis
+                            </button>
+                            <button class="inv-action-btn">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                                Exportar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="inv-type-tabs">
+                        <div class="inv-type-tab active">Todas</div>
+                        <div class="inv-type-tab">Acciones</div>
+                        <div class="inv-type-tab">ETF</div>
+                        <div class="inv-type-tab">Bonos</div>
+                        <div class="inv-type-tab">Fondos mutuos</div>
+                        <div class="inv-type-tab">Efectivo</div>
+                    </div>
+
+                    <table class="inv-data-table">
+                        <thead>
+                            <tr>
+                                <th>Instrumento</th>
+                                <th>Tipo</th>
+                                <th>Cantidad</th>
+                                <th>Valor actual</th>
+                                <th>Costo promedio</th>
+                                <th>Ganancia / Pérdida</th>
+                                <th>Rendimiento</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Apple Inc. -->
+                            <tr>
+                                <td>
+                                    <div class="inv-instrument-cell">
+                                        <div class="inv-instrument-logo" style="background:#1a1a1a;">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>
+                                        </div>
+                                        <div>
+                                            <div class="inv-instrument-name">Apple Inc.</div>
+                                            <div class="inv-instrument-ticker">AAPL</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="inv-type-badge inv-badge-accion">Acción</span></td>
+                                <td class="inv-neutral">25</td>
+                                <td>
+                                    <div class="inv-value-main">$4,625.00</div>
+                                    <div class="inv-value-sub">$185.00 c/u</div>
+                                </td>
+                                <td>
+                                    <div class="inv-value-main">$4,125.00</div>
+                                    <div class="inv-value-sub">$165.00 c/u</div>
+                                </td>
+                                <td><span class="inv-gain-positive">+$500.00</span></td>
+                                <td><span class="inv-rend-positive">↑ 12.12%</span></td>
+                                <td><button class="inv-dots-btn">•••</button></td>
+                            </tr>
+
+                            <!-- Vanguard S&P 500 ETF -->
+                            <tr>
+                                <td>
+                                    <div class="inv-instrument-cell">
+                                        <div class="inv-instrument-logo" style="background:#cc0000;">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                                        </div>
+                                        <div>
+                                            <div class="inv-instrument-name">Vanguard S&amp;P 500 ETF</div>
+                                            <div class="inv-instrument-ticker">VOO</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="inv-type-badge inv-badge-etf">ETF</span></td>
+                                <td class="inv-neutral">40</td>
+                                <td>
+                                    <div class="inv-value-main">$17,132.00</div>
+                                    <div class="inv-value-sub">$428.30 c/u</div>
+                                </td>
+                                <td>
+                                    <div class="inv-value-main">$15,120.00</div>
+                                    <div class="inv-value-sub">$378.00 c/u</div>
+                                </td>
+                                <td><span class="inv-gain-positive">+$2,012.00</span></td>
+                                <td><span class="inv-rend-positive">↑ 13.30%</span></td>
+                                <td><button class="inv-dots-btn">•••</button></td>
+                            </tr>
+
+                            <!-- Bonos del Tesoro USA 10Y -->
+                            <tr>
+                                <td>
+                                    <div class="inv-instrument-cell">
+                                        <div class="inv-instrument-logo" style="background:#3b82f6;">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+                                        </div>
+                                        <div>
+                                            <div class="inv-instrument-name">Bonos del Tesoro USA 10Y</div>
+                                            <div class="inv-instrument-ticker">US10Y</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="inv-type-badge inv-badge-bono">Bono</span></td>
+                                <td class="inv-neutral">10</td>
+                                <td>
+                                    <div class="inv-value-main">$10,280.00</div>
+                                    <div class="inv-value-sub">$1,028.00 c/u</div>
+                                </td>
+                                <td>
+                                    <div class="inv-value-main">$10,000.00</div>
+                                    <div class="inv-value-sub">$1,000.00 c/u</div>
+                                </td>
+                                <td><span class="inv-gain-positive">+$280.00</span></td>
+                                <td><span class="inv-rend-positive">↑ 2.80%</span></td>
+                                <td><button class="inv-dots-btn">•••</button></td>
+                            </tr>
+
+                            <!-- Fondo Indexado Global -->
+                            <tr>
+                                <td>
+                                    <div class="inv-instrument-cell">
+                                        <div class="inv-instrument-logo" style="background:#10b981;">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </div>
+                                        <div>
+                                            <div class="inv-instrument-name">Fondo Indexado Global</div>
+                                            <div class="inv-instrument-ticker">VTIAX</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="inv-type-badge inv-badge-fondo">Fondo mutuo</span></td>
+                                <td class="inv-neutral">15</td>
+                                <td>
+                                    <div class="inv-value-main">$6,856.00</div>
+                                    <div class="inv-value-sub">$457.07 c/u</div>
+                                </td>
+                                <td>
+                                    <div class="inv-value-main">$6,150.00</div>
+                                    <div class="inv-value-sub">$410.00 c/u</div>
+                                </td>
+                                <td><span class="inv-gain-positive">+$706.00</span></td>
+                                <td><span class="inv-rend-positive">↑ 11.48%</span></td>
+                                <td><button class="inv-dots-btn">•••</button></td>
+                            </tr>
+
+                            <!-- Efectivo -->
+                            <tr>
+                                <td>
+                                    <div class="inv-instrument-cell">
+                                        <div class="inv-instrument-logo" style="background:#94a3b8;">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                        </div>
+                                        <div>
+                                            <div class="inv-instrument-name">Efectivo</div>
+                                            <div class="inv-instrument-ticker">MXN</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="inv-type-badge inv-badge-efectivo">Efectivo</span></td>
+                                <td class="inv-neutral">—</td>
+                                <td>
+                                    <div class="inv-value-main">$3,373.00</div>
+                                </td>
+                                <td>
+                                    <div class="inv-value-main">$3,373.00</div>
+                                </td>
+                                <td><span class="inv-neutral">$0.00</span></td>
+                                <td><span class="inv-neutral">—</span></td>
+                                <td><button class="inv-dots-btn">•••</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="inv-table-footer">Mostrando 1 a 5 de 5 inversiones</div>
+                </div>
+
+                <!-- Banner consejo -->
+                <div class="inv-tip-banner">
+                    <div class="inv-tip-left">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                        <span>Consejo: Diversificar tus inversiones puede ayudarte a reducir riesgos.</span>
+                    </div>
+                    <a class="inv-tip-link">
+                        Ver recomendaciones personalizadas
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+
+            </div>
+            <!-- fin col izquierda -->
+
+            <!-- ==================== COLUMNA DERECHA ==================== -->
+            <div class="inv-right-col">
+
+                <!-- Asignación de activos -->
+                <div class="inv-widget-card">
+                    <div class="inv-widget-header">
+                        <span class="inv-widget-title">Asignación de activos</span>
+                    </div>
+
+                    <div class="inv-donut-row">
+                        <!-- Donut SVG: Acciones 45%, ETF 25%, Bonos 15%, Fondos 10%, Efectivo 5% -->
+                        <!-- Circunferencia r=44: 2πr ≈ 276.5 -->
+                        <!-- Acciones: 124.4, ETF: 69.1, Bonos: 41.5, Fondos: 27.7, Efectivo: 13.8 -->
+                        <div class="inv-donut-wrap">
+                            <svg class="inv-donut-svg" viewBox="0 0 110 110">
+                                <!-- Acciones 45% azul -->
+                                <circle cx="55" cy="55" r="44" fill="none" stroke="#3b82f6" stroke-width="12"
+                                    stroke-dasharray="124.4 152.1"
+                                    stroke-dashoffset="69.1"
+                                    transform="rotate(-90 55 55)"/>
+                                <!-- ETF 25% verde -->
+                                <circle cx="55" cy="55" r="44" fill="none" stroke="#10b981" stroke-width="12"
+                                    stroke-dasharray="69.1 207.4"
+                                    stroke-dashoffset="-55.3"
+                                    transform="rotate(-90 55 55)"/>
+                                <!-- Bonos 15% naranja -->
+                                <circle cx="55" cy="55" r="44" fill="none" stroke="#f59e0b" stroke-width="12"
+                                    stroke-dasharray="41.5 235"
+                                    stroke-dashoffset="-124.4"
+                                    transform="rotate(-90 55 55)"/>
+                                <!-- Fondos 10% rosa -->
+                                <circle cx="55" cy="55" r="44" fill="none" stroke="#f43f5e" stroke-width="12"
+                                    stroke-dasharray="27.7 248.8"
+                                    stroke-dashoffset="-165.9"
+                                    transform="rotate(-90 55 55)"/>
+                                <!-- Efectivo 5% verde claro -->
+                                <circle cx="55" cy="55" r="44" fill="none" stroke="#34d399" stroke-width="12"
+                                    stroke-dasharray="13.8 262.7"
+                                    stroke-dashoffset="-193.6"
+                                    transform="rotate(-90 55 55)"/>
+                                <!-- Hueco blanco -->
+                                <circle cx="55" cy="55" r="37" fill="white"/>
+                            </svg>
+                            <div class="inv-donut-center">
+                                <span class="inv-donut-total">$68,530</span>
+                                <span class="inv-donut-label">Total</span>
+                            </div>
+                        </div>
+
+                        <div class="inv-asset-legend">
+                            <div class="inv-asset-row">
+                                <div class="inv-asset-left"><span class="inv-asset-dot" style="background:#3b82f6;"></span> Acciones</div>
+                                <div class="inv-asset-right"><span class="inv-asset-pct">45%</span><span class="inv-asset-val">$30,888.50</span></div>
+                            </div>
+                            <div class="inv-asset-row">
+                                <div class="inv-asset-left"><span class="inv-asset-dot" style="background:#10b981;"></span> ETF</div>
+                                <div class="inv-asset-right"><span class="inv-asset-pct">25%</span><span class="inv-asset-val">$17,133.00</span></div>
+                            </div>
+                            <div class="inv-asset-row">
+                                <div class="inv-asset-left"><span class="inv-asset-dot" style="background:#f59e0b;"></span> Bonos</div>
+                                <div class="inv-asset-right"><span class="inv-asset-pct">15%</span><span class="inv-asset-val">$10,279.50</span></div>
+                            </div>
+                            <div class="inv-asset-row">
+                                <div class="inv-asset-left"><span class="inv-asset-dot" style="background:#f43f5e;"></span> Fondos mutuos</div>
+                                <div class="inv-asset-right"><span class="inv-asset-pct">10%</span><span class="inv-asset-val">$6,856.00</span></div>
+                            </div>
+                            <div class="inv-asset-row">
+                                <div class="inv-asset-left"><span class="inv-asset-dot" style="background:#34d399;"></span> Efectivo</div>
+                                <div class="inv-asset-right"><span class="inv-asset-pct">5%</span><span class="inv-asset-val">$3,373.00</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="inv-widget-link">
+                        Ver detalle de asignación
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+
+                <!-- Rendimiento por portafolio -->
+                <div class="inv-widget-card">
+                    <div class="inv-widget-header">
+                        <span class="inv-widget-title">Rendimiento por portafolio</span>
+                    </div>
+
+                    <div class="inv-portfolio-list">
+                        <div class="inv-portfolio-item">
+                            <span class="inv-portfolio-name">Portafolio Principal</span>
+                            <span class="inv-portfolio-value">$48,250.00</span>
+                            <span class="inv-portfolio-rend">↑ 13.20%</span>
+                            <svg class="inv-mini-spark" viewBox="0 0 52 24" preserveAspectRatio="none">
+                                <path d="M0,20 Q13,14 26,10 T52,2" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="inv-portfolio-item">
+                            <span class="inv-portfolio-name">Ahorro a Largo Plazo</span>
+                            <span class="inv-portfolio-value">$12,430.00</span>
+                            <span class="inv-portfolio-rend">↑ 11.05%</span>
+                            <svg class="inv-mini-spark" viewBox="0 0 52 24" preserveAspectRatio="none">
+                                <path d="M0,22 Q13,16 26,12 T52,4" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="inv-portfolio-item">
+                            <span class="inv-portfolio-name">Fondo de Emergencia</span>
+                            <span class="inv-portfolio-value">$3,850.00</span>
+                            <span class="inv-portfolio-rend">↑ 4.31%</span>
+                            <svg class="inv-mini-spark" viewBox="0 0 52 24" preserveAspectRatio="none">
+                                <path d="M0,20 Q13,18 26,15 T52,8" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <a class="inv-widget-link">
+                        Ver todos los portafolios
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+
+                <!-- Próximos eventos -->
+                <div class="inv-widget-card">
+                    <div class="inv-widget-header">
+                        <span class="inv-widget-title">Próximos eventos</span>
+                    </div>
+
+                    <div class="inv-events-list">
+                        <!-- Pago de dividendos -->
+                        <div class="inv-event-item">
+                            <div class="inv-event-icon" style="background:#ecfdf5;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                            </div>
+                            <div class="inv-event-body">
+                                <div class="inv-event-name">Pago de dividendos</div>
+                                <div class="inv-event-sub">Apple Inc. (AAPL)</div>
+                            </div>
+                            <div class="inv-event-right">
+                                <div class="inv-event-date">15 may 2024</div>
+                                <div class="inv-event-amount plus">+$120.00</div>
+                            </div>
+                        </div>
+
+                        <!-- Vencimiento de bono -->
+                        <div class="inv-event-item">
+                            <div class="inv-event-icon" style="background:#fffbeb;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                            </div>
+                            <div class="inv-event-body">
+                                <div class="inv-event-name">Vencimiento de bono</div>
+                                <div class="inv-event-sub">Bonos del Tesoro USA 10Y</div>
+                            </div>
+                            <div class="inv-event-right">
+                                <div class="inv-event-date">30 jun 2024</div>
+                                <div class="inv-event-amount neut">$1,028.00</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="inv-widget-link">
+                        Ver todos los eventos
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+
+            </div>
+            <!-- fin col derecha -->
+
+        </div>
+        <!-- fin inv-main-grid -->
+
+    </main>
+</div>
+
+<script src="sidebar.js"></script>
+<script>
+    document.querySelectorAll('.inv-period-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.inv-period-tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    document.querySelectorAll('.inv-type-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.inv-type-tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>

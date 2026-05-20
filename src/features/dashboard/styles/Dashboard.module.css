@@ -1,0 +1,520 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.metricsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(clamp(200px, 20vw, 280px), 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.metricCard {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+}
+
+.metricCardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.metricCardTitle {
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.metricIconBox {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Variantes de iconos de métricas */
+.iconSaldo { background: #eff6ff; color: #3b82f6; }
+.iconIngresos { background: #ecfdf5; color: #10b981; }
+.iconGastos { background: #fff1f2; color: #f43f5e; }
+.iconAhorro { background: #f5f3ff; color: #8b5cf6; }
+
+.metricValue {
+    font-size: var(--fs-md);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+}
+
+.metricTrend {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.trendUp { color: var(--color-success); }
+.trendDown { color: var(--color-danger); }
+
+.trendLabel {
+    color: var(--text-light);
+    font-weight: 400;
+    margin-left: 0.2rem;
+}
+
+.metricSparkline {
+    width: 100%;
+    height: 2.5rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+}
+
+/* Layout Principal */
+.dashboardGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(clamp(300px, 45vw, 1fr), 1fr));
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+    align-items: start;
+}
+
+.dashboardLeftColumn,
+.dashboardRightColumn {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+/* Widget General */
+.widgetHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.widgetTitleWrap {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.widgetTitle {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.widgetLink {
+    font-size: var(--fs-xs);
+    color: var(--color-primary);
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+.widgetLink:hover { text-decoration: underline; }
+
+/* Gráfico Cashflow */
+.chartPeriodSelect {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.chartLegend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.chartLegendItem {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.legendDotSm {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.chartAreaWrapper {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.75rem;
+    height: clamp(12rem, 25vh, 18rem);
+    margin-bottom: 1rem;
+}
+
+.chartYAxis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.leftAxis { text-align: right; }
+.rightAxis { text-align: left; }
+
+.chartInner {
+    position: relative;
+    height: 100%;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.chartGridLines {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.chartGridLine {
+    width: 100%;
+    border-top: 1px dashed var(--border-card);
+}
+
+.chartBarsRow {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 0 0.5rem;
+    z-index: 2;
+}
+
+.barGroup {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 100%;
+    flex: 1;
+    justify-content: center;
+}
+
+.bar {
+    width: clamp(8px, 1.5vw, 14px);
+    border-radius: 3px 3px 0 0;
+    transition: var(--transition-smooth);
+}
+.bar:hover { opacity: 0.8; }
+
+.barIncome { background-color: var(--color-success); }
+.barExpense { background-color: var(--color-danger); }
+
+.savingLineSvg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.chartXAxis {
+    display: flex;
+    justify-content: space-around;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    font-size: 0.65rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* Grid Inferior Widgets */
+.bottomWidgetsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.transaccionesWidgetHeader {
+    padding: 1.5rem 1.5rem 0.5rem;
+}
+
+/* Tablas */
+.listTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.listTableRow {
+    border-bottom: 1px solid var(--border-subtle);
+    transition: var(--transition-smooth);
+}
+.listTableRow:last-child { border-bottom: none; }
+.listTableRow:hover { background-color: var(--bg-app); }
+
+.listTableCell {
+    padding: 1rem 0;
+    vertical-align: middle;
+}
+
+.txnIconCell {
+    padding-left: 1.5rem;
+    width: 4rem;
+}
+
+.txnIconCircle {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.txnName {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.txnMeta {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    margin-top: 0.15rem;
+}
+
+.txnAmountCell {
+    padding-right: 1.5rem;
+    text-align: right;
+}
+
+.txnAmount {
+    font-weight: 700;
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+}
+.amountPlus { color: var(--color-success); }
+.amountMinus { color: var(--color-danger); }
+
+/* Donut Chart Responsivo */
+.donutLayout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 0.5rem 0;
+}
+
+.donutRingChart {
+    width: 100%;
+    max-width: clamp(7rem, 15vw, 9.5rem);
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.donutCenterCutout {
+    width: 75%;
+    height: 75%;
+    background-color: var(--bg-card);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.donutCenterValue {
+    font-size: var(--fs-base);
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+}
+
+.donutCenterLabel {
+    font-size: 0.65rem;
+    color: var(--text-light);
+    font-weight: 600;
+    margin-top: 0.15rem;
+    text-transform: uppercase;
+}
+
+.donutLegend {
+    flex: 1;
+    min-width: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.donutLegendRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--fs-xs);
+}
+
+.donutLegendLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+}
+
+.donutLegendRight {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.donutLegendRight strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.donutLegendRight span {
+    color: var(--text-light);
+    font-size: 0.7rem;
+}
+
+/* Widget Presupuesto Mayo */
+.donutBox {
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0 1.5rem;
+}
+
+.budgetRows {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-subtle);
+    margin-bottom: 1rem;
+}
+
+.budgetRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: var(--fs-xs);
+}
+
+.budgetLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.budgetAmounts {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.budgetTotalRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--fs-xs);
+    padding-top: 0.5rem;
+}
+
+.budgetTotalLabel {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.budgetTotalValue {
+    font-weight: 800;
+    color: var(--color-primary);
+    font-size: var(--fs-sm);
+}
+
+/* Widget Metas */
+.metaBlock {
+    margin-bottom: 1.75rem;
+}
+.metaBlock:last-of-type { margin-bottom: 1rem; }
+
+.metaTopRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.4rem;
+}
+
+.metaName {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.metaAmounts {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.metaPctRow {
+    margin-bottom: 0.5rem;
+}
+
+.metaPct {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--text-muted);
+}
+
+.metaProgressTrack {
+    width: 100%;
+    height: 0.5rem;
+    background-color: var(--border-subtle);
+    border-radius: 100px;
+    overflow: hidden;
+    margin-bottom: 0.6rem;
+}
+
+.metaProgressFill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 0.4s ease-out;
+}
+
+.metaFooterRow {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.metaTag { text-transform: uppercase; }
+
+.newMetaBtn {
+    width: 100%;
+    margin-top: 0.5rem;
+}

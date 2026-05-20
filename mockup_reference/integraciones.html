@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanzIA - Integraciones</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="globals.css">
+    <link rel="stylesheet" href="integraciones.css">
+</head>
+<body>
+<div class="app-container">
+
+    <finanz-sidebar active="integraciones"></finanz-sidebar>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-wrapper">
+
+        <!-- Header -->
+        <header class="global-header">
+            <div>
+                <div class="header-greeting">Integraciones</div>
+                <div class="header-subtitle">Conecta tus herramientas favoritas y automatiza tu gestión financiera.</div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" style="gap:0.4rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    ¿Necesitas ayuda?
+                </button>
+                <button class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Solicitar integración
+                </button>
+            </div>
+        </header>
+
+        <!-- GRID PRINCIPAL -->
+        <div class="int-main-grid">
+
+            <!-- ===== COLUMNA IZQUIERDA ===== -->
+            <div class="int-left-col">
+
+                <!-- Hero Banner -->
+                <div class="int-hero-card">
+                    <div>
+                        <h2 class="int-hero-title">Conecta tus herramientas, simplifica tu finanzas</h2>
+                        <p class="int-hero-desc">Sincroniza cuentas bancarias, apps y servicios que ya usas para tener todo tu mundo financiero en un solo lugar.</p>
+                        <button class="int-hero-btn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            Ver cómo funciona
+                        </button>
+                    </div>
+                    <!-- Ilustración SVG puzzle -->
+                    <div class="int-hero-illustration" aria-hidden="true">
+                        <svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg" width="200" height="120">
+                            <path d="M30 60 Q30 40 50 40 L90 40 Q95 40 95 45 Q95 35 105 35 Q115 35 115 45 Q115 40 120 40 L120 80 Q120 85 115 85 Q105 85 105 75 Q105 85 95 85 Q95 90 90 90 L50 90 Q30 90 30 70 Z" fill="#10b981" opacity="0.85"/>
+                            <path d="M118 50 Q118 45 123 45 L155 45 Q160 45 160 50 L160 80 Q160 85 155 85 Q145 85 145 75 Q145 85 135 85 Q125 85 125 75 Q125 85 120 85 L118 85 Z" fill="#0a52f5" opacity="0.7"/>
+                            <path d="M145 20 Q145 15 150 15 L175 15 Q180 15 180 20 L180 42 Q180 47 175 47 Q165 47 165 37 Q165 47 155 47 Q145 47 145 37 Z" fill="#f59e0b" opacity="0.8"/>
+                            <circle cx="118" cy="63" r="5" fill="white" stroke="#0a52f5" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Sección: Conecta tus cuentas -->
+                <div class="int-section">
+                    <div class="int-section-header">
+                        <h3 class="int-section-title">Conecta tus cuentas</h3>
+                        <a href="#" class="int-section-link">Ver todas las conexiones</a>
+                    </div>
+                    <p class="int-section-desc">Sincroniza tus cuentas bancarias y tarjetas para importar transacciones automáticamente.</p>
+
+                    <div class="int-bank-grid">
+                        <!-- BBVA -->
+                        <div class="int-bank-card">
+                            <div class="int-bank-header">
+                                <div class="int-bank-logo" style="background-color:#004481;">
+                                    <svg width="32" height="12" viewBox="0 0 64 16"><text x="1" y="13" font-family="Arial" font-size="13" font-weight="900" fill="white">BBVA</text></svg>
+                                </div>
+                                <span class="int-connected-badge">Conectado</span>
+                            </div>
+                            <div class="int-bank-name">BBVA</div>
+                            <p class="int-bank-desc">Importa tus movimientos automáticamente.</p>
+                            <div class="int-bank-footer">
+                                <div class="int-sync-info">
+                                    <span class="int-sync-label">Última sincronización</span>
+                                    <span class="int-sync-time">Hoy, 08:30 AM</span>
+                                </div>
+                                <button class="int-settings-btn" aria-label="Configurar BBVA">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Santander -->
+                        <div class="int-bank-card">
+                            <div class="int-bank-header">
+                                <div class="int-bank-logo" style="background-color:#ec0000; border-radius:50%;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24"><text x="5" y="17" font-family="Arial" font-size="14" font-weight="900" fill="white">S</text></svg>
+                                </div>
+                                <span class="int-connected-badge">Conectado</span>
+                            </div>
+                            <div class="int-bank-name">Santander</div>
+                            <p class="int-bank-desc">Importa tus movimientos automáticamente.</p>
+                            <div class="int-bank-footer">
+                                <div class="int-sync-info">
+                                    <span class="int-sync-label">Última sincronización</span>
+                                    <span class="int-sync-time">Hoy, 07:45 AM</span>
+                                </div>
+                                <button class="int-settings-btn" aria-label="Configurar Santander">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Banamex -->
+                        <div class="int-bank-card">
+                            <div class="int-bank-header">
+                                <div class="int-bank-logo" style="background-color:#c8102e;">
+                                    <svg width="32" height="14" viewBox="0 0 64 18"><text x="1" y="14" font-family="Arial" font-size="11" font-weight="900" fill="white">BNM</text></svg>
+                                </div>
+                                <span class="int-connected-badge">Conectado</span>
+                            </div>
+                            <div class="int-bank-name">Banamex</div>
+                            <p class="int-bank-desc">Importa tus movimientos automáticamente.</p>
+                            <div class="int-bank-footer">
+                                <div class="int-sync-info">
+                                    <span class="int-sync-label">Última sincronización</span>
+                                    <span class="int-sync-time">Ayer, 11:20 PM</span>
+                                </div>
+                                <button class="int-settings-btn" aria-label="Configurar Banamex">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Conectar otra cuenta -->
+                        <div class="int-add-bank-card" role="button" tabindex="0">
+                            <div class="int-add-icon">+</div>
+                            <div class="int-add-label">Conectar otra cuenta</div>
+                            <div class="int-add-sub">Más de 50 bancos disponibles</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: Otras integraciones populares -->
+                <div class="int-section">
+                    <div class="int-section-header">
+                        <h3 class="int-section-title">Otras integraciones populares</h3>
+                    </div>
+                    <p class="int-section-desc">Conecta otras herramientas que usas en tu día a día.</p>
+
+                    <div class="int-apps-grid">
+                        <!-- Google Sheets -->
+                        <div class="int-app-card">
+                            <div class="int-app-header">
+                                <div class="int-app-logo" style="background-color:#e8f5e9;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="2" width="18" height="20" rx="2" fill="#34a853"/><line x1="3" y1="8" x2="21" y2="8" stroke="white" stroke-width="1.5"/><line x1="3" y1="13" x2="21" y2="13" stroke="white" stroke-width="1.5"/><line x1="3" y1="18" x2="21" y2="18" stroke="white" stroke-width="1.5"/><line x1="9" y1="8" x2="9" y2="22" stroke="white" stroke-width="1.5"/></svg>
+                                </div>
+                                <span class="int-app-name">Google Sheets</span>
+                            </div>
+                            <p class="int-app-desc">Importa y exporta datos de tus finanzas.</p>
+                            <button class="int-connect-btn">Conectar</button>
+                        </div>
+
+                        <!-- Slack -->
+                        <div class="int-app-card">
+                            <div class="int-app-header">
+                                <div class="int-app-logo" style="background-color:#f8f0ff;">
+                                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                                        <path d="M5.5 14a2 2 0 1 1-2-2H5.5v2z" fill="#e91e8c"/>
+                                        <path d="M6.5 14a2 2 0 0 1 4 0v5a2 2 0 0 1-4 0v-5z" fill="#e91e8c"/>
+                                        <path d="M8 5.5a2 2 0 1 1 2-2V5.5H8z" fill="#36c5f0"/>
+                                        <path d="M8 6.5a2 2 0 0 1 0 4H3a2 2 0 0 1 0-4h5z" fill="#36c5f0"/>
+                                        <path d="M16.5 8a2 2 0 1 1 2 2H16.5V8z" fill="#2eb67d"/>
+                                        <path d="M15.5 8a2 2 0 0 1-4 0V3a2 2 0 0 1 4 0v5z" fill="#2eb67d"/>
+                                        <path d="M14 16.5a2 2 0 1 1-2 2V16.5h2z" fill="#ecb22e"/>
+                                        <path d="M14 15.5a2 2 0 0 1 0-4h5a2 2 0 0 1 0 4h-5z" fill="#ecb22e"/>
+                                    </svg>
+                                </div>
+                                <span class="int-app-name">Slack</span>
+                            </div>
+                            <p class="int-app-desc">Recibe notificaciones y resúmenes en tu canal.</p>
+                            <button class="int-connect-btn">Conectar</button>
+                        </div>
+
+                        <!-- Mailchimp -->
+                        <div class="int-app-card">
+                            <div class="int-app-header">
+                                <div class="int-app-logo" style="background-color:#fff8e1;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="13" rx="8" ry="7" fill="#ffe01b"/><circle cx="9" cy="12" r="1.5" fill="#241c15"/><circle cx="15" cy="12" r="1.5" fill="#241c15"/><path d="M9 16 Q12 18 15 16" stroke="#241c15" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M12 6 Q14 4 16 5" stroke="#241c15" stroke-width="1" fill="none" stroke-linecap="round"/></svg>
+                                </div>
+                                <span class="int-app-name">Mailchimp</span>
+                            </div>
+                            <p class="int-app-desc">Exporta contactos y datos para tus campañas.</p>
+                            <button class="int-connect-btn">Conectar</button>
+                        </div>
+
+                        <!-- Zapier -->
+                        <div class="int-app-card">
+                            <div class="int-app-header">
+                                <div class="int-app-logo" style="background-color:#fff3f0;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L22 8V16L12 22L2 16V8Z" fill="#ff4a00"/><text x="7.5" y="16" font-family="Arial" font-size="10" font-weight="900" fill="white">Z</text></svg>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                                    <span class="int-app-name">Zapier</span>
+                                    <span class="int-popular-badge">Popular</span>
+                                </div>
+                            </div>
+                            <p class="int-app-desc">Automatiza flujos de trabajo entre tus apps.</p>
+                            <button class="int-connect-btn">Conectar</button>
+                        </div>
+
+                        <!-- Stripe -->
+                        <div class="int-app-card">
+                            <div class="int-app-header">
+                                <div class="int-app-logo" style="background-color:#f0f0ff;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#635bff"/><path d="M11.5 9.5c0-.8.7-1.2 1.7-1.2 1.5 0 2.7.6 3.3 1l.5-2.1C16.3 6.8 14.9 6.3 13 6.3c-2.5 0-4.2 1.3-4.2 3.5 0 3.7 5 3.1 5 4.9 0 .9-.8 1.3-1.9 1.3-1.6 0-2.9-.7-3.6-1.2l-.5 2.1c.7.5 2.2 1.1 4.1 1.1 2.6 0 4.4-1.2 4.4-3.5 0-3.8-4.8-3.2-4.8-5z" fill="white"/></svg>
+                                </div>
+                                <span class="int-app-name">Stripe</span>
+                            </div>
+                            <p class="int-app-desc">Procesa pagos y reconcilia tus ingresos fácilmente.</p>
+                            <button class="int-connect-btn">Conectar</button>
+                        </div>
+
+                        <!-- PayPal -->
+                        <div class="int-app-card">
+                            <div class="int-app-header">
+                                <div class="int-app-logo" style="background-color:#e8f0fe;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#003087"/><path d="M8 7h5c2 0 3 1 2.7 3C15.3 12.2 14 13 12 13h-1.5L10 16H8z" fill="#009cde"/><path d="M11 7h5c2 0 3 1 2.7 3C18.3 12.2 17 13 15 13h-1.5L13 16H11z" fill="white" opacity="0.25"/></svg>
+                                </div>
+                                <span class="int-app-name">PayPal</span>
+                            </div>
+                            <p class="int-app-desc">Importa tus transacciones de PayPal.</p>
+                            <button class="int-connect-btn">Conectar</button>
+                        </div>
+
+                        <!-- Airtable -->
+                        <div class="int-app-card">
+                            <div class="int-app-header">
+                                <div class="int-app-logo" style="background-color:#fff0f5;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="6" rx="1.5" fill="#ff6d4a"/><rect x="2" y="12" width="9" height="8" rx="1.5" fill="#18bfff"/><rect x="13" y="12" width="9" height="8" rx="1.5" fill="#f82b60" opacity="0.75"/></svg>
+                                </div>
+                                <span class="int-app-name">Airtable</span>
+                            </div>
+                            <p class="int-app-desc">Organiza y sincroniza datos a tu manera.</p>
+                            <button class="int-connect-btn">Conectar</button>
+                        </div>
+
+                        <!-- QuickBooks -->
+                        <div class="int-app-card">
+                            <div class="int-app-header">
+                                <div class="int-app-logo" style="background-color:#e8f8f0;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#2ca01c"/><text x="5.5" y="16.5" font-family="Arial" font-size="9.5" font-weight="900" fill="white">QB</text></svg>
+                                </div>
+                                <span class="int-app-name">QuickBooks</span>
+                            </div>
+                            <p class="int-app-desc">Sincroniza tus ingresos y gastos contables.</p>
+                            <button class="int-connect-btn">Conectar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banner de seguridad -->
+                <div class="int-security-banner">
+                    <div class="int-security-left">
+                        <div class="int-security-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a52f5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <div>
+                            <div class="int-security-title">Tu seguridad es nuestra prioridad</div>
+                            <div class="int-security-desc">Usamos encriptación bancaria de nivel 256 bits. Nunca almacenamos tus credenciales.</div>
+                        </div>
+                    </div>
+                    <a href="#" class="int-security-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        Leer más sobre seguridad
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </a>
+                </div>
+
+            </div><!-- /int-left-col -->
+
+            <!-- ===== COLUMNA DERECHA ===== -->
+            <div class="int-right-col">
+
+                <!-- Resumen de integraciones -->
+                <div class="int-widget-card">
+                    <div class="int-widget-title">Resumen de integraciones</div>
+                    <div class="int-summary-list">
+                        <div class="int-summary-item">
+                            <div class="int-summary-icon" style="background-color:#eff6ff;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a52f5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                            </div>
+                            <span class="int-summary-label">Conexiones activas</span>
+                            <span class="int-summary-value primary">3</span>
+                        </div>
+                        <div class="int-summary-item">
+                            <div class="int-summary-icon" style="background-color:var(--color-success-light);">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <span class="int-summary-label">Sincronizaciones exitosas (30 días)</span>
+                            <span class="int-summary-value success">152</span>
+                        </div>
+                        <div class="int-summary-item">
+                            <div class="int-summary-icon" style="background-color:#f5f3ff;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                            </div>
+                            <span class="int-summary-label">Transacciones importadas (30 días)</span>
+                            <span class="int-summary-value primary">1,248</span>
+                        </div>
+                        <div class="int-summary-item">
+                            <div class="int-summary-icon" style="background-color:var(--color-warning-light);">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-warning)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            </div>
+                            <span class="int-summary-label">Errores de sincronización (30 días)</span>
+                            <span class="int-summary-value warning">2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actividad reciente -->
+                <div class="int-widget-card">
+                    <div class="int-widget-title">Actividad reciente</div>
+                    <div class="int-activity-list">
+                        <div class="int-activity-item">
+                            <div class="int-activity-logo" style="background-color:#004481;">BBVA</div>
+                            <div class="int-activity-body">
+                                <div class="int-activity-name">BBVA – Sincronización completada</div>
+                                <div class="int-activity-time">Hoy, 08:30 AM</div>
+                            </div>
+                            <span class="int-activity-badge int-badge-exito">Éxito</span>
+                        </div>
+                        <div class="int-activity-item">
+                            <div class="int-activity-logo" style="background-color:#ec0000;">SAN</div>
+                            <div class="int-activity-body">
+                                <div class="int-activity-name">Santander – Sincronización completada</div>
+                                <div class="int-activity-time">Hoy, 07:45 AM</div>
+                            </div>
+                            <span class="int-activity-badge int-badge-exito">Éxito</span>
+                        </div>
+                        <div class="int-activity-item">
+                            <div class="int-activity-logo" style="background-color:#c8102e;">BNM</div>
+                            <div class="int-activity-body">
+                                <div class="int-activity-name">Banamex – Sincronización completada</div>
+                                <div class="int-activity-time">Ayer, 11:20 PM</div>
+                            </div>
+                            <span class="int-activity-badge int-badge-exito">Éxito</span>
+                        </div>
+                        <div class="int-activity-item">
+                            <div class="int-activity-logo" style="background-color:#635bff;">STR</div>
+                            <div class="int-activity-body">
+                                <div class="int-activity-name">Stripe – Pago recibido</div>
+                                <div class="int-activity-time">15 may 2024, 02:34 PM</div>
+                            </div>
+                            <span class="int-activity-badge int-badge-importado">Importado</span>
+                        </div>
+                        <div class="int-activity-item">
+                            <div class="int-activity-logo" style="background-color:#217346;">XLS</div>
+                            <div class="int-activity-body">
+                                <div class="int-activity-name">Excel – Reporte importado</div>
+                                <div class="int-activity-time">15 may 2024, 09:15 AM</div>
+                            </div>
+                            <span class="int-activity-badge int-badge-importado">Importado</span>
+                        </div>
+                    </div>
+                    <a href="#" class="int-see-all-link">
+                        Ver toda la actividad
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </a>
+                </div>
+
+            </div><!-- /int-right-col -->
+
+        </div><!-- /int-main-grid -->
+
+    </main>
+</div><!-- /app-container -->
+
+<script src="sidebar.js"></script>
+</body>
+</html>

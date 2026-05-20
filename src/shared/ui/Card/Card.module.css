@@ -1,0 +1,17 @@
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 1.5rem;
+    transition: var(--transition-smooth);
+}
+
+.noPadding {
+    padding: 0;
+}
+
+.interactive:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
