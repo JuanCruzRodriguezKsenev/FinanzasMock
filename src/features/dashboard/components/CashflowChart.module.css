@@ -1,0 +1,84 @@
+.cashflowCard {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.chartPeriodSelect {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.chartLegend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.chartLegendItem {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.legendDotSm {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.chartWrapper {
+    width: 100%;
+    height: 260px;
+    margin-top: 1rem;
+}
+
+/* CustomTooltip styles */
+.tooltipContainer {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    padding: 0.75rem;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    font-size: var(--fs-xs);
+}
+
+.tooltipTitle {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+}
+
+.tooltipItem {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.3rem 0;
+}
+
+.tooltipDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.tooltipLabel {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.tooltipValue {
+    color: var(--text-main);
+    font-weight: 700;
+}

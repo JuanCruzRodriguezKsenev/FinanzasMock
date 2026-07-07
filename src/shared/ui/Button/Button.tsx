@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import styles from './Button.module.css';
 
@@ -24,7 +26,7 @@ export const Button: React.FC<ButtonProps> = ({
             {...props}
         >
             {isLoading ? (
-                <span className="animate-spin">...</span> // Placeholder for loader
+                <span className={styles.spinner} aria-label="Cargando" />
             ) : (
                 <>
                     {icon && <span className={styles.icon}>{icon}</span>}

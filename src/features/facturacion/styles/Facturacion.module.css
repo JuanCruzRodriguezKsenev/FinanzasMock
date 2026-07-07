@@ -1,0 +1,890 @@
+.darkThemeContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    color: #f8fafc;
+    background-color: #090d16;
+    margin: -3rem;
+    padding: 3rem;
+    min-height: 100vh;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.title {
+    font-size: var(--fs-xl);
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+}
+
+.subtitle {
+    font-size: var(--fs-sm);
+    color: #94a3b8;
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Metrics grid */
+.metricsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+/* Main Layout Grid */
+.mainGrid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.leftCol {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.rightCol {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Widgets */
+.widgetCard {
+    background-color: #121824;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.widgetHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.1rem;
+}
+
+.widgetTitle {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--fs-base);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #f8fafc;
+}
+
+.widgetLink {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.widgetLink:hover {
+    text-decoration: underline;
+}
+
+/* Chart card */
+.chartCard {
+    background-color: #121824;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.chartHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.chartTitle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--fs-base);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #f8fafc;
+}
+
+.chartLegend {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--fs-xs);
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.legendDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legendDash {
+    width: 16px;
+    height: 2px;
+    border-top: 2px dashed #64748b;
+    flex-shrink: 0;
+}
+
+.periodSelect {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    background-color: #1e293b;
+    color: #f8fafc;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Bars chart */
+.chartWrapper {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 0;
+    height: 200px;
+    margin-bottom: 0.5rem;
+}
+
+.yAxis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #64748b;
+    font-weight: 500;
+    text-align: right;
+    padding: 2px 8px 2px 0;
+}
+
+.chartInner {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+}
+
+.gridLines {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.gridLine {
+    width: 100%;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.barsRow {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 0 4px;
+    z-index: 2;
+}
+
+.barGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    width: 36px;
+}
+
+.barStack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 20px;
+    height: 100%;
+}
+
+.barSegment {
+    width: 100%;
+    transition: opacity 0.2s;
+}
+
+.barSegment:hover {
+    opacity: 0.8;
+}
+
+.barSegment.cobrado {
+    background-color: #10b981;
+    border-radius: 3px 3px 0 0;
+}
+
+.barSegment.pendiente {
+    background-color: #f59e0b;
+}
+
+.barSegment.proyectado {
+    background-color: transparent;
+    border: 2px dashed #475569;
+    border-radius: 3px 3px 0 0;
+    box-sizing: border-box;
+}
+
+.chartXAxis {
+    display: flex;
+    justify-content: space-around;
+    padding: 0.4rem 0 0 36px;
+    font-size: 10px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Invoices table card */
+.tableCard {
+    background-color: #121824;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.tableTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.tableTitle {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #f8fafc;
+}
+
+.tableControls {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.searchBox {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 0.75rem;
+    color: #64748b;
+    pointer-events: none;
+}
+
+.searchInput {
+    width: 220px;
+    padding: 0.5rem 1rem 0.5rem 2.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    background-color: #1e293b;
+    color: #f8fafc;
+    transition: var(--transition-smooth);
+}
+
+.searchInput::placeholder {
+    color: #64748b;
+}
+
+.searchInput:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(10, 82, 245, 0.25);
+    outline: none;
+}
+
+.filterBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+    background-color: #1e293b;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-sm);
+}
+
+.filterBtn:hover {
+    background-color: rgba(10, 82, 245, 0.15);
+}
+
+/* Status tabs */
+.statusTabs {
+    display: flex;
+    gap: 0;
+    padding: 0 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-x: auto;
+}
+
+.statusTab {
+    padding: 0.75rem 1rem;
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: #94a3b8;
+    cursor: pointer;
+    position: relative;
+    transition: var(--transition-smooth);
+    white-space: nowrap;
+    background: none;
+    border: none;
+}
+
+.statusTab:hover {
+    color: #f8fafc;
+}
+
+.statusTabActive {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.statusTabActive::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-primary);
+    border-radius: 2px 2px 0 0;
+}
+
+/* Data table */
+.dataTableWrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dataTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.dataTable th {
+    padding: 0.85rem 1.5rem;
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    white-space: nowrap;
+    background-color: #121824;
+}
+
+.dataTable th .sortIcon {
+    vertical-align: middle;
+    margin-left: 3px;
+    opacity: 0.5;
+}
+
+.dataTable td {
+    padding: 0.95rem 1.5rem;
+    font-size: var(--fs-sm);
+    color: #cbd5e1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    vertical-align: middle;
+}
+
+.dataTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dataTable tbody tr:hover td {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.facturaNum {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.clientName {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.dateCell {
+    font-size: var(--fs-xs);
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+/* Badges */
+.statusBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.65rem;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.badgePagada {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: var(--color-success);
+}
+
+.badgeEnviada {
+    background-color: rgba(59, 130, 246, 0.15);
+    color: #3b82f6;
+}
+
+.badgeVencida {
+    background-color: rgba(244, 63, 94, 0.15);
+    color: var(--color-danger);
+}
+
+.badgeBorrador {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+}
+
+.amountPaid {
+    font-weight: 700;
+    color: var(--color-success);
+}
+
+.amountPending {
+    font-weight: 700;
+    color: var(--color-warning);
+}
+
+.amountOverdue {
+    font-weight: 700;
+    color: var(--color-danger);
+}
+
+.amountNeutral {
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.dotsBtn {
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 15px;
+    letter-spacing: 1px;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.dotsBtn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #f8fafc;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.paginationInfo {
+    font-size: var(--fs-xs);
+    color: #94a3b8;
+}
+
+.paginationControls {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.pageBtn {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.pageBtn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background-color: rgba(10, 82, 245, 0.15);
+}
+
+.pageBtnActive {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+.pageBtnDisabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.pageEllipsis {
+    font-size: var(--fs-xs);
+    color: #64748b;
+    padding: 0 0.25rem;
+    line-height: 32px;
+}
+
+/* Right column payment summary */
+.donutRow {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.donutWrap {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+}
+
+.donutSvg {
+    width: 110px;
+    height: 110px;
+}
+
+.donutCenter {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.donutValue {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: -0.02em;
+}
+
+.donutLabel {
+    font-size: 8px;
+    color: #94a3b8;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.paymentLegend {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-width: 120px;
+}
+
+.paymentRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--fs-xs);
+}
+
+.paymentLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #94a3b8;
+}
+
+.paymentDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.paymentRight {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.paymentPct {
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.paymentVal {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.detailBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+    background-color: #1e293b;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    margin-top: 0.75rem;
+}
+
+.detailBtn:hover {
+    background-color: rgba(10, 82, 245, 0.15);
+    border-color: var(--color-primary);
+}
+
+/* Pending Invoices */
+.pendingList {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.pendingItem {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pendingItem:last-child {
+    border-bottom: none;
+}
+
+.clientAvatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+}
+
+.pendingBody {
+    flex: 1;
+    min-width: 0;
+}
+
+.pendingName {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pendingNum {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 1px;
+}
+
+.pendingRight {
+    text-align: right;
+}
+
+.pendingAmount {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--color-danger);
+}
+
+.pendingDue {
+    font-size: 11px;
+    color: var(--color-danger);
+    margin-top: 2px;
+}
+
+.seeAllLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+    margin-top: 0.85rem;
+}
+
+.seeAllLink:hover {
+    text-decoration: underline;
+}
+
+/* Quick Actions */
+.quickActions {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.quickItem {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.quickItem:last-child {
+    border-bottom: none;
+}
+
+.quickItem:hover {
+    padding-left: 0.25rem;
+}
+
+.quickIcon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.quickBody {
+    flex: 1;
+    min-width: 0;
+}
+
+.quickName {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.quickSub {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 1px;
+}
+
+/* Form Styles for Creating Invoice */
+.modalForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .metricsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    .mainGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .darkThemeContainer {
+        margin: -1.5rem;
+        padding: 1.5rem;
+    }
+    .headerActions {
+        display: none;
+    }
+}
+
+@media (max-width: 580px) {
+    .metricsGrid {
+        grid-template-columns: 1fr;
+    }
+    .tableTop {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .tableControls {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .searchBox {
+        flex: 1;
+    }
+    .searchInput {
+        width: 100%;
+    }
+}

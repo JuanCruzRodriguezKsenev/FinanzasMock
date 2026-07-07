@@ -1,0 +1,62 @@
+.metaBlock {
+    margin-bottom: 1.5rem;
+}
+.metaBlock:last-of-type {
+    margin-bottom: 1rem;
+}
+
+.metaTopRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.4rem;
+}
+
+.metaName {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.metaAmounts {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.metaPctRow {
+    margin-bottom: 0.5rem;
+}
+
+.metaPct {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.metaProgressTrack {
+    width: 100%;
+    height: 0.5rem;
+    background-color: var(--border-subtle);
+    border-radius: 100px;
+    overflow: hidden;
+    margin-bottom: 0.6rem;
+}
+
+.metaProgressFill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 0.4s ease;
+}
+
+.metaFooterRow {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-light);
+}
+
+.newMetaBtn {
+    width: 100%;
+    margin-top: 0.5rem;
+}

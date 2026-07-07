@@ -1,0 +1,68 @@
+.widgetHeaderPadding {
+    padding: 1.5rem 1.5rem 0;
+    margin-bottom: 0.5rem;
+}
+
+.bankLogoStatic {
+    color: #1e293b;
+    font-size: 0.75rem;
+    font-weight: 800;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.listTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.listTableRow {
+    border-bottom: 1px solid var(--border-subtle);
+    transition: var(--transition-smooth);
+}
+.listTableRow:last-child {
+    border-bottom: none;
+}
+
+.listTableCell {
+    padding: 1rem 0;
+    vertical-align: middle;
+}
+
+.txnIconCell {
+    padding-left: 1.5rem;
+    width: 4rem;
+}
+
+.txnIconCircle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.txnName {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.txnMeta {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    margin-top: 0.15rem;
+}
+
+.txnAmountCell {
+    padding-right: 1.5rem;
+    text-align: right;
+}
+
+.txnAmount {
+    font-weight: 700;
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+}

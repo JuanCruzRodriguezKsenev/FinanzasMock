@@ -11,6 +11,36 @@
     top: 0;
     overflow-y: auto;
     overflow-x: hidden;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+}
+
+/* Ocultar botones de control móvil en desktop */
+.sidebarCloseBtn {
+    display: none;
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 4px;
+    border-radius: 50%;
+    transition: var(--transition-smooth);
+}
+
+.sidebarCloseBtn:hover {
+    background-color: var(--border-subtle);
+    color: var(--text-main);
+}
+
+.mobileNavbar {
+    display: none;
+}
+
+.backdrop {
+    display: none;
 }
 
 /* Scrollbar personalizada */
@@ -102,6 +132,33 @@
     align-items: center;
     gap: 0.35rem;
     color: var(--text-main);
+}
+
+.planBoxSub {
+    font-size: 11px;
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.planBoxBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.planBoxBtn:hover {
+    background-color: var(--border-subtle);
 }
 
 .planBoxText {
@@ -251,4 +308,86 @@
     height: 1px;
     background-color: var(--border-subtle);
     margin: 0.3rem 0;
+}
+
+/* ==========================================================================
+   Responsividad: Sidebar en Móvil y Tablet (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .sidebarWrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 280px;
+        min-width: 280px;
+        transform: translateX(-100%);
+        box-shadow: var(--shadow-lg);
+        background-color: var(--bg-sidebar);
+        padding-top: 3.5rem; /* Espacio para el botón de cierre */
+    }
+
+    .sidebarWrapperOpen {
+        transform: translateX(0);
+    }
+
+    .sidebarCloseBtn {
+        display: block;
+    }
+
+    .mobileNavbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        height: 56px;
+        background-color: var(--bg-sidebar);
+        border-bottom: 1px solid var(--border-card);
+        padding: 0 1rem;
+        position: sticky;
+        top: 0;
+        z-index: 990;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .menuToggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--text-main);
+        padding: 6px;
+        border-radius: var(--radius-sm);
+        transition: var(--transition-smooth);
+    }
+
+    .menuToggle:hover {
+        background-color: var(--border-subtle);
+    }
+
+    .mobileBrand {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 800;
+        color: var(--color-primary);
+        font-size: 1.1rem;
+        letter-spacing: -0.01em;
+    }
+
+    .backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.4);
+        z-index: 998;
+        animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
 }

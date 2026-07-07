@@ -66,6 +66,17 @@
     --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+[data-theme="dark"] {
+    --bg-app: #090d16;
+    --bg-card: #121824;
+    --bg-sidebar: #0f172a;
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+    --text-light: #94a3b8;
+    --border-card: rgba(255, 255, 255, 0.08);
+    --border-subtle: rgba(255, 255, 255, 0.04);
+}
+
 /* ==========================================================================
    2. RESET
    ========================================================================== */
@@ -113,7 +124,8 @@ a { color: inherit; text-decoration: none; }
 .app-container {
     display: flex;
     width: 100vw;
-    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
 }
 
 .sidebar-wrapper {
@@ -154,6 +166,8 @@ a { color: inherit; text-decoration: none; }
     background-color: var(--bg-app);
     padding: clamp(1.5rem, 3vw, 3rem);
     max-width: calc(100vw - var(--sidebar-width));
+    height: 100%;
+    overflow-y: auto;
 }
 
 /* ==========================================================================
@@ -532,4 +546,24 @@ a { color: inherit; text-decoration: none; }
 
 .btn-secondary:hover {
     background-color: var(--border-subtle);
+}
+
+/* ==========================================================================
+   7. RESPONSIVIDAD GLOBAL (App Shell)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    .main-wrapper {
+        max-width: 100%;
+        width: 100%;
+        padding: 1.25rem 1rem;
+        height: auto;
+        overflow: visible;
+    }
 }

@@ -1,0 +1,676 @@
+/* ==========================================================================
+   FinanzIA - Reportes Module CSS (CSS Module version)
+   ========================================================================== */
+
+/* Header page layout */
+.pageHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.headerTitle {
+    font-size: var(--fs-xl);
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+    color: var(--text-main);
+}
+
+.headerSubtitle {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.datepicker {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+}
+.datepicker:hover {
+    background-color: var(--border-subtle);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.btnPrimary {
+    background-color: var(--color-primary);
+    color: white;
+}
+.btnPrimary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btnSecondary {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-card);
+    box-shadow: var(--shadow-sm);
+}
+.btnSecondary:hover {
+    background-color: var(--border-subtle);
+}
+
+/* Tabs */
+.navTabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border-card);
+    margin-bottom: 2rem;
+    overflow-x: auto;
+    scrollbar-width: none; /* Firefox */
+}
+.navTabs::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+}
+
+.navTab {
+    padding: 0.85rem 1.25rem;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    position: relative;
+    transition: var(--transition-smooth);
+    white-space: nowrap;
+}
+.navTab:hover { color: var(--text-main); }
+.navTabActive {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+.navTabActive::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-primary);
+    border-radius: 2px 2px 0 0;
+}
+
+/* Metrics Grid */
+.metricsGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+}
+
+@media (max-width: 1200px) {
+    .metricsGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+@media (max-width: 768px) {
+    .metricsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 480px) {
+    .metricsGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.metricCard {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.metricLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+}
+
+.metricValue {
+    font-size: var(--fs-md);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+}
+
+.metricTrend {
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+}
+.trendUp { color: var(--color-success); }
+.trendWarn { color: var(--color-warning); }
+
+.metricTrend span {
+    color: var(--text-light);
+    font-weight: 400;
+}
+
+.metricIcon {
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Main Grid */
+.mainGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 1150px) {
+    .mainGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.widgetCard {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+}
+
+.widgetHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.1rem;
+}
+
+.widgetTitle {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--fs-base);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+}
+
+.periodSelect, .dropdownSelect {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+
+.widgetLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+    margin-top: 1rem;
+    align-self: flex-start;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+.widgetLink:hover { text-decoration: underline; }
+
+/* Composed Chart Legend */
+.igLegend {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-bottom: 0.85rem;
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.legendDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legendDash {
+    width: 16px;
+    height: 2px;
+    border-top: 2px dashed var(--text-light);
+    flex-shrink: 0;
+}
+
+.igChartArea {
+    position: relative;
+    height: 200px;
+    width: 100%;
+}
+
+.igTipBanner {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-app);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    margin-top: 1rem;
+    line-height: 1.4;
+}
+
+/* Donut categories row */
+.catDonutRow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.catDonutWrap {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+}
+
+.catDonutCenter {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.catDonutValue {
+    font-size: var(--fs-base);
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+}
+
+.catDonutLabel {
+    font-size: 10px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.catLegend {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 200px;
+}
+
+.catRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--fs-xs);
+}
+
+.catDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.catName {
+    flex: 1;
+    color: var(--text-muted);
+}
+
+.catPct {
+    font-weight: 700;
+    color: var(--text-main);
+    min-width: 32px;
+    text-align: right;
+}
+
+.catVal {
+    color: var(--text-muted);
+    font-size: 11px;
+    min-width: 64px;
+    text-align: right;
+}
+
+/* Waterfall Chart area */
+.wfChartArea {
+    position: relative;
+    height: 200px;
+    width: 100%;
+}
+
+/* Bottom Grid layout */
+.bottomGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 1150px) {
+    .bottomGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Resumen por Cuenta Table */
+.accountTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.accountTable th {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-card);
+    text-align: left;
+}
+.accountTable th:not(:first-child) { text-align: right; }
+
+.accountTable td {
+    padding: 0.8rem 0;
+    font-size: var(--fs-xs);
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: middle;
+}
+.accountTable tbody tr:last-child td { border-bottom: none; }
+
+.accCell {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.accIcon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.accName {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.accValue {
+    text-align: right;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.accNetPos { text-align: right; font-weight: 700; color: var(--color-success); font-size: var(--fs-xs); }
+.accNetNeg { text-align: right; font-weight: 700; color: var(--color-danger);  font-size: var(--fs-xs); }
+
+/* Top Gastos list */
+.topList {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.topItem {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+.topItem:last-child { border-bottom: none; }
+
+.topIcon {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 15px;
+}
+
+.topName {
+    flex: 1;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.topBarWrap {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.topTrack {
+    width: 80px;
+    height: 5px;
+    background-color: var(--border-subtle);
+    border-radius: 100px;
+    overflow: hidden;
+}
+
+.topFill {
+    height: 100%;
+    border-radius: 100px;
+    background-color: #f59e0b;
+}
+
+.topPct {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    min-width: 28px;
+    text-align: right;
+}
+
+.topVal {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--text-main);
+    min-width: 72px;
+    text-align: right;
+}
+
+/* Saved Reports */
+.savedList {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.savedItem {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    text-decoration: none;
+}
+.savedItem:last-child { border-bottom: none; }
+.savedItem:hover { padding-left: 0.15rem; }
+
+.savedIcon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.savedBody { flex: 1; min-width: 0; }
+
+.savedName {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.savedSub {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 1px;
+}
+
+.savedDots {
+    color: var(--text-light);
+    font-size: 14px;
+    letter-spacing: 1px;
+    padding: 0.25rem 0.4rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.savedDots:hover {
+    background-color: var(--border-subtle);
+    color: var(--text-main);
+}
+
+.savedArrow {
+    color: var(--text-light);
+}
+
+/* Tip banner */
+.tipBanner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    box-shadow: var(--shadow-sm);
+    flex-wrap: wrap;
+    line-height: 1.4;
+}
+
+.tipLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.tipLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+}
+.tipLink:hover { text-decoration: underline; }
+
+/* Custom Tooltip style for Recharts */
+.customTooltip {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem;
+    box-shadow: var(--shadow-md);
+}
+
+.tooltipLabel {
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: var(--text-main);
+}
+
+.tooltipRow {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
