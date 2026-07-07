@@ -1,0 +1,24 @@
+===============================================================================
+ARQUITECTURA DE COMPONENTES ATÓMICOS Y UI GENÉRICOS (DRY)
+===============================================================================
+
+1. PRINCIPIOS DE MODULARIZACIÓN
+-------------------------------------------------------------------------------
+- Reutilización estricta de componentes presentacionales alojados en src/shared/ui/.
+- Centralización de layouts comunes mediante CSS Grid nativo adaptativo.
+- Unificación de inputs y controladores de filtrado de datos bajo Yoda Syntax.
+- Aislamiento absoluto de estilos dinámicos utilizando variables de globals.css.
+
+2. COMPONENTES A ABSTRAER / CENTRALIZAR EN SHARED
+-------------------------------------------------------------------------------
+src/shared/ui/
+├── SectionHeader/SectionHeader.tsx   -> Encabezado de página interna (Título, subtítulo, acciones).
+├── MetricsGrid/MetricsGrid.tsx       -> Extracción del contenedor Grid para MetricCards.
+├── SearchInput/SearchInput.tsx       -> Input de búsqueda con el SVG de lupa unificado.
+└── SelectFilter/SelectFilter.tsx     -> Selector modular para filtros o cambios de orden.
+
+3. COMPONENTES VALIDADOS EXISTENTES EN SHARED
+-------------------------------------------------------------------------------
+- src/shared/ui/MetricCard/           -> Tarjeta genérica de métricas e indicadores.
+- src/shared/ui/Tabs/                 -> Selector de pestañas horizontales.
+- src/shared/ui/Form/                 -> Inputs y Selects base para modales.

@@ -1,0 +1,18 @@
+===============================================================================
+HOJA DE RUTA: MODULARIZACIÓN ATÓMICA Y CENTRALIZACIÓN DRY
+===============================================================================
+
+[x] TAREA 1: Modificar y Centralizar Componentes de UI Genéricos
+    [x] Refactorizar src/shared/ui/Header/Header.tsx (Hacerlo genérico y desacoplado)
+    [x] Crear src/shared/ui/MetricsGrid/MetricsGrid.tsx (Abstraer el contenedor de tarjetas)
+    [x] Crear src/shared/ui/SearchInput/SearchInput.tsx (Abstraer input con SVG lupa)
+    [x] Crear src/shared/ui/SelectFilter/SelectFilter.tsx (Abstraer selectores de orden/filtro)
+
+[x] TAREA 2: Refactorizar y Limpiar las Vistas Core del SaaS (Remover DRY)
+    [x] Refactorizar src/app/[lang]/metas/page.tsx
+    [x] Refactorizar src/app/[lang]/facturacion/page.tsx
+    [x] Refactorizar src/app/[lang]/inversiones/page.tsx
+    [x] Refactorizar src/app/[lang]/integraciones/page.tsx
+    [x] Refactorizar src/app/[lang]/configuracion/page.tsx
+
+[x] TAREA 3: Auditoría final de Yoda compliance y consistencia semántica

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Widget – Preview</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #080a10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    /* ── Card ──────────────────────────────────── */
+    .card {
+      background: #0f1219;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 1.5rem;
+      width: 380px;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.03),
+        0 4px 24px rgba(0,0,0,0.45);
+    }
+
+    /* ── Header ────────────────────────────────── */
+    .widget-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+    .widget-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #e8eaf0;
+      letter-spacing: -0.01em;
+    }
+    .widget-link {
+      font-size: 11px;
+      color: #5b8def;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .widget-link:hover { color: #7da8f7; text-decoration: underline; }
+
+    /* ── Donut ──────────────────────────────────── */
+    .donut-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .donut-wrapper {
+      position: relative;
+      width: 110px;
+      height: 110px;
+    }
+    .donut-svg {
+      width: 110px;
+      height: 110px;
+      transform: rotate(-90deg);
+    }
+    .donut-track {
+      fill: none;
+      stroke: rgba(255,255,255,0.06);
+      stroke-width: 9;
+    }
+    .donut-fill {
+      fill: none;
+      stroke-width: 9;
+      stroke-linecap: round;
+      stroke-dasharray: 283;
+      stroke-dashoffset: 283;
+      animation: donutFill 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+    }
+    @keyframes donutFill {
+      to { stroke-dashoffset: var(--target-offset); }
+    }
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .donut-pct {
+      font-family: 'Outfit', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: #f0f2f7;
+      line-height: 1;
+    }
+    .donut-sub {
+      font-size: 8px;
+      color: rgba(255,255,255,0.3);
+      font-weight: 500;
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Category Rows ─────────────────────────── */
+    .budget-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .budget-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Top line: icon + name ........... pct% */
+    .budget-row-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .budget-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .budget-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #d0d4de;
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .budget-pct {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.38);
+      flex-shrink: 0;
+    }
+
+    /* Progress bar with glow */
+    .bar-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 100px;
+      overflow: visible;
+      position: relative;
+      margin-left: 34px;   /* align with text after icon */
+      width: calc(100% - 34px);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      position: relative;
+      width: 0;
+      animation: barGrow 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      animation-delay: var(--bar-delay, 0.4s);
+    }
+    @keyframes barGrow {
+      to { width: var(--bar-width); }
+    }
+    .bar-fill::after {
+      content: '';
+      position: absolute;
+      inset: -2px 0;
+      border-radius: 100px;
+      background: inherit;
+      filter: blur(4px);
+      opacity: 0.25;
+    }
+
+    /* Bottom amounts: $spent ........... $limit */
+    .budget-row-bottom {
+      display: flex;
+      justify-content: space-between;
+      margin-left: 34px;
+      width: calc(100% - 34px);
+    }
+    .budget-amount-left {
+      font-size: 9.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.35);
+    }
+    .budget-amount-right {
+      font-size: 9.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ── Footer Total ──────────────────────────── */
+    .budget-footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin-top: 16px;
+      padding-top: 14px;
+    }
+    .footer-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .footer-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #c8ccd6;
+    }
+    .footer-pct {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.35);
+    }
+    .footer-bar-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 100px;
+      overflow: visible;
+      position: relative;
+    }
+    .footer-bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      width: 0;
+      position: relative;
+      animation: barGrow 1s cubic-bezier(0.4, 0, 0.2, 1) 0.9s forwards;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    }
+    .footer-bar-fill::after {
+      content: '';
+      position: absolute;
+      inset: -2px 0;
+      border-radius: 100px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      filter: blur(4px);
+      opacity: 0.2;
+    }
+    .footer-row-bottom {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+    .footer-amount-left {
+      font-size: 9.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.35);
+    }
+    .footer-amount-right {
+      font-size: 9.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.25);
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="widget-header">
+    <h3 class="widget-title">Presupuesto mayo</h3>
+    <a href="#" class="widget-link">Ver detalles</a>
+  </div>
+
+  <!-- Donut -->
+  <div class="donut-section">
+    <div class="donut-wrapper">
+      <svg class="donut-svg" viewBox="0 0 110 110">
+        <defs>
+          <linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3b82f6" />
+            <stop offset="50%" stop-color="#8b5cf6" />
+            <stop offset="100%" stop-color="#06b6d4" />
+          </linearGradient>
+        </defs>
+        <circle class="donut-track" cx="55" cy="55" r="45" />
+        <!-- 283 * (1 - 0.61) ≈ 110 -->
+        <circle class="donut-fill" cx="55" cy="55" r="45"
+          stroke="url(#donutGrad)"
+          style="--target-offset: 110;" />
+      </svg>
+      <div class="donut-center">
+        <span class="donut-pct">61%</span>
+        <span class="donut-sub">consumido</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Budget rows -->
+  <div class="budget-list">
+
+    <!-- Vivienda -->
+    <div class="budget-row">
+      <div class="budget-row-top">
+        <div class="budget-icon" style="background: rgba(10,82,245,0.15);">🏠</div>
+        <span class="budget-name">Vivienda</span>
+        <span class="budget-pct" style="color: #0a52f5;">67%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="--bar-width: 67%; --bar-delay: 0.4s; background: #0a52f5;"></div>
+      </div>
+      <div class="budget-row-bottom">
+        <span class="budget-amount-left">$1,200</span>
+        <span class="budget-amount-right">$1,800</span>
+      </div>
+    </div>
+
+    <!-- Alimentación -->
+    <div class="budget-row">
+      <div class="budget-row-top">
+        <div class="budget-icon" style="background: rgba(16,185,129,0.15);">🍽️</div>
+        <span class="budget-name">Alimentación</span>
+        <span class="budget-pct" style="color: #10b981;">65%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="--bar-width: 65%; --bar-delay: 0.5s; background: #10b981;"></div>
+      </div>
+      <div class="budget-row-bottom">
+        <span class="budget-amount-left">$650</span>
+        <span class="budget-amount-right">$1,000</span>
+      </div>
+    </div>
+
+    <!-- Transporte -->
+    <div class="budget-row">
+      <div class="budget-row-top">
+        <div class="budget-icon" style="background: rgba(245,158,11,0.15);">🚗</div>
+        <span class="budget-name">Transporte</span>
+        <span class="budget-pct" style="color: #f59e0b;">63%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="--bar-width: 63%; --bar-delay: 0.6s; background: #f59e0b;"></div>
+      </div>
+      <div class="budget-row-bottom">
+        <span class="budget-amount-left">$250</span>
+        <span class="budget-amount-right">$400</span>
+      </div>
+    </div>
+
+    <!-- Entretenimiento -->
+    <div class="budget-row">
+      <div class="budget-row-top">
+        <div class="budget-icon" style="background: rgba(139,92,246,0.15);">🎬</div>
+        <span class="budget-name">Entretenimiento</span>
+        <span class="budget-pct" style="color: #8b5cf6;">50%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="--bar-width: 50%; --bar-delay: 0.7s; background: #8b5cf6;"></div>
+      </div>
+      <div class="budget-row-bottom">
+        <span class="budget-amount-left">$150</span>
+        <span class="budget-amount-right">$300</span>
+      </div>
+    </div>
+
+    <!-- Otros -->
+    <div class="budget-row">
+      <div class="budget-row-top">
+        <div class="budget-icon" style="background: rgba(203,213,225,0.1);">📦</div>
+        <span class="budget-name">Otros</span>
+        <span class="budget-pct" style="color: #94a3b8;">40%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="--bar-width: 40%; --bar-delay: 0.8s; background: #94a3b8;"></div>
+      </div>
+      <div class="budget-row-bottom">
+        <span class="budget-amount-left">$200</span>
+        <span class="budget-amount-right">$500</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer total -->
+  <div class="budget-footer">
+    <div class="footer-row-top">
+      <span class="footer-label">Total general</span>
+      <span class="footer-pct">61%</span>
+    </div>
+    <div class="footer-bar-track">
+      <div class="footer-bar-fill" style="--bar-width: 61%;"></div>
+    </div>
+    <div class="footer-row-bottom">
+      <span class="footer-amount-left">$2,450</span>
+      <span class="footer-amount-right">$4,000</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
