@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Outfit } from "next/font/google";
 import "../globals.css";
-import { Sidebar } from "@/shared/ui/Sidebar/Sidebar";
-import fs from 'fs/promises';
-import path from 'path';
+import { dal } from "@/shared/services/dal";
+import { ProfileProvider } from "@/features/profile/context/ProfileContext";
+import { ToastProvider } from "@/shared/ui/feedback/Toast/ToastContext";
 
 const inter = Inter({
   variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
 });
 
@@ -17,12 +22,12 @@ export const metadata: Metadata = {
 
 async function getTheme(): Promise<string> {
   try {
-    const dbPath = path.join(process.cwd(), 'src/shared/db/db.json');
-    const data = await fs.readFile(dbPath, 'utf-8');
-    const db = JSON.parse(data);
-    return db.profile?.theme === 'Oscuro' ? 'dark' : 'light';
+    const profileRes = await dal.getProfile();
+    if (profileRes.isOk && profileRes.value) {
+      return profileRes.value.theme === 'Oscuro' || profileRes.value.theme === 'dark' ? 'dark' : 'light';
+    }
+    return 'dark';
   } catch (error) {
-    console.error('Error reading theme in layout', error);
     return 'dark';
   }
 }
@@ -35,16 +40,25 @@ export default async function RootLayout({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  const theme = await getTheme();
+
+  const profileRes = await dal.getProfile();
+  const profile = profileRes.isOk ? profileRes.value : null;
+  const theme = profile?.theme === 'Oscuro' || profile?.theme === 'dark' ? 'dark' : 'light';
 
   return (
-    <html lang={lang || "es"} data-theme={theme}>
-      <body className={inter.variable}>
-        <div className="app-container">
-          <Sidebar lang={lang || "es"} />
-          <main className="main-wrapper">{children}</main>
-        </div>
+    <html lang={lang || "es"} data-theme={theme} className={`${inter.variable} ${outfit.variable}`}>
+      <body className={`${inter.variable} ${outfit.variable}`}>
+        <ToastProvider>
+          <ProfileProvider initialProfile={profile}>
+            {children}
+          </ProfileProvider>
+        </ToastProvider>
       </body>
     </html>
   );
+}
+
+
+export function generateStaticParams() {
+  return [{ lang: "es" }, { lang: "en" }];
 }

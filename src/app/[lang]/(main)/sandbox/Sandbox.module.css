@@ -1,0 +1,280 @@
+.sandboxContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    background: rgba(15, 23, 42, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 0.75px solid var(--border-card);
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.controlSection {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.controlLabel {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-main);
+    min-width: 160px;
+}
+
+.buttonGroup {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.controlBtn {
+    padding: 0.5rem 1rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    border: 0.75px solid var(--border-card);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.controlBtn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+}
+
+.controlBtn.active {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+/* Presets layout styling */
+.presetGroup {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.presetBtn {
+    padding: 0.4rem 0.75rem;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    border: 0.75px solid var(--border-card);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.presetBtn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-main);
+}
+
+.presetBtn.presetActive {
+    background: rgba(59, 130, 246, 0.2);
+    color: #3b82f6;
+    border-color: rgba(59, 130, 246, 0.5);
+}
+
+/* Select inputs */
+.selectGroup {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.selectLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--fs-xs);
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.selectInput {
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 0.75px solid var(--border-card);
+    background: rgba(15, 23, 42, 0.6);
+    color: var(--text-main);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+}
+
+.selectInput:focus {
+    border-color: var(--color-primary);
+}
+
+/* Indicators */
+.sizeIndicator {
+    font-size: var(--fs-sm);
+    color: var(--text-light);
+    background: rgba(15, 23, 42, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--color-primary);
+    display: inline-block;
+    width: fit-content;
+}
+
+.gridIndicator {
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+}
+
+/* Free Resize Wrapper and Container */
+.resizableWrapper {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 2.5rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--border-card);
+    min-height: 520px;
+    overflow: auto;
+}
+
+.resizableContainer {
+    position: relative;
+    min-width: 180px;
+    min-height: 120px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-md);
+}
+
+.contentWrapper {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+/* Drag Handles styling */
+.handleRight {
+    position: absolute;
+    top: 0;
+    right: -4px;
+    bottom: 0;
+    width: 8px;
+    cursor: ew-resize;
+    background: transparent;
+    z-index: 10;
+    transition: background-color 0.2s;
+}
+.handleRight:hover {
+    background-color: rgba(59, 130, 246, 0.4);
+}
+
+.handleBottom {
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    right: 0;
+    height: 8px;
+    cursor: ns-resize;
+    background: transparent;
+    z-index: 10;
+    transition: background-color 0.2s;
+}
+.handleBottom:hover {
+    background-color: rgba(59, 130, 246, 0.4);
+}
+
+.handleCorner {
+    position: absolute;
+    right: -5px;
+    bottom: -5px;
+    width: 14px;
+    height: 14px;
+    cursor: se-resize;
+    background: transparent;
+    z-index: 11;
+    border-right: 3px solid var(--text-light);
+    border-bottom: 3px solid var(--text-light);
+    opacity: 0.4;
+    transition: opacity 0.2s;
+}
+.handleCorner:hover {
+    opacity: 1;
+}
+
+/* Dashboard Mock Grid and Layout styling */
+.dashboardGridMock {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 37.5px;
+    gap: 0.9375rem;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.15);
+    border: 1px dashed var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    position: relative;
+    box-sizing: border-box;
+    min-height: 520px;
+}
+
+.mockWidgetWrapper {
+    grid-column: span 4;
+    grid-row: span 6;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.tabsHeader {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border-card);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.tabButton {
+    padding: 0.5rem 1rem;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-light);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tabButton:hover {
+    color: var(--text-main);
+}
+
+.tabButtonActive {
+    color: var(--color-primary, #6366f1);
+    border-bottom-color: var(--color-primary, #6366f1);
+}
+
