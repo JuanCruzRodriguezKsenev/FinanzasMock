@@ -1,0 +1,38 @@
+.container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+}
+
+.select {
+    width: 100%;
+    padding: 0.55rem 2rem 0.55rem 0.85rem;
+    font-size: var(--fs-xs, 0.75rem);
+    background-color: var(--bg-card, #1e293b);
+    border: 1px solid var(--border-card, rgba(255, 255, 255, 0.08));
+    border-radius: var(--radius-sm, 4px);
+    color: var(--text-main, #f8fafc);
+    cursor: pointer;
+    outline: none;
+    WebkitAppearance: none;
+    MozAppearance: none;
+    appearance: none;
+    transition: border-color 0.2s ease;
+}
+
+.select:focus {
+    border-color: var(--color-primary, #3b82f6);
+}
+
+.option {
+    background-color: #1e293b;
+    color: #f8fafc;
+}
+
+.icon {
+    position: absolute;
+    right: 0.85rem;
+    pointer-events: none;
+    stroke: var(--text-muted, #94a3b8);
+}

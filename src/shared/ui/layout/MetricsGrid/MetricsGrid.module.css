@@ -1,0 +1,8 @@
+.metricsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 0.9375rem;
+    margin-bottom: 1.5rem;
+    width: 100%;
+    align-items: stretch;
+}

@@ -1,0 +1,21 @@
+.deleteBtn {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+}
+
+.confirmContainer {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.confirmBtn {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+    min-width: 5.5rem;
+}
+
+.cancelBtn {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+}

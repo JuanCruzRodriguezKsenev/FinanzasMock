@@ -1,0 +1,288 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  background-color: var(--bg-card-glass);
+  backdrop-filter: blur(12px) saturate(180%);
+  border-bottom: 1px solid var(--border-card-glass);
+  transition: var(--transition-smooth);
+  box-sizing: border-box;
+  z-index: var(--z-navbar);
+}
+
+/* Position variants */
+.position-top {
+  position: static;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  flex-direction: row;
+}
+
+.position-bottom {
+  position: static;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  flex-direction: row;
+}
+
+.position-left {
+  position: relative;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 17.5rem;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-card-glass);
+}
+
+.position-right {
+  position: fixed;
+  right: 0;
+  top: 0;
+  height: 100vh;
+  width: 17.5rem;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-left: 1px solid var(--border-card-glass);
+}
+
+/* Direction variants */
+.direction-row {
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.direction-column {
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* Padding variants */
+.padding-small {
+  padding: 0.5rem 1rem;
+}
+
+.padding-medium {
+  padding: 0.75rem 1.25rem;
+}
+
+.padding-large {
+  padding: 1.25rem 1.75rem;
+}
+
+/* Utility classes */
+.sticky {
+  position: sticky;
+}
+
+.shadow {
+  box-shadow: var(--shadow-sm);
+}
+
+/* --- BRAND --- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0.35rem 0;
+  user-select: none;
+  transition: opacity 0.2s ease;
+  text-decoration: none;
+}
+
+.brand:hover {
+  opacity: 0.8;
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* --- NAV --- */
+.nav {
+  display: flex;
+  flex-direction: row;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+/* Gap variants */
+.gap-small {
+  gap: 0.375rem;
+}
+
+.gap-medium {
+  gap: 0.75rem;
+}
+
+.gap-large {
+  gap: 1.25rem;
+}
+
+/* Alignment variants */
+.align-start {
+  justify-content: flex-start;
+}
+
+.align-center {
+  justify-content: center;
+}
+
+.align-end {
+  justify-content: flex-end;
+}
+
+/* --- ITEM --- */
+.item {
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+}
+
+.item:hover:not(.disabled) .link {
+  color: var(--color-primary);
+  background-color: var(--border-subtle);
+}
+
+.item.active .link {
+  color: var(--color-primary);
+  font-weight: 600;
+  background-color: var(--border-subtle);
+}
+
+.item.active .link::after {
+  content: "";
+  position: absolute;
+  bottom: -0.25rem;
+  left: 0.65rem;
+  right: 0.65rem;
+  height: 2px;
+  background-color: var(--color-primary);
+  border-radius: 1px;
+}
+
+.item.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.item.disabled .link {
+  color: var(--text-muted);
+}
+
+/* --- END --- */
+.end {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-left: auto;
+  gap: 0.75rem;
+}
+
+/* --- DIVIDER --- */
+.divider {
+  background-color: var(--border-card);
+}
+
+.horizontal {
+  width: 1px;
+  height: 1.25rem;
+  margin: 0 0.5rem;
+}
+
+.vertical {
+  width: 100%;
+  height: 1px;
+  margin: 0.5rem 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .padding-small {
+    padding: 0.35rem 0.5rem;
+  }
+
+  .padding-medium {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .padding-large {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .brand {
+    font-size: var(--fs-sm);
+    gap: 0.35rem;
+    padding: 0.15rem 0;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+  }
+
+  .gap-small {
+    gap: 0.2rem;
+  }
+
+  .gap-medium {
+    gap: 0.35rem;
+  }
+
+  .gap-large {
+    gap: 0.5rem;
+  }
+
+  .link {
+    padding: 0.25rem 0.5rem;
+    font-size: var(--fs-xs);
+  }
+
+  .end {
+    gap: 0.35rem;
+    margin-left: auto;
+  }
+
+  .vertical {
+    display: none;
+  }
+
+  .horizontal {
+    height: 1rem;
+    margin: 0 0.35rem;
+  }
+}

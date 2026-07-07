@@ -10,6 +10,7 @@
     --color-primary: #0a52f5;
     --color-primary-light: #edf2ff;
     --color-primary-hover: #0843c9;
+    --color-primary-text: var(--color-primary);
 
     /* Estados Semánticos */
     --color-success: #10b981;
@@ -32,49 +33,90 @@
     --bg-app: #f8fafc;
     --bg-card: #ffffff;
     --bg-sidebar: #ffffff;
+    --bg-card-glass: rgba(255, 255, 255, 0.45);
+    --border-card-glass: rgba(0, 0, 0, 0.06);
 
     /* Jerarquía del Texto */
     --text-main: #0f172a;
     --text-muted: #475569;
-    --text-light: #94a3b8;
+    --text-light: #576880; /* Contrast compliant for light mode */
 
     /* Bordes y Separadores */
     --border-card: #e2e8f0;
     --border-subtle: #f1f5f9;
 
     /* Tipografía y Escala Dinámica */
-    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: var(--font-outfit, sans-serif);
+    --font-sans: var(--font-inter, sans-serif);
 
-    --fs-xs: clamp(0.75rem, 0.7rem + 0.2vw, 0.85rem);
-    --fs-sm: clamp(0.85rem, 0.8rem + 0.25vw, 0.95rem);
-    --fs-base: clamp(0.95rem, 0.9rem + 0.3vw, 1.05rem);
-    --fs-md: clamp(1.15rem, 1.1rem + 0.4vw, 1.35rem);
-    --fs-lg: clamp(1.4rem, 1.3rem + 0.5vw, 1.65rem);
-    --fs-xl: clamp(1.75rem, 1.6rem + 0.7vw, 2.25rem);
+    --color-scrollbar: rgba(0, 0, 0, 0.15);
+    --color-scrollbar-hover: rgba(0, 0, 0, 0.3);
+
+    --fs-xs: clamp(0.525rem, 0.4875rem + 0.1125vw, 0.6rem);
+    --fs-sm: clamp(0.6rem, 0.5625rem + 0.135vw, 0.675rem);
+    --fs-base: clamp(0.675rem, 0.6375rem + 0.15vw, 0.735rem);
+    --fs-md: clamp(0.825rem, 0.7875rem + 0.225vw, 0.9375rem);
+    --fs-lg: clamp(0.975rem, 0.9375rem + 0.3vw, 1.125rem);
+    --fs-xl: clamp(1.2rem, 1.125rem + 0.375vw, 1.5rem);
 
     /* Radios y Sombras */
-    --radius-sm: 0.5rem;
-    --radius-md: 0.75rem;
-    --radius-lg: 1rem;
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5625rem;
+    --radius-lg: 0.75rem;
 
-    --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.03), 0 1px 3px 0 rgba(0,0,0,0.02);
-    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.04);
-    --shadow-lg: 0 10px 24px -4px rgba(0,0,0,0.10), 0 4px 8px -2px rgba(0,0,0,0.06);
+    --shadow-sm: 0 0.75px 1.5px 0 rgba(0,0,0,0.03), 0 0.75px 2.25px 0 rgba(0,0,0,0.02);
+    --shadow-md: 0 3px 4.5px -0.75px rgba(0,0,0,0.05), 0 1.5px 3px -1.5px rgba(0,0,0,0.04);
+    --shadow-lg: 0 7.5px 18px -3px rgba(0,0,0,0.10), 0 3px 6px -1.5px rgba(0,0,0,0.06);
 
-    /* Dimensiones Estructurales */
-    --sidebar-width: clamp(220px, 17vw, 260px);
+    --sidebar-width: clamp(150px, 10.5vw, 172.5px);
     --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* ── Escala Semántica de Z-Index ────────────────── */
+    --z-under: -1;
+    --z-base: 0;
+    --z-active: 1;
+    --z-hover: 2;
+    --z-sticky-footer: 10;
+    --z-sticky-header: 15;
+    --z-toolbar: 50;
+    --z-navbar: 100;
+    --z-dropdown: 100;
+    --z-toolbar-popup: 200;
+    --z-backdrop: 990;
+    --z-sidebar: 1000;
+    --z-modal: 1000;
+    --z-dialog: 9999;
+    --z-toast: 10000;
 }
 
 [data-theme="dark"] {
     --bg-app: #090d16;
     --bg-card: #121824;
     --bg-sidebar: #0f172a;
+    --bg-card-glass: rgba(18, 24, 36, 0.45);
+    --border-card-glass: rgba(255, 255, 255, 0.08);
     --text-main: #f8fafc;
     --text-muted: #cbd5e1;
-    --text-light: #94a3b8;
+    --text-light: #94a3b8; /* Original lighter color for dark mode */
     --border-card: rgba(255, 255, 255, 0.08);
     --border-subtle: rgba(255, 255, 255, 0.04);
+
+    /* Textos semánticos adaptados para lectura sobre fondos oscuros */
+    --color-primary-text: #93c5fd;
+    --color-success-text: #34d399;
+    --color-danger-text: #fda4af;
+    --color-warning-text: #fbbf24;
+    --color-purple-text: #c084fc;
+
+    /* Fondos semánticos adaptados para modo oscuro (traslúcidos y menos intensos) */
+    --color-primary-light: rgba(10, 82, 245, 0.18);
+    --color-success-light: rgba(16, 185, 129, 0.18);
+    --color-danger-light: rgba(244, 63, 94, 0.18);
+    --color-warning-light: rgba(245, 158, 11, 0.18);
+    --color-purple-light: rgba(139, 92, 246, 0.18);
+
+    --color-scrollbar: rgba(255, 255, 255, 0.15);
+    --color-scrollbar-hover: rgba(255, 255, 255, 0.3);
 }
 
 /* ==========================================================================
@@ -96,6 +138,11 @@ body {
     overflow-x: hidden;
 }
 
+h1, h2, h3, h4, h5, h6, .widgetTitle, .heroLabel {
+    font-family: var(--font-display);
+    letter-spacing: -0.0075em;
+}
+
 button, input, select {
     font-family: inherit;
     font-size: inherit;
@@ -107,16 +154,6 @@ button, input, select {
 
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
-
-/* span{
-    width: fit-content;
-    height: fit-content;
-
-    display: flex;
-
-    justify-content: center;
-    align-items: center;
-} */
 
 /* ==========================================================================
    3. LAYOUT ESTRUCTURAL (App Shell)
@@ -132,10 +169,10 @@ a { color: inherit; text-decoration: none; }
     width: var(--sidebar-width);
     min-width: var(--sidebar-width);
     background-color: var(--bg-sidebar);
-    border-right: 1px solid var(--border-card);
+    border-right: 0.75px solid var(--border-card);
     display: flex;
     flex-direction: column;
-    padding: 1.75rem 1.25rem 1.5rem;
+    padding: 1.3125rem 0.9375rem 1.125rem;
     height: 100vh;
     position: sticky;
     top: 0;
@@ -143,28 +180,10 @@ a { color: inherit; text-decoration: none; }
     overflow-x: hidden;
 }
 
-/* Scrollbar personalizada para el sidebar */
-.sidebar-wrapper::-webkit-scrollbar {
-    width: 4px;
-}
-
-.sidebar-wrapper::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.sidebar-wrapper::-webkit-scrollbar-thumb {
-    background: rgba(0, 0, 0, 0.05);
-    border-radius: 10px;
-}
-
-.sidebar-wrapper:hover::-webkit-scrollbar-thumb {
-    background: rgba(0, 0, 0, 0.1);
-}
-
 .main-wrapper {
     flex-grow: 1;
     background-color: var(--bg-app);
-    padding: clamp(1.5rem, 3vw, 3rem);
+    padding: clamp(0.75rem, 1.5vw, 1.5rem);
     max-width: calc(100vw - var(--sidebar-width));
     height: 100%;
     overflow-y: auto;
@@ -176,12 +195,12 @@ a { color: inherit; text-decoration: none; }
 .sidebar-brand {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    font-size: 1.3rem;
+    gap: 0.4875rem;
+    font-size: 0.975rem;
     font-weight: 800;
     color: var(--color-primary);
-    margin-bottom: 2rem;
-    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.015em;
     flex-shrink: 0;
 }
 
@@ -192,7 +211,7 @@ a { color: inherit; text-decoration: none; }
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 0.1rem;
+    gap: 0.075rem;
     margin-bottom: auto;
     flex-shrink: 0;
 }
@@ -200,8 +219,8 @@ a { color: inherit; text-decoration: none; }
 .sidebar-link {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.6rem 0.85rem;
+    gap: 0.5625rem;
+    padding: 0.45rem 0.6375rem;
     color: var(--text-muted);
     font-size: var(--fs-sm);
     font-weight: 500;
@@ -240,21 +259,21 @@ a { color: inherit; text-decoration: none; }
    ========================================================================== */
 .sidebar-plan-box {
     background-color: var(--bg-app);
-    border: 1px solid var(--border-card);
+    border: 0.75px solid var(--border-card);
     border-radius: var(--radius-md);
-    padding: 1rem 1.1rem;
-    margin-top: 1.25rem;
-    margin-bottom: 1.25rem;
+    padding: 0.75rem 0.825rem;
+    margin-top: 0.9375rem;
+    margin-bottom: 0.9375rem;
     flex-shrink: 0;
 }
 
 .plan-box-title {
     font-size: var(--fs-xs);
     font-weight: 700;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.3rem;
     display: flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.2625rem;
     color: var(--text-main);
 }
 
@@ -262,7 +281,7 @@ a { color: inherit; text-decoration: none; }
     font-size: var(--fs-xs);
     color: var(--text-muted);
     line-height: 1.4;
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.6375rem;
 }
 
 /* ==========================================================================
@@ -277,13 +296,13 @@ a { color: inherit; text-decoration: none; }
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border-card);
+    padding-top: 0.75rem;
+    border-top: 0.75px solid var(--border-card);
     cursor: pointer;
     border-radius: var(--radius-sm);
-    padding: 0.75rem 0.5rem;
+    padding: 0.5625rem 0.375rem;
     transition: var(--transition-smooth);
-    border-top: 1px solid var(--border-card);
+    border-top: 0.75px solid var(--border-card);
     margin-top: 0;
 }
 
@@ -294,19 +313,19 @@ a { color: inherit; text-decoration: none; }
 .profile-meta {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.4875rem;
     min-width: 0;
 }
 
 .profile-avatar {
-    width: 36px;
-    height: 36px;
+    width: 27px;
+    height: 27px;
     border-radius: 50%;
     background-color: var(--border-subtle);
     background-size: cover;
     background-position: center;
     flex-shrink: 0;
-    border: 2px solid var(--border-card);
+    border: 1.5px solid var(--border-card);
 }
 
 .profile-info {
@@ -323,7 +342,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .profile-email {
-    font-size: 11px;
+    font-size: 8.25px;
     color: var(--text-light);
     white-space: nowrap;
     overflow: hidden;
@@ -343,16 +362,16 @@ a { color: inherit; text-decoration: none; }
 /* Dropdown del perfil */
 .profile-dropdown {
     position: absolute;
-    bottom: calc(100% + 0.5rem);
+    bottom: calc(100% + 0.375rem);
     left: 0;
     right: 0;
     background-color: var(--bg-card);
-    border: 1px solid var(--border-card);
+    border: 0.75px solid var(--border-card);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-lg);
     overflow: hidden;
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4.5px);
     pointer-events: none;
     transition: opacity 0.18s ease, transform 0.18s ease;
     z-index: 100;
@@ -368,19 +387,19 @@ a { color: inherit; text-decoration: none; }
 .profile-dropdown-header {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 1rem 1rem 0.85rem;
-    border-bottom: 1px solid var(--border-subtle);
+    gap: 0.5625rem;
+    padding: 0.75rem 0.75rem 0.6375rem;
+    border-bottom: 0.75px solid var(--border-subtle);
 }
 
 .profile-dropdown-avatar {
-    width: 42px;
-    height: 42px;
+    width: 31.5px;
+    height: 31.5px;
     border-radius: 50%;
     background-size: cover;
     background-position: center;
     flex-shrink: 0;
-    border: 2px solid var(--border-card);
+    border: 1.5px solid var(--border-card);
 }
 
 .profile-dropdown-name {
@@ -392,20 +411,20 @@ a { color: inherit; text-decoration: none; }
 .profile-dropdown-email {
     font-size: var(--fs-xs);
     color: var(--text-muted);
-    margin-top: 1px;
+    margin-top: 0.75px;
 }
 
 /* Items del dropdown */
 .profile-dropdown-menu {
     list-style: none;
-    padding: 0.4rem 0;
+    padding: 0.3rem 0;
 }
 
 .profile-dropdown-item {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.65rem 1rem;
+    gap: 0.5625rem;
+    padding: 0.4875rem 0.75rem;
     font-size: var(--fs-sm);
     font-weight: 500;
     color: var(--text-muted);
@@ -433,9 +452,9 @@ a { color: inherit; text-decoration: none; }
 }
 
 .profile-dropdown-divider {
-    height: 1px;
+    height: 0.75px;
     background-color: var(--border-subtle);
-    margin: 0.3rem 0;
+    margin: 0.225rem 0;
 }
 
 /* ==========================================================================
@@ -445,15 +464,15 @@ a { color: inherit; text-decoration: none; }
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.875rem;
     width: 100%;
 }
 
 .header-greeting {
     font-size: var(--fs-lg);
     font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.25rem;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.1875rem;
     color: var(--text-main);
 }
 
@@ -465,16 +484,16 @@ a { color: inherit; text-decoration: none; }
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
 }
 
 .header-datepicker {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.375rem;
     background-color: var(--bg-card);
-    border: 1px solid var(--border-card);
-    padding: 0.6rem 1rem;
+    border: 0.75px solid var(--border-card);
+    padding: 0.45rem 0.75rem;
     border-radius: var(--radius-sm);
     font-size: var(--fs-xs);
     font-weight: 600;
@@ -483,10 +502,10 @@ a { color: inherit; text-decoration: none; }
 }
 
 .notification-btn {
-    width: 40px;
-    height: 40px;
+    width: 30px;
+    height: 30px;
     background-color: var(--bg-card);
-    border: 1px solid var(--border-card);
+    border: 0.75px solid var(--border-card);
     border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
@@ -498,14 +517,14 @@ a { color: inherit; text-decoration: none; }
 
 .notification-badge {
     position: absolute;
-    top: -4px;
-    right: -4px;
+    top: -3px;
+    right: -3px;
     background-color: var(--color-primary);
     color: white;
-    font-size: 10px;
+    font-size: 7.5px;
     font-weight: 700;
-    width: 18px;
-    height: 18px;
+    width: 13.5px;
+    height: 13.5px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -519,8 +538,8 @@ a { color: inherit; text-decoration: none; }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    padding: 0.65rem 1.25rem;
+    gap: 0.375rem;
+    padding: 0.4875rem 0.9375rem;
     font-size: var(--fs-sm);
     font-weight: 600;
     border-radius: var(--radius-sm);
@@ -540,7 +559,7 @@ a { color: inherit; text-decoration: none; }
 .btn-secondary {
     background-color: var(--bg-card);
     color: var(--text-main);
-    border: 1px solid var(--border-card);
+    border: 0.75px solid var(--border-card);
     box-shadow: var(--shadow-sm);
 }
 
@@ -551,7 +570,7 @@ a { color: inherit; text-decoration: none; }
 /* ==========================================================================
    7. RESPONSIVIDAD GLOBAL (App Shell)
    ========================================================================== */
-@media (max-width: 768px) {
+@media (max-width: 576px) {
     .app-container {
         flex-direction: column;
         width: 100%;
@@ -562,8 +581,90 @@ a { color: inherit; text-decoration: none; }
     .main-wrapper {
         max-width: 100%;
         width: 100%;
-        padding: 1.25rem 1rem;
+        padding: 0.9375rem 0.75rem;
         height: auto;
         overflow: visible;
     }
+}
+
+/* ==========================================================================
+   8. CORRECCIONES Y PARCHEADO DE LIBRERÍAS DE TERCEROS
+   ========================================================================== */
+/* Corrección Global para Tooltips, Puntos Activos y Líneas Guía de Recharts Atascados (Seguro para Hover y Teclado) */
+.recharts-wrapper:not(:hover):not(:focus-within) .recharts-tooltip-wrapper,
+.recharts-wrapper:not(:hover):not(:focus-within) .recharts-active-dot,
+.recharts-wrapper:not(:hover):not(:focus-within) .recharts-tooltip-cursor {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: visibility 0s, opacity 0.1s linear !important;
+}
+
+/* ==========================================================================
+   9. SCROLLBAR GLOBAL
+   ========================================================================== */
+
+/* Webkit (Chrome, Safari, Edge) */
+*::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: var(--color-scrollbar);
+    border-radius: 100px;
+    transition: background 0.2s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--color-scrollbar-hover);
+}
+
+/* Corner piece (cuando hay scroll en ambos ejes) */
+*::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar) transparent;
+}
+
+
+/* ==========================================================================
+   10. UTILIDADES GLOBALES DE TEMATIZACIÓN ADAPTATIVA DE MARCA
+   ========================================================================== */
+
+.brand-adaptive-surface {
+  /* Usar el color del usuario si existe, de lo contrario cae al texto principal */
+  --brand-color: var(--user-brand-color, var(--text-main));
+  
+  /* Mezcla para Modo Claro: 12% color de marca + Fondo de Tarjeta */
+  --brand-bg: color-mix(in srgb, var(--brand-color) 12%, var(--bg-card));
+  --brand-border: color-mix(in srgb, var(--brand-color) 15%, transparent);
+  --brand-glow: color-mix(in srgb, var(--brand-color) 10%, transparent);
+
+  background-color: var(--brand-bg) !important;
+  color: var(--brand-color) !important;
+  border-color: var(--brand-border) !important;
+}
+
+.brand-adaptive-surface:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08), 0 0 16px var(--brand-glow) !important;
+}
+
+/* Redefinición para Modo Oscuro en globals.css */
+[data-theme="dark"] .brand-adaptive-surface {
+  /* Contraste mejorado para el texto oscuro */
+  --brand-color: color-mix(in srgb, var(--user-brand-color, #ffffff) 45%, #ffffff);
+  
+  /* Mezcla para Modo Oscuro: 8% color de marca + Fondo de Aplicación */
+  --brand-bg: color-mix(in srgb, var(--user-brand-color, #ffffff) 8%, var(--bg-app));
+  --brand-border: color-mix(in srgb, var(--user-brand-color, #ffffff) 20%, transparent);
+  --brand-glow: color-mix(in srgb, var(--user-brand-color, #ffffff) 25%, transparent);
 }

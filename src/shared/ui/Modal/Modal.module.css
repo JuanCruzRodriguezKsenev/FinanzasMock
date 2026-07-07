@@ -2,51 +2,62 @@
     position: fixed;
     inset: 0;
     background: rgba(15, 23, 42, 0.7);
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000;
+    z-index: var(--z-modal);
     animation: fadeIn 0.2s ease-out forwards;
 }
 
 .modalBox {
-    background: rgba(30, 41, 59, 0.85);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: var(--radius-md, 12px);
-    padding: 2rem;
+    background: var(--bg-card);
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-md, 9px);
+    padding: 1.5rem;
     width: 90%;
-    max-width: 500px;
-    box-shadow: 
-        0 4px 30px rgba(0, 0, 0, 0.2),
-        0 20px 25px -5px rgba(0, 0, 0, 0.3), 
-        0 10px 10px -5px rgba(0, 0, 0, 0.2);
-    color: #f8fafc;
+    box-shadow: var(--shadow-lg);
+    color: var(--text-main);
     position: relative;
     animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sizeSmall {
+    max-width: 375px;
+}
+
+.sizeMedium {
+    max-width: 550px;
+}
+
+.sizeLarge {
+    max-width: 750px;
+}
+
+.sizeXlarge {
+    max-width: 950px;
 }
 
 .header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.125rem;
 }
 
 .title {
-    font-size: var(--fs-base, 1.125rem);
+    font-size: var(--fs-base, 0.8438rem);
     font-weight: 700;
-    color: white;
-    letter-spacing: -0.01em;
+    color: var(--text-main);
+    letter-spacing: -0.0075em;
 }
 
 .closeBtn {
     background: none;
     border: none;
-    color: #94a3b8;
+    color: var(--text-muted);
     cursor: pointer;
-    padding: 0.25rem;
+    padding: 0.1875rem;
     border-radius: 50%;
     transition: all 0.2s ease;
     display: flex;
@@ -55,8 +66,8 @@
 }
 
 .closeBtn:hover {
-    color: white;
-    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+    background: var(--border-subtle);
 }
 
 .content {
@@ -68,10 +79,10 @@
 .footer {
     display: flex;
     justify-content: flex-end;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    gap: 0.5625rem;
+    margin-top: 1.125rem;
+    padding-top: 0.75rem;
+    border-top: 0.75px solid var(--border-subtle);
 }
 
 @keyframes fadeIn {

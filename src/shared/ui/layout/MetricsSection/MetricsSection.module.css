@@ -1,0 +1,30 @@
+/* MetricsSection Grid Layouts */
+.heroLayout {
+    display: grid;
+    grid-template-columns: minmax(clamp(187.5px, 18.75vw, 225px), 1fr) 2.5fr;
+    gap: clamp(0.9375rem, 1.875vw, 1.3125rem);
+    margin-bottom: 1.5rem;
+    align-items: stretch;
+}
+
+.cardsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 0.9375rem;
+    align-items: stretch;
+    height: 100%; /* Propagates stretch heights down to sub-metric cards */
+}
+
+.simpleGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 0.9375rem;
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+@media (max-width: 576px) {
+    .heroLayout {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,64 @@
+.item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6375rem 0.9375rem;
+    background: transparent;
+    transition: var(--transition-smooth);
+    border-bottom: 0.75px solid var(--border-subtle);
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+.clickable {
+    cursor: pointer;
+}
+
+.clickable:hover {
+    background-color: var(--border-subtle);
+}
+
+.iconCircle {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.iconCircle svg {
+    display: block;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+.title {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.subtitle {
+    font-size: 0.5437rem;
+    color: var(--text-light);
+    margin-top: 0.1125rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rightContent {
+    text-align: right;
+    flex-shrink: 0;
+}

@@ -1,0 +1,56 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2625rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 75px;
+    font-size: 7.5px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    width: fit-content;
+}
+
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    flex-shrink: 0;
+}
+
+.icon svg {
+    display: block;
+}
+
+/* Variantes */
+.primary {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-text);
+}
+
+.success {
+    background-color: var(--color-success-light);
+    color: var(--color-success-text);
+}
+
+.danger {
+    background-color: var(--color-danger-light);
+    color: var(--color-danger-text);
+}
+
+.warning {
+    background-color: var(--color-warning-light);
+    color: var(--color-warning-text);
+}
+
+.purple {
+    background-color: var(--color-purple-light);
+    color: var(--color-purple-text);
+}
+
+.neutral {
+    background-color: var(--border-subtle);
+    color: var(--text-muted);
+}

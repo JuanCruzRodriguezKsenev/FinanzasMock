@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './Modal.module.css';
 
@@ -10,10 +10,31 @@ interface ModalProps {
     title: string;
     children: React.ReactNode;
     footer?: React.ReactNode;
+    size?: 'small' | 'medium' | 'large' | 'xlarge';
 }
 
-export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, footer }) => {
+export function Modal({ 
+    isOpen, 
+    onClose, 
+    title, 
+    children, 
+    footer, 
+    size = 'small' 
+}: ModalProps) {
     const [mounted, setMounted] = useState(false);
+    const overlayRef = useRef<HTMLDivElement>(null);
+    const mouseDownOnOverlayRef = useRef(false);
+
+    const handleMouseDown = (e: React.MouseEvent) => {
+        mouseDownOnOverlayRef.current = e.target === overlayRef.current;
+    };
+
+    const handleMouseUp = (e: React.MouseEvent) => {
+        if (mouseDownOnOverlayRef.current && e.target === overlayRef.current) {
+            onClose();
+        }
+    };
+
 
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -40,11 +61,25 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
 
     if (!isOpen) return null;
 
+    const sizeClass = styles[`size${size.charAt(0).toUpperCase() + size.slice(1)}`] || styles.sizeSmall;
+
     const modalContent = (
-        <div className={styles.overlay} onClick={onClose}>
-            <div className={styles.modalBox} onClick={(e) => e.stopPropagation()}>
+        <div 
+            ref={overlayRef}
+            className={styles.overlay} 
+            onMouseDown={handleMouseDown}
+            onMouseUp={handleMouseUp}
+        >
+
+            <div
+                className={`${styles.modalBox} ${sizeClass}`}
+                onClick={(e) => e.stopPropagation()}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="modal-title"
+            >
                 <div className={styles.header}>
-                    <h3 className={styles.title}>{title}</h3>
+                    <h3 id="modal-title" className={styles.title}>{title}</h3>
                     <button className={styles.closeBtn} onClick={onClose} aria-label="Cerrar modal">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                             <line x1="18" y1="6" x2="6" y2="18"/>
@@ -65,4 +100,4 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
     );
 
     return mounted ? createPortal(modalContent, document.body) : null;
-};
+}

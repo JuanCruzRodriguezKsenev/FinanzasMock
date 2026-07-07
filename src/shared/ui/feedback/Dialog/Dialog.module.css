@@ -1,0 +1,135 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(12px) saturate(180%);
+  z-index: var(--z-dialog);
+  animation: dialogFadeIn 0.2s ease-out;
+}
+
+.dialog {
+  background-color: rgba(30, 41, 59, 0.7);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border: 1.5px solid var(--border-card, rgba(255, 255, 255, 0.08));
+  border-radius: var(--radius-lg);
+  padding: 0;
+  width: fit-content;
+  max-width: min(96vw, 56rem);
+  min-width: 20rem;
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+  overflow: hidden;
+  animation: dialogZoomIn 0.2s ease-out;
+  color: var(--text-main);
+}
+
+.fullScreen {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  border: none;
+}
+
+@keyframes dialogFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialogZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* --- HEADER --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-bottom: 1.5px solid var(--border-card, rgba(255, 255, 255, 0.08));
+  flex-shrink: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--text-main);
+  flex: 1;
+}
+
+.closeButton {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.closeButton:hover {
+  background-color: var(--color-danger);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* --- CONTENIDO --- */
+.content {
+  padding: 1.5rem;
+  flex-grow: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dialog {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .fullScreen {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+  }
+
+  .header {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: var(--fs-md);
+  }
+
+  .content {
+    padding: 1rem;
+  }
+}
