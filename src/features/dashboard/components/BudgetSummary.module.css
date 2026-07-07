@@ -1,64 +1,929 @@
-.donutLayout {
+/* Contenedor principal del widget con soporte para variantes */
+.budgetContent {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+    padding: 0.375rem 0;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden; /* Evita doble barra de scroll general */
+
+    /* Variables de tamaño de fuente base para dona */
+    --donut-pct-fs: 22px;
+    --donut-amount-fs: 9.5px;
+    --donut-limit-fs: 7.5px;
+    --multi-amount-fs: 0.6875rem;
+    --multi-limit-fs: 0.625rem;
+    --donut-scale-target: 0.54; /* 60px / 110px */
+    --pct-scale-target: 0.68;   /* 15px / 22px */
+}
+
+/* Solo las filas de categorías manejan el scroll local */
+.budgetRows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-card) transparent;
+    padding-right: 0.375rem; /* Separación base para que no pegue la scrollbar */
+    
+    /* Offsets para evitar que se corten los bordes redondeados del hover en los extremos */
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+    margin-top: -0.375rem;
+    margin-bottom: -0.375rem;
+}
+
+.budgetRows::-webkit-scrollbar {
+    width: 4px;
+}
+.budgetRows::-webkit-scrollbar-track {
+    background: transparent;
+}
+.budgetRows::-webkit-scrollbar-thumb {
+    background: var(--border-card);
+    border-radius: 10px;
+}
+.budgetRows::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ── Donut section (Dona Integrada) ──────────────────────────── */
+.donutContainer {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0.375rem;
+    width: 100%;
+    background: var(--bg-card);
+    flex-shrink: 0;
+    height: 110px;
+    border-bottom: 1px solid transparent;
+}
+
+.donutRingWrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    transform-origin: center center;
+}
+
+/* Anular estilos inline fijos del SVG para permitir escalado responsivo por CSS */
+.donutRingWrapper [class*="donutSection"],
+.donutRingWrapper [class*="donutWrapper"],
+.donutRingWrapper [class*="donutSvg"] {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Ocultar el label central por defecto del anillo original */
+.donutContainer [class*="donutCenter"] {
+    display: none !important;
+}
+
+.customCenterOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    line-height: 1.25;
+}
+
+.customDonutPct {
+    font-family: var(--font-display);
+    font-size: var(--donut-pct-fs, 22px);
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1;
+    margin-bottom: 2px;
+    transform-origin: center center;
+    display: inline-block;
+}
+
+.customDonutAmount {
+    font-size: var(--donut-amount-fs, 9.5px);
+    font-weight: 700;
+    color: var(--text-light);
+    line-height: 1.1;
+    max-height: 20px;
+    overflow: hidden;
+}
+
+.customDonutLimit {
+    font-size: var(--donut-limit-fs, 7.5px);
+    font-weight: 500;
+    color: var(--text-muted);
+    line-height: 1.1;
+    max-height: 20px;
+    overflow: hidden;
+}
+
+/* Compatibilidad con la envoltura clásica */
+.donutArea {
+    margin-bottom: 0.375rem;
+    flex-shrink: 0;
+    min-height: 110px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ── Category rows ──────────────────────────── */
+.budgetRow {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding: 0.5rem 0;
-    width: 100%;
+    gap: 0.625rem;
+    cursor: pointer;
+    padding: 0.375rem 0.5rem;
+    margin: -0.375rem 0;
+    border-radius: var(--radius-md);
+    transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.legendDotSm {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    flex-shrink: 0;
+.budgetRow:hover {
+    background: var(--border-subtle);
 }
 
-.budgetRows {
+.categoryIcon,
+.categoryIconSmall {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.budgetRow:hover .categoryIcon,
+.budgetRow:hover .categoryIconSmall {
+    transform: scale(1.06);
+}
+
+.rowContent {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.1875rem;
+    min-width: 0;
 }
 
-.budgetRow {
+/* Top: name ... pct */
+.rowTop {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    font-size: var(--fs-xs);
+    width: 100%;
 }
 
-.budgetLabel {
+.categoryIcon {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    color: var(--text-muted);
-    font-weight: 500;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    line-height: 1;
 }
 
-.budgetAmounts {
-    color: var(--text-muted);
+.categoryName {
+    font-size: var(--fs-xs);
     font-weight: 600;
+    color: var(--text-main);
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.budgetTotalRow {
-    border-top: 1px solid var(--border-subtle);
-    margin-top: 1rem;
-    padding-top: 0.75rem;
+.pctOrHint {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+.categoryPct {
+    font-size: 0.625rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    opacity: 1;
+    max-width: 80px;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity 0.2s ease, max-width 0.2s ease;
+}
+
+.hoverHint {
+    font-size: 0.625rem;
+    font-weight: 700;
+    color: var(--color-primary-text, var(--color-primary));
+    opacity: 0;
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 0.2s ease, max-width 0.2s ease, transform 0.2s ease;
+    transform: translateX(4px);
+}
+
+.budgetRow:hover .categoryPct {
+    opacity: 0;
+    max-width: 0;
+}
+
+.budgetRow:hover .hoverHint {
+    opacity: 1;
+    max-width: 120px;
+    transform: translateX(0);
+}
+
+.barArea {
+    width: 100%;
+}
+
+/* Bottom amounts */
+.rowBottom {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    font-size: var(--fs-xs);
+    width: 100%;
 }
 
-.budgetTotalLabel {
+.amountLeft {
+    font-size: 0.59375rem;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.amountRight {
+    font-size: 0.59375rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* ── Footer total ───────────────────────────── */
+.totalFooter {
+    border-top: 0.75px solid var(--border-subtle);
+    padding-top: 0.75rem;
+    flex-shrink: 0;
+}
+
+.footerTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.375rem;
+}
+
+.footerLabel {
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
     font-weight: 700;
     color: var(--text-main);
 }
 
-.budgetTotalValue {
+.footerPct {
+    font-size: 0.625rem;
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.footerBottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.25rem;
+}
+
+/* ── Header Controls & Toggler ──────────────── */
+.headerControls {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.sizeToggleBtn {
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-light);
+    border-radius: 6px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.sizeToggleBtn:hover {
+    background: var(--bg-hover);
+    color: var(--text-main);
+    border-color: var(--text-muted);
+}
+
+/* ── Small Icon Mode Layout ─────────────────── */
+.smallIconRow {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.25rem !important;
+}
+
+.rowTopLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.categoryIconSmall {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 0.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+/* Declaración del contexto de contenedor para queries de tamaño */
+.containerContext {
+    container-type: size;
+    container-name: budget-widget;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ocultar footer en Variante 2 por defecto */
+.budgetContent.option2 .totalFooter {
+    display: none !important;
+}
+
+/* ────────────────────────────────────────────────────────
+   Adaptabilidad basada en ALTO (Height) del Contenedor 
+   ──────────────────────────────────────────────────────── */
+
+/* Caso: Altura muy pequeña (< 250px) -> Ocultamos la dona para salvar las filas */
+/* Caso: Altura muy pequeña (< 250px) -> Ocultamos la dona en la variante multicategoría para salvar las filas */
+@container budget-widget (max-height: 250px) {
+    .budgetContent.option5 .donutContainer,
+    .budgetContent.option5 .multiDonutContainer,
+    .budgetContent.option5 .donutArea {
+        display: none !important;
+    }
+}
+
+/* Caso: Altura extremadamente pequeña (< 180px) -> Ocultamos dona y footer general */
+@container budget-widget (max-height: 180px) {
+    .donutContainer, .donutArea {
+        display: none !important;
+    }
+    .totalFooter {
+        display: none !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────
+   Adaptabilidad basada en ANCHO (Width) del Contenedor 
+   ──────────────────────────────────────────────────────── */
+
+/* Caso: Widget estirado horizontalmente (Ancho > 450px) -> Diseño de 2 Columnas */
+@container budget-widget (min-width: 450px) {
+    /* Excluimos la dona multicategoría y lineal puro para mantenerlos centrados */
+    .budgetContent.option2 {
+        display: grid !important;
+        grid-template-columns: 130px 1fr;
+        grid-template-rows: 1fr auto;
+        grid-template-areas: 
+            "donut rows"
+            "donut footer";
+        gap: 0.25rem 1.5rem;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden !important;
+    }
+
+    /* Si no hay dona, la grilla se colapsa a una única columna */
+    .budgetContent.option3,
+    .budgetContent.option2.noDonut {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "rows"
+            "footer";
+        gap: 0.25rem 0;
+    }
+
+    .donutContainer, .donutArea {
+        grid-area: donut;
+        justify-self: center;
+        align-self: center;
+        margin-bottom: 0;
+        min-height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .budgetRows {
+        grid-area: rows;
+        overflow-y: auto;
+        max-height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+        scrollbar-width: thin;
+        padding-right: 0.75rem; /* Más separación cuando el widget es grande */
+    }
+
+    .totalFooter {
+        grid-area: footer;
+        border-top: 0.75px solid var(--border-subtle) !important;
+        border-left: none !important;
+        margin-top: 0.5rem !important;
+        padding-top: 0.5rem !important;
+        padding-left: 0 !important;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+}
+
+/* Caso: Widget extremadamente angosto (< 220px) -> Reducir tamaños de letra y márgenes */
+/* Caso: Widget extremadamente angosto (< 220px) -> Reducir tamaños de letra e icono */
+@container budget-widget (max-width: 220px) {
+    .budgetRow {
+        gap: 0.375rem;
+    }
+    .categoryIcon {
+        width: 1.375rem;
+        height: 1.375rem;
+        border-radius: 0.35rem;
+        font-size: 0.75rem;
+    }
+    .categoryName {
+        font-size: 10px;
+    }
+    .categoryPct {
+        font-size: 9px;
+    }
+    .amountLeft,
+    .amountRight {
+        font-size: 8px;
+    }
+}
+
+/* ── Loading and Error States ────────────────── */
+.loadingState {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+    font-size: var(--fs-xs);
+}
+
+.errorState {
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--color-danger);
+    font-size: var(--fs-xs);
+    text-align: center;
+}
+
+.retryBtn {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid var(--color-danger);
+    color: var(--color-danger);
+    border-radius: 4px;
+    padding: 0.25rem 0.75rem;
+    font-size: var(--fs-xs);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.retryBtn:hover {
+    background: var(--color-danger);
+    color: var(--text-main);
+}
+
+/* ────────────────────────────────────────────────────────
+   Opción 4 (Interno Option 5): Dona Multicategoría 
+   ──────────────────────────────────────────────────────── */
+.budgetContent.option5 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    gap: 0;
+    height: 100%;
+}
+
+.multiDonutContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    padding: 0.5rem 0;
+}
+
+.donutSvgWrapper {
+    position: relative;
+    width: 85%;
+    max-width: 220px;
+    max-height: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+}
+
+.multiDonutSvg {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.multiCenterOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+    line-height: 1.2;
+}
+
+.multiCenterTotalLabel {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+}
+
+.multiCenterIcon {
+    font-size: 1.25rem;
+    margin-bottom: 2px;
+}
+
+.multiCenterName {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-main);
+    max-width: 130px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+}
+
+.multiCenterPct {
+    font-family: var(--font-display);
+    font-size: 1.625rem;
     font-weight: 800;
-    color: var(--color-primary);
-    font-size: var(--fs-sm);
+    color: var(--text-main);
+    line-height: 1;
+}
+
+.multiCenterAmount {
+    font-size: var(--multi-amount-fs, 0.6875rem);
+    font-weight: 700;
+    color: var(--text-light);
+    margin-top: 2px;
+}
+
+.multiCenterLimit {
+    font-size: var(--multi-limit-fs, 0.625rem);
+    color: var(--text-muted);
+}
+
+/* ────────────────────────────────────────────────────────
+   Scroll-Timeline & Keyframes para Dona Integrada (Option 2)
+   ──────────────────────────────────────────────────────── */
+/* Las animaciones de encogimiento por scroll de la dona integrada solo corren en formato vertical */
+@container budget-widget (max-width: 449px) {
+    .budgetContent.option2 {
+        overflow-y: auto;
+        scroll-timeline-name: --content-scroll-opt2;
+        scroll-timeline-axis: y;
+        gap: 0.5rem;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-card) transparent;
+        padding-top: 0 !important; /* Elimina la rendija en la parte superior */
+        padding-right: 0.25rem;
+    }
+
+    /* Estilos personalizados del scrollbar para el contenedor de la réplica */
+    .budgetContent.option2::-webkit-scrollbar {
+        width: 4px;
+    }
+    .budgetContent.option2::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .budgetContent.option2::-webkit-scrollbar-thumb {
+        background: var(--border-card);
+        border-radius: 10px;
+    }
+    .budgetContent.option2::-webkit-scrollbar-thumb:hover {
+        background: var(--text-muted);
+    }
+
+    .budgetContent.option2 .budgetRows {
+        overflow-y: visible !important;
+        flex: none;
+        padding-right: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .budgetContent.option2 .donutContainer {
+        position: sticky;
+        top: 0;
+        margin-top: -1px;
+        padding-top: 1px;
+        z-index: 10;
+        background: var(--bg-card, #18181b);
+        animation: shrinkDonutContainer linear both;
+        animation-timeline: --content-scroll-opt2;
+        animation-range: 0px 80px;
+    }
+
+    .budgetContent.option2 .donutRingWrapper {
+        animation: shrinkDonutSection linear both;
+        animation-timeline: --content-scroll-opt2;
+        animation-range: 0px 80px;
+    }
+
+    .budgetContent.option2 .donutContainer [class*="donutSection"] {
+        animation: shrinkDonutSection linear both;
+        animation-timeline: --content-scroll-opt2;
+        animation-range: 0px 80px;
+    }
+
+    .budgetContent.option2 .customDonutPct {
+        animation: shrinkPctText linear both;
+        animation-timeline: --content-scroll-opt2;
+        animation-range: 0px 80px;
+    }
+
+    .budgetContent.option2 .customDonutAmount,
+    .budgetContent.option2 .customDonutLimit {
+        animation: fadeOutText linear both;
+        animation-timeline: --content-scroll-opt2;
+        animation-range: 0px 50px;
+    }
+}
+
+@keyframes shrinkDonutContainer {
+    to {
+        height: 72px; /* 6px de holgura arriba y abajo para la dona de 60px */
+        border-bottom-color: var(--border-subtle);
+        margin-bottom: 0.25rem; /* Menor margen para evitar separación excesiva */
+    }
+}
+
+@keyframes shrinkDonutSection {
+    to {
+        transform: scale(var(--donut-scale-target, 0.54));
+    }
+}
+
+@keyframes shrinkPctText {
+    to {
+        transform: scale(var(--pct-scale-target, 0.68)) translateY(-1px);
+    }
+}
+
+@keyframes fadeOutText {
+    to {
+        opacity: 0;
+        transform: translateY(-8px);
+        visibility: hidden;
+    }
+}
+
+@keyframes growSpacerDefault {
+    to {
+        padding-bottom: 38px; /* Compensación para dona de 110px a 72px (110 - 72 = 38) */
+    }
+}
+
+@keyframes growSpacerHeight360 {
+    to {
+        padding-bottom: 78px; /* Compensación para dona de 150px a 72px (150 - 72 = 78) */
+    }
+}
+
+/* Escalado dinámico por Container Queries para Dona Integrada */
+
+@container budget-widget (max-width: 449px) and (min-height: 360px) {
+    .donutContainer {
+        height: 150px;
+    }
+    .donutRingWrapper {
+        width: 135px;
+        height: 135px;
+    }
+    .budgetContent {
+        --donut-pct-fs: 26px;
+        --donut-amount-fs: 11px;
+        --donut-limit-fs: 8.5px;
+        --donut-scale-target: 0.44; /* 60px / 135px */
+        --pct-scale-target: 0.57;   /* 15px / 26px */
+    }
+}
+
+/* 2. Modo horizontal (ancho >= 450px) - Escalado proporcional */
+@container budget-widget (min-width: 500px) {
+    .budgetContent.option2 {
+        grid-template-columns: 150px 1fr;
+        --donut-pct-fs: 26px;
+        --donut-amount-fs: 11px;
+        --donut-limit-fs: 8.5px;
+    }
+    .donutRingWrapper {
+        width: 130px;
+        height: 130px;
+    }
+}
+
+@container budget-widget (min-width: 600px) {
+    .budgetContent.option2 {
+        grid-template-columns: 190px 1fr;
+        --donut-pct-fs: 32px;
+        --donut-amount-fs: 13px;
+        --donut-limit-fs: 9.5px;
+    }
+    .donutRingWrapper {
+        width: 170px;
+        height: 170px;
+    }
+}
+
+/* ── Escalado dinámico basado en Alto para el Modo Horizontal ── */
+
+/* Horizontal y altura ideal (min-width: 450px y min-height: 340px) */
+@container budget-widget (min-width: 450px) and (min-height: 340px) {
+    .budgetContent.option2 {
+        grid-template-columns: 170px 1fr;
+        --donut-pct-fs: 30px;
+        --donut-amount-fs: 12.5px;
+        --donut-limit-fs: 9px;
+    }
+    .donutContainer {
+        height: 160px;
+    }
+    .donutRingWrapper {
+        width: 150px;
+        height: 150px;
+    }
+    .budgetRows {
+        gap: 0.9375rem;
+    }
+    .rowContent {
+        gap: 0.25rem;
+    }
+}
+
+/* Horizontal y altura súper ideal (min-width: 550px y min-height: 380px) */
+@container budget-widget (min-width: 550px) and (min-height: 380px) {
+    .budgetContent.option2 {
+        grid-template-columns: 210px 1fr;
+        --donut-pct-fs: 38px;
+        --donut-amount-fs: 14px;
+        --donut-limit-fs: 10.5px;
+    }
+    .donutContainer {
+        height: 200px;
+    }
+    .donutRingWrapper {
+        width: 190px;
+        height: 190px;
+    }
+
+    /* Comportamiento específico para el modo ICONOS CHICOS (optimizado para alto 9) */
+    .isSmallIconMode .budgetRows {
+        gap: 1.125rem;
+    }
+    .isSmallIconMode .rowContent {
+        gap: 0.3125rem;
+    }
+    .isSmallIconMode .categoryName {
+        font-size: 13.5px;
+    }
+    .isSmallIconMode .categoryPct {
+        font-size: 0.75rem;
+    }
+    .isSmallIconMode .amountLeft,
+    .isSmallIconMode .amountRight {
+        font-size: 0.75rem;
+    }
+    .isSmallIconMode .categoryIconSmall {
+        width: 1.5rem;
+        height: 1.5rem;
+        font-size: 0.85rem;
+    }
+
+    /* Comportamiento específico para el modo ICONOS GRANDES (optimizado para entrar sin scrollbar a alto 8) */
+    .isLargeIconMode .budgetRows {
+        gap: 0.75rem; /* Separación más compacta para evitar scrollbar */
+    }
+    .isLargeIconMode .rowContent {
+        gap: 0.1875rem;
+    }
+    .isLargeIconMode .categoryName {
+        font-size: 12.5px;
+    }
+    .isLargeIconMode .categoryPct {
+        font-size: 0.6875rem;
+    }
+    .isLargeIconMode .amountLeft,
+    .isLargeIconMode .amountRight {
+        font-size: 0.6875rem;
+    }
+    .isLargeIconMode .categoryIcon {
+        width: 2.25rem;
+        height: 2.25rem;
+        font-size: 1.1rem;
+    }
+}
+
+.warningIcon {
+    width: 13px;
+    height: 13px;
+    color: var(--color-danger);
+    display: inline-block;
+    vertical-align: middle;
+    animation: warningPulse 1.5s infinite alternate;
+}
+
+.warningBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--color-danger);
+}
+
+.pctWrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.pctWrapper .warningIcon {
+    width: 0.65em;
+    height: 0.65em;
+    flex-shrink: 0;
+    animation: warningPulse 1.5s infinite alternate;
+}
+
+@keyframes warningPulse {
+    from {
+        transform: scale(1);
+        filter: drop-shadow(0 0 1px rgba(244, 63, 94, 0.4));
+    }
+    to {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 4px rgba(244, 63, 94, 0.8));
+    }
+}
+
+.donutSegmentHitbox {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    pointer-events: stroke;
+}
+
+.donutSegmentCircle {
+    transition: stroke-width 0.2s ease, stroke-opacity 0.2s ease;
 }

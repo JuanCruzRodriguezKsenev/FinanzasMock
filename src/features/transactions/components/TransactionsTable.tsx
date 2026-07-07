@@ -1,31 +1,17 @@
 import React, { useState } from 'react';
-import styles from '../styles/Transactions.module.css';
+import { Table, TableColumn } from '@/shared/ui/display/Table/Table';
+import { Icon } from '@/shared/ui/display/Icon/Icon';
+import { formatCurrency } from '@/shared/utils/format';
+import styles from './Transactions.module.css';
 
-interface Transaction {
-    id: string;
-    date: string;
-    description: string;
-    subDescription: string;
-    account: string;
-    accountSub: string;
-    category: string;
-    categoryIcon: string;
-    categoryIconBg: string;
-    categoryIconColor: string;
-    type: 'income' | 'expense' | 'transfer';
-    typeLabel: string;
-    amount: number;
-    paymentMethod: string;
-    paymentMethodSub?: string;
-    logoBg: string;
-}
+import type { Transaction } from '@/shared/db/db';
 
 interface TransactionsTableProps {
     transactions: Transaction[];
     loading: boolean;
 }
 
-const getBrandLogo = (description: string, categoryIcon: string) => {
+function getBrandLogo(description: string, categoryIcon: string) {
     const desc = description.toLowerCase();
     if (desc.includes('netflix')) {
         return (
@@ -70,16 +56,16 @@ const getBrandLogo = (description: string, categoryIcon: string) => {
             </svg>
         );
     }
-    return <span style={{ fontSize: '16px', lineHeight: '28px' }}>{categoryIcon}</span>;
-};
+    return <span className={styles.defaultLogoIcon}>{categoryIcon}</span>;
+}
 
-export const TransactionsTable: React.FC<TransactionsTableProps> = ({ transactions, loading }) => {
+export function TransactionsTable({ transactions, loading }: TransactionsTableProps) {
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 10;
 
     if (loading) {
         return (
-            <div className={styles.tableBlockWrapper} style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-light)' }}>
+            <div className={`${styles.tableBlockWrapper} ${styles.tableMessageState}`}>
                 Cargando transacciones...
             </div>
         );
@@ -87,7 +73,7 @@ export const TransactionsTable: React.FC<TransactionsTableProps> = ({ transactio
 
     if (transactions.length === 0) {
         return (
-            <div className={styles.tableBlockWrapper} style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-light)' }}>
+            <div className={`${styles.tableBlockWrapper} ${styles.tableMessageState}`}>
                 No se encontraron transacciones.
             </div>
         );
@@ -100,154 +86,164 @@ export const TransactionsTable: React.FC<TransactionsTableProps> = ({ transactio
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
     const currentItems = transactions.slice(indexOfFirstItem, indexOfLastItem);
 
-    const formatCurrency = (val: number) => {
-        return `$${Math.abs(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    };
+    // Removed local formatCurrency in favor of global utility
+
+    const columns: TableColumn<Transaction>[] = [
+        {
+            key: 'date',
+            header: 'Fecha',
+            render: (val, row) => <span className={styles.dateCell}>{row.date}</span>
+        },
+        {
+            key: 'description',
+            header: 'Descripción',
+            render: (val, row) => {
+                const desc = row.description.toLowerCase();
+                const isBrandLogo = desc.includes('netflix') || desc.includes('shell') || desc.includes('spotify') || desc.includes('airbnb') || desc.includes('amazon');
+                return (
+                    <div className={styles.txnCell}>
+                        <div
+                            className={styles.txnLogoCircle}
+                            style={{
+                                backgroundColor: row.logoBg,
+                                padding: isBrandLogo ? '0' : undefined
+                            }}
+                        >
+                            {getBrandLogo(row.description, row.categoryIcon)}
+                        </div>
+                        <div>
+                            <div className={styles.txnName}>{row.description}</div>
+                            <div className={styles.txnSub}>{row.subDescription}</div>
+                        </div>
+                    </div>
+                );
+            }
+        },
+        {
+            key: 'account',
+            header: 'Cuenta',
+            render: (val, row) => (
+                <div>
+                    <div className={styles.txnName}>{row.account}</div>
+                    <div className={styles.txnSub}>{row.accountSub}</div>
+                </div>
+            )
+        },
+        {
+            key: 'category',
+            header: 'Categoría',
+            render: (val, row) => (
+                <div className={styles.catCell}>
+                    <div
+                        className={styles.catIcon}
+                        style={{
+                            backgroundColor: row.categoryIconBg,
+                            color: row.categoryIconColor
+                        }}
+                    >
+                        {row.categoryIcon}
+                    </div>
+                    {row.category}
+                </div>
+            )
+        },
+        {
+            key: 'type',
+            header: 'Tipo',
+            render: (val, row) => {
+                let badgeClass = styles.typeBadge;
+                if (row.type === 'income') {
+                    badgeClass += ` ${styles.income}`;
+                } else if (row.type === 'expense') {
+                    badgeClass += ` ${styles.expense}`;
+                } else if (row.type === 'transfer') {
+                    badgeClass += ` ${styles.transfer}`;
+                }
+                return <span className={badgeClass}>{row.typeLabel}</span>;
+            }
+        },
+        {
+            key: 'amount',
+            header: 'Monto',
+            render: (val, row) => {
+                const isIncome = row.type === 'income';
+                let amountClass = styles.amount;
+                if (row.type === 'income') {
+                    amountClass += ` ${styles.plus}`;
+                } else if (row.type === 'expense') {
+                    amountClass += ` ${styles.minus}`;
+                }
+                return (
+                    <span className={amountClass}>
+                        {isIncome ? '+' : '-'}{formatCurrency(Math.abs(row.amount))}
+                    </span>
+                );
+            }
+        },
+        {
+            key: 'paymentMethod',
+            header: 'Método de pago',
+            render: (val, row) => (
+                <div>
+                    <div className={styles.txnName}>{row.paymentMethod}</div>
+                    {row.paymentMethodSub && (
+                        <div className={styles.txnSub}>{row.paymentMethodSub}</div>
+                    )}
+                </div>
+            )
+        },
+        {
+            key: 'actions',
+            header: 'Acciones',
+            render: () => <button className={styles.dotsBtn} type="button">•••</button>
+        }
+    ];
 
     return (
         <div className={styles.tableBlockWrapper}>
-            <table className={styles.transactionsDataTable}>
-                <thead>
-                    <tr>
-                        <th>
-                            Fecha
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ verticalAlign: 'middle', marginLeft: '3px' }}>
-                                <polyline points="8 9 12 5 16 9"/>
-                                <polyline points="16 15 12 19 8 15"/>
-                            </svg>
-                        </th>
-                        <th>Descripción</th>
-                        <th>Cuenta</th>
-                        <th>Categoría</th>
-                        <th>Tipo</th>
-                        <th>Monto</th>
-                        <th>Método de pago</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {currentItems.map((txn) => {
-                        const desc = txn.description.toLowerCase();
-                        const isBrandLogo = desc.includes('netflix') || desc.includes('shell') || desc.includes('spotify') || desc.includes('airbnb') || desc.includes('amazon');
-                        const isIncome = txn.type === 'income';
-
-                        // Determinar color de monto
-                        let amountClass = styles.amount;
-                        if (txn.type === 'income') {
-                            amountClass += ` ${styles.plus}`;
-                        } else if (txn.type === 'expense') {
-                            amountClass += ` ${styles.minus}`;
-                        }
-
-                        // Determinar color del badge de tipo
-                        let badgeClass = styles.typeBadge;
-                        if (txn.type === 'income') {
-                            badgeClass += ` ${styles.income}`;
-                        } else if (txn.type === 'expense') {
-                            badgeClass += ` ${styles.expense}`;
-                        } else if (txn.type === 'transfer') {
-                            badgeClass += ` ${styles.transfer}`;
-                        }
-
-                        return (
-                            <tr key={txn.id}>
-                                <td className={styles.dateCell}>{txn.date}</td>
-                                <td>
-                                    <div className={styles.txnCell}>
-                                        <div 
-                                            className={styles.txnLogoCircle} 
-                                            style={{ 
-                                                backgroundColor: txn.logoBg,
-                                                padding: isBrandLogo ? '0' : undefined 
-                                            }}
-                                        >
-                                            {getBrandLogo(txn.description, txn.categoryIcon)}
-                                        </div>
-                                        <div>
-                                            <div className={styles.txnName}>{txn.description}</div>
-                                            <div className={styles.txnSub}>{txn.subDescription}</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div className={styles.txnName}>{txn.account}</div>
-                                    <div className={styles.txnSub}>{txn.accountSub}</div>
-                                </td>
-                                <td>
-                                    <div className={styles.catCell}>
-                                        <div 
-                                            className={styles.catIcon} 
-                                            style={{ 
-                                                backgroundColor: txn.categoryIconBg, 
-                                                color: txn.categoryIconColor 
-                                            }}
-                                        >
-                                            {txn.categoryIcon}
-                                        </div>
-                                        {txn.category}
-                                    </div>
-                                </td>
-                                <td>
-                                    <span className={badgeClass}>{txn.typeLabel}</span>
-                                </td>
-                                <td>
-                                    <span className={amountClass}>
-                                        {isIncome ? '+' : '-'}{formatCurrency(txn.amount)}
-                                    </span>
-                                </td>
-                                <td>
-                                    <div className={styles.txnName}>{txn.paymentMethod}</div>
-                                    {txn.paymentMethodSub && (
-                                        <div className={styles.txnSub}>{txn.paymentMethodSub}</div>
-                                    )}
-                                </td>
-                                <td>
-                                    <button className={styles.dotsBtn}>•••</button>
-                                </td>
-                            </tr>
-                        );
-                    })}
-                </tbody>
-            </table>
+            <Table 
+                columns={columns}
+                data={currentItems}
+                emptyMessage="No se encontraron transacciones."
+            />
 
             {/* Paginador */}
-            <div className={styles.paginationFooter}>
-                <span className={styles.paginationInfo}>
-                    Mostrando {indexOfFirstItem + 1} a {Math.min(indexOfLastItem, totalItems)} de {totalItems} transacciones
-                </span>
-                {totalPages > 1 && (
+            {totalPages > 1 && (
+                <div className={styles.paginationFooter}>
+                    <span className={styles.paginationInfo}>
+                        Mostrando {indexOfFirstItem + 1} a {Math.min(indexOfLastItem, totalItems)} de {totalItems} transacciones
+                    </span>
                     <div className={styles.paginationControls}>
-                        <button 
+                        <button
+                            type="button"
                             className={`${styles.pageBtn} ${currentPage === 1 ? styles.disabled : ''}`}
                             onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                             disabled={currentPage === 1}
                         >
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                                <polyline points="15 18 9 12 15 6"/>
-                            </svg>
+                            <Icon name="chevron-left" size={12} strokeWidth={2.5} />
                         </button>
                         {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                            <button 
-                                key={page} 
-                                className={`${styles.pageBtn} ${currentPage === page ? styles.active : ''}`}
+                            <button
+                                key={page}
+                                type="button"
+                                className={`${styles.pageBtn} ${page === currentPage ? styles.active : ''}`}
                                 onClick={() => setCurrentPage(page)}
                             >
                                 {page}
                             </button>
                         ))}
-                        <button 
+                        <button
+                            type="button"
                             className={`${styles.pageBtn} ${currentPage === totalPages ? styles.disabled : ''}`}
                             onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                             disabled={currentPage === totalPages}
                         >
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                                <polyline points="9 18 15 12 9 6"/>
-                            </svg>
+                            <Icon name="chevron-right" size={12} strokeWidth={2.5} />
                         </button>
                     </div>
-                )}
-            </div>
+                </div>
+            )}
         </div>
     );
-};
+}
 

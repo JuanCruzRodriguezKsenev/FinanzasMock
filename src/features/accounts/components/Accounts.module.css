@@ -1,0 +1,412 @@
+/* ==========================================================================
+   FinanzIA - Accounts Module CSS
+   ========================================================================== */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.125rem, 2.25vw, 1.875rem);
+}
+
+
+
+
+
+.subMetricCard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.subMetricTop {
+    display: flex;
+    align-items: center;
+    gap: 0.4875rem;
+    margin-bottom: 0.1875rem;
+}
+
+.subMetricIcon {
+    width: 1.5rem;
+    height: 1.6875rem;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.iconBlue {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.subMetricLabel {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+.subMetricValue {
+    font-size: var(--fs-md);
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.015em;
+}
+
+.subMetricCount {
+    font-size: var(--fs-xs);
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* 2. Controles: Tabs + Búsqueda */
+.controlsBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 0.75px solid var(--border-card);
+    gap: 1.125rem;
+}
+
+.tabsGroup {
+    display: flex;
+    gap: 0;
+}
+
+.tabItem {
+    padding: 0.75rem 0.9375rem;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    position: relative;
+    transition: var(--transition-smooth);
+    white-space: nowrap;
+}
+
+.tabItem:hover {
+    color: var(--text-main);
+}
+
+.tabItemActive {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.tabItemActive::after {
+    content: '';
+    position: absolute;
+    bottom: -0.75px;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--color-primary);
+    border-radius: 1.5px 1.5px 0 0;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+    padding-bottom: 0.375rem;
+}
+
+.searchBox {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 0.6375rem;
+    color: var(--text-light);
+    pointer-events: none;
+}
+
+.searchInput {
+    padding: 0.4125rem 0.75rem 0.4125rem 1.8rem;
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    width: clamp(7.5rem, 15vw, 11.25rem);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+}
+
+.searchInput:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2.25px rgba(10, 82, 245, 0.1);
+    outline: none;
+}
+
+/* 3. Tabla de Datos */
+
+.accountCell {
+    display: flex;
+    align-items: center;
+    gap: 0.6375rem;
+}
+
+.bankLogo {
+    width: 1.875rem;
+    height: 1.875rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.accountInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.075rem;
+}
+
+.accountName {
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    color: var(--text-main);
+}
+
+.accountNumber {
+    font-size: 8.25px;
+    color: var(--text-light);
+}
+
+/* Status y Badges */
+.balancePositive { color: var(--color-success); font-weight: 700; }
+.balanceNegative { color: var(--color-danger); font-weight: 700; }
+
+.dotsBtn {
+    color: var(--text-light);
+    font-size: 0.9375rem;
+    letter-spacing: 0.75px;
+    padding: 0.1875rem 0.375rem;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.dotsBtn:hover {
+    background-color: var(--border-subtle);
+    color: var(--text-main);
+}
+
+.addRow {
+    cursor: pointer;
+}
+
+.addRow:hover td {
+    background-color: var(--color-primary-light) !important;
+    cursor: pointer;
+}
+
+.addCell {
+    display: flex;
+    align-items: center;
+    gap: 0.6375rem;
+}
+
+.addIcon {
+    width: 1.875rem;
+    height: 1.875rem;
+    border-radius: 50%;
+    border: 1.125px dashed var(--border-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.addLabel {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.addSublabel {
+    font-size: 8.25px;
+    color: var(--text-light);
+    margin-top: 0.075rem;
+}
+
+/* ==========================================================================
+   MODAL DE AGREGAR CUENTA (GLASSMORPHISM)
+   ========================================================================== */
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.25s ease-out;
+}
+
+.modalBox {
+    background: rgba(30, 41, 59, 0.9);
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    width: 90%;
+    max-width: 375px;
+    box-shadow: 0 15px 18.75px -3.75px rgba(0, 0, 0, 0.3), 0 7.5px 7.5px -3.75px rgba(0, 0, 0, 0.2);
+    color: var(--text-main);
+    position: relative;
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.125rem;
+}
+
+.modalTitle {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.0075em;
+}
+
+.closeBtn {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 0.1875rem;
+    border-radius: 50%;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.closeBtn:hover {
+    color: white;
+    background: var(--border-card);
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3375rem;
+    margin-bottom: 0.9375rem;
+}
+
+.formLabel {
+    font-size: 7.5px;
+    font-weight: 700;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.0375em;
+}
+
+.formInput, .formSelect {
+    padding: 0.4875rem 0.6375rem;
+    border-radius: var(--radius-sm);
+    border: 0.75px solid var(--border-card);
+    background: rgba(15, 23, 42, 0.6);
+    color: white;
+    font-size: var(--fs-xs);
+    transition: all 0.2s;
+}
+
+.formInput:focus, .formSelect:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2.25px rgba(10, 82, 245, 0.2);
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.formActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5625rem;
+    margin-top: 1.3125rem;
+}
+
+.modalCancelBtn {
+    background: none;
+    border: 0.75px solid var(--border-card);
+    color: var(--text-light);
+    padding: 0.4125rem 0.9375rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.modalCancelBtn:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.modalSubmitBtn {
+    background: var(--color-primary);
+    border: none;
+    color: white;
+    padding: 0.4125rem 0.9375rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.modalSubmitBtn:hover {
+    background: var(--color-primary-hover);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(12px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.updatedAtCell {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.filterBtn {
+    padding: 0.5rem 0.85rem;
+    font-size: var(--fs-xs);
+    gap: 0.4rem;
+}
+
+.tableSection {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.toolbarWrapper {
+    margin-bottom: 1rem;
+}
+
+
+
+

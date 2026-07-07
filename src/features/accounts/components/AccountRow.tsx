@@ -1,6 +1,7 @@
 import React from 'react';
-import styles from '../styles/Accounts.module.css';
-import { Badge } from '@/shared/ui/Badge/Badge';
+import styles from './Accounts.module.css';
+import { Badge } from '@/shared/ui/display/Badge/Badge';
+import tableStyles from '@/shared/ui/display/Table/Table.module.css';
 
 interface AccountRowProps {
     name: string;
@@ -16,7 +17,7 @@ interface AccountRowProps {
     bankLogoContent: React.ReactNode;
 }
 
-export const AccountRow: React.FC<AccountRowProps> = ({
+export function AccountRow({
     name,
     number,
     type,
@@ -28,10 +29,10 @@ export const AccountRow: React.FC<AccountRowProps> = ({
     updatedAt,
     bankLogoBg,
     bankLogoContent
-}) => {
+}: AccountRowProps) {
     return (
-        <tr className={styles.tableRow}>
-            <td className={styles.tableCell}>
+        <tr className={tableStyles.tr}>
+            <td className={tableStyles.td}>
                 <div className={styles.accountCell}>
                     <div className={styles.bankLogo} style={{backgroundColor: bankLogoBg}}>
                         {bankLogoContent}
@@ -42,14 +43,14 @@ export const AccountRow: React.FC<AccountRowProps> = ({
                     </div>
                 </div>
             </td>
-            <td className={styles.tableCell}>
+            <td className={tableStyles.td}>
                 <Badge variant={typeVariant}>{type}</Badge>
             </td>
-            <td className={styles.tableCell}>{institution}</td>
-            <td className={styles.tableCell}><span className={balanceClass}>{balance}</span></td>
-            <td className={styles.tableCell}>{currency}</td>
-            <td className={styles.tableCell} style={{color: 'var(--text-muted)', fontSize: '0.75rem'}}>{updatedAt}</td>
-            <td className={styles.tableCell}><button className={styles.dotsBtn}>•••</button></td>
+            <td className={tableStyles.td}>{institution}</td>
+            <td className={tableStyles.td}><span className={balanceClass}>{balance}</span></td>
+            <td className={tableStyles.td}>{currency}</td>
+            <td className={`${tableStyles.td} ${styles.updatedAtCell}`}>{updatedAt}</td>
+            <td className={tableStyles.td}><button className={styles.dotsBtn}>•••</button></td>
         </tr>
     );
-};
+}

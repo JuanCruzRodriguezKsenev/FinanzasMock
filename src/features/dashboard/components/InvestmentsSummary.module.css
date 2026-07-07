@@ -1,0 +1,71 @@
+.widgetHeaderPadding {
+    padding: 1.125rem 1.125rem 0;
+    margin-bottom: 0.375rem;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.valueBlock {
+    padding: 0 1.125rem 0.8625rem 1.125rem;
+    border-bottom: 0.75px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.1125rem;
+}
+
+.valueLabel {
+    font-size: 7.5px;
+    color: var(--text-light);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.0375em;
+}
+
+.valueAmount {
+    font-size: var(--fs-md);
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.015em;
+    margin: 0;
+}
+
+.assetsList {
+    display: flex;
+    flex-direction: column;
+}
+
+.assetItem {
+    border-bottom: 0.75px solid var(--border-subtle);
+}
+
+.assetItem:last-child {
+    border-bottom: none;
+}
+
+.assetTicker {
+    font-size: 6.75px;
+    font-weight: 700;
+    letter-spacing: -0.0075em;
+}
+
+.assetRight {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.1125rem;
+}
+
+.assetVal {
+    font-weight: 700;
+    font-size: var(--fs-xs);
+    color: var(--text-main);
+}
+
+.assetPerf {
+    font-size: 6.75px;
+    font-weight: 600;
+}

@@ -2,13 +2,14 @@
     display: flex;
     flex-direction: column;
     height: 100%;
+    min-height: 0;
 }
 
 .chartPeriodSelect {
     font-size: var(--fs-xs);
     font-weight: 600;
-    padding: 0.4rem 0.75rem;
-    border: 1px solid var(--border-card);
+    padding: 0.3rem 0.5625rem;
+    border: 0.75px solid var(--border-card);
     border-radius: var(--radius-sm);
     background: var(--bg-card);
     color: var(--text-main);
@@ -18,67 +19,45 @@
 .chartLegend {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem;
-    margin-bottom: 1.5rem;
+    gap: 0.75rem;
+    margin-bottom: 0.5625rem;
+    flex-shrink: 0;
 }
 
 .chartLegendItem {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.3rem;
     font-size: var(--fs-xs);
     color: var(--text-muted);
     font-weight: 500;
 }
 
 .legendDotSm {
-    width: 0.5rem;
-    height: 0.5rem;
+    width: 0.375rem;
+    height: 0.375rem;
     border-radius: 50%;
     flex-shrink: 0;
 }
 
 .chartWrapper {
+    flex: 1 1 0;
+    min-height: 0;
     width: 100%;
-    height: 260px;
-    margin-top: 1rem;
+    /* fallback mínimo para que Recharts pueda calcular */
+    min-height: 112.5px;
 }
 
-/* CustomTooltip styles */
-.tooltipContainer {
-    background: var(--bg-card);
-    border: 1px solid var(--border-card);
-    padding: 0.75rem;
-    border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-md);
+.loadingContainer {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
     font-size: var(--fs-xs);
 }
 
-.tooltipTitle {
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    color: var(--text-main);
-}
-
-.tooltipItem {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0.3rem 0;
-}
-
-.tooltipDot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-}
-
-.tooltipLabel {
-    color: var(--text-muted);
-    font-weight: 500;
-}
-
-.tooltipValue {
-    color: var(--text-main);
-    font-weight: 700;
-}
+.successBg { background: var(--color-success); }
+.dangerBg { background: var(--color-danger); }
+.primaryBg { background: var(--color-primary); }

@@ -1,0 +1,88 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.125rem, 2.25vw, 1.875rem);
+}
+
+/* Layout Principal: Flexbox Fluido e Inteligente */
+.dashboardLayout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.125rem;
+    align-items: flex-start;
+}
+
+.chartWidget {
+    flex: 2 1 450px;
+}
+
+.budgetWidget {
+    flex: 1 1 225px;
+}
+
+.transactionsWidget {
+    flex: 1 1 240px;
+}
+
+.donutWidget {
+    flex: 1 1 225px;
+}
+
+.goalsWidget {
+    flex: 1 1 225px;
+}
+
+@media (max-width: 768px) {
+    .chartWidget,
+    .budgetWidget,
+    .transactionsWidget,
+    .donutWidget,
+    .goalsWidget {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+}
+
+/* Widget General */
+.widgetHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.125rem;
+}
+
+.widgetTitleWrap {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.widgetTitle {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    letter-spacing: -0.0075em;
+}
+
+.widgetLink {
+    font-size: var(--fs-xs);
+    color: var(--color-primary);
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+.widgetLink:hover { text-decoration: underline; }
+
+.loadingContainer {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+    font-size: var(--fs-xs);
+}
+
+.emptyContainer {
+    padding: 2rem 0;
+    text-align: center;
+    color: var(--text-light);
+    font-size: var(--fs-xs);
+}

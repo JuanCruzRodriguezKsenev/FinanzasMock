@@ -1,0 +1,38 @@
+.widgetHeaderPadding {
+    padding: 1.125rem 1.125rem 0.375rem;
+    flex-shrink: 0;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 0 0.75rem 0.75rem;
+}
+
+.summaryBlock {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5625rem;
+    flex-shrink: 0;
+    padding-bottom: 0.375rem;
+}
+
+.currentVal {
+    font-size: var(--fs-md);
+    font-weight: 800;
+    color: var(--text-main);
+    margin: 0;
+}
+
+.growthBadge {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+}
+
+.chartWrapper {
+    flex: 1 1 0;
+    min-height: 112.5px;
+    width: 100%;
+}

@@ -1,0 +1,590 @@
+/* ==========================================================================
+   FinanzIA - Transacciones Module CSS
+   Dependencia: globals.css
+   ========================================================================== */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.125rem, 2.25vw, 1.875rem);
+}
+
+/* ==========================================================================
+   MÉTRICAS PLANAS (sin card wrapper individual)
+   ========================================================================== */
+.transMetricsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.125rem;
+    margin-bottom: 1.3125rem;
+}
+
+.transMetricItem {
+    background-color: var(--bg-card);
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.0125rem 1.125rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.225rem;
+}
+
+.transMetricTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.3rem;
+}
+
+.transMetricLabel {
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.transMetricIcon {
+    width: 27px;
+    height: 27px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.transMetricValue {
+    font-size: var(--fs-md);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--text-main);
+}
+
+.transMetricValue.success { color: var(--color-success); }
+.transMetricValue.danger  { color: var(--color-danger); }
+
+.transMetricTrend {
+    font-size: 8.25px;
+    font-weight: 600;
+}
+.transMetricTrend.up   { color: var(--color-success); }
+.transMetricTrend.down { color: var(--color-danger); }
+
+.transMetricTrend span {
+    color: var(--text-light);
+    font-weight: 400;
+    margin-left: 0.15rem;
+}
+
+/* ==========================================================================
+   FILTROS EN LÍNEA
+   ========================================================================== */
+.filtersBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.filtersLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.4875rem;
+    flex-wrap: wrap;
+}
+
+.searchContainer {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.searchIconInside {
+    position: absolute;
+    left: 0.6375rem;
+    color: var(--text-light);
+    pointer-events: none;
+}
+
+.searchField {
+    width: 180px;
+    padding: 0.4125rem 0.75rem 0.4125rem 1.8rem;
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+}
+
+.searchField::placeholder { color: var(--text-light); }
+
+.searchField:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2.25px rgba(10, 82, 245, 0.08);
+    outline: none;
+}
+
+/* Selectores con chevron custom */
+.filterSelectWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.filterSelect {
+    appearance: none;
+    padding: 0.4125rem 1.6875rem 0.4125rem 0.6375rem;
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--text-main);
+    background-color: var(--bg-card);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    white-space: nowrap;
+}
+
+.filterSelect:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2.25px rgba(10, 82, 245, 0.08);
+    outline: none;
+}
+
+.selectChevron {
+    position: absolute;
+    right: 0.4875rem;
+    color: var(--text-light);
+    pointer-events: none;
+}
+
+/* Botón "Más filtros" */
+.btnMasFiltros {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4125rem 0.675rem;
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+    background-color: var(--bg-card);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btnMasFiltros:hover {
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary);
+}
+
+.filtersRight {
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+}
+
+.clearLink {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.clearLink:hover { color: var(--color-danger); }
+
+/* ==========================================================================
+   TABLA
+   ========================================================================== */
+.tableBlockWrapper {
+    background-color: var(--bg-card);
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.transactionsDataTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.transactionsDataTable th {
+    background-color: var(--bg-card);
+    padding: 0.675rem 0.9375rem;
+    font-size: 8.25px;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 0.75px solid var(--border-card);
+    white-space: nowrap;
+}
+
+.transactionsDataTable td {
+    padding: 0.75rem 0.9375rem;
+    font-size: var(--fs-sm);
+    color: var(--text-main);
+    border-bottom: 0.75px solid var(--border-subtle);
+    vertical-align: middle;
+}
+
+.transactionsDataTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.transactionsDataTable tbody tr:hover td {
+    background-color: var(--border-subtle);
+}
+
+/* Celda de fecha */
+.dateCell {
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Celda de descripción: logo + textos */
+.txnCell {
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+}
+
+.txnLogoCircle {
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.txnName {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+}
+
+.txnSub {
+    font-size: 8.25px;
+    color: var(--text-light);
+    margin-top: 1.5px;
+}
+
+/* Celda de categoría */
+.catCell {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--text-main);
+    white-space: nowrap;
+}
+
+.catIcon {
+    width: 19.5px;
+    height: 19.5px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    flex-shrink: 0;
+}
+
+/* Badges de tipo */
+.typeBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.45rem;
+    font-size: 8.25px;
+    font-weight: 600;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+.typeBadge.income    { background-color: var(--color-success-light); color: var(--color-success-text); }
+.typeBadge.expense   { background-color: var(--color-danger-light); color: var(--color-danger-text); }
+.typeBadge.transfer  { background-color: var(--color-primary-light); color: var(--color-primary); }
+
+/* Montos */
+.amount {
+    font-weight: 700;
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+}
+.amount.plus  { color: var(--color-success); }
+.amount.minus { color: var(--color-danger); }
+
+/* Botón tres puntos */
+.dotsBtn {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 11.25px;
+    letter-spacing: 0.75px;
+    padding: 0.1875rem 0.375rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.dotsBtn:hover {
+    background-color: var(--border-subtle);
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   PAGINADOR (dentro del table wrapper)
+   ========================================================================== */
+.paginationFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0.9375rem;
+    border-top: 0.75px solid var(--border-card);
+}
+
+.paginationInfo {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+}
+
+.paginationControls {
+    display: flex;
+    align-items: center;
+    gap: 0.1875rem;
+}
+
+.pageBtn {
+    width: 24px;
+    height: 24px;
+    border-radius: 4.5px;
+    border: 0.75px solid var(--border-card);
+    background-color: var(--bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.pageBtn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+.pageBtn.active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+.pageBtn.disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.pageEllipsis {
+    font-size: var(--fs-xs);
+    color: var(--text-light);
+    padding: 0 0.1875rem;
+    line-height: 24px;
+}
+
+/* ==========================================================================
+   MODAL DE NUEVA TRANSACCIÓN (GLASSMORPHISM)
+   ========================================================================== */
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.25s ease-out;
+}
+
+.modalBox {
+    background: rgba(30, 41, 59, 0.85);
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    width: 90%;
+    max-width: 375px;
+    box-shadow: 0 15px 18.75px -3.75px rgba(0, 0, 0, 0.3), 0 7.5px 7.5px -3.75px rgba(0, 0, 0, 0.2);
+    color: var(--text-main);
+    position: relative;
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.125rem;
+}
+
+.modalTitle {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.0075em;
+}
+
+.closeBtn {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 0.1875rem;
+    border-radius: 50%;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.closeBtn:hover {
+    color: white;
+    background: var(--border-card);
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3375rem;
+    margin-bottom: 0.9375rem;
+}
+
+.formLabel {
+    font-size: 7.5px;
+    font-weight: 700;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.0375em;
+}
+
+.formInput, .formSelect {
+    padding: 0.4875rem 0.6375rem;
+    border-radius: var(--radius-sm);
+    border: 0.75px solid var(--border-card);
+    background: rgba(15, 23, 42, 0.6);
+    color: white;
+    font-size: var(--fs-xs);
+    transition: all 0.2s;
+}
+
+.formInput:focus, .formSelect:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2.25px rgba(10, 82, 245, 0.2);
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.formActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5625rem;
+    margin-top: 1.3125rem;
+}
+
+.modalCancelBtn {
+    background: none;
+    border: 0.75px solid var(--border-card);
+    color: var(--text-light);
+    padding: 0.4125rem 0.9375rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.modalCancelBtn:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.modalSubmitBtn {
+    background: var(--color-primary);
+    border: none;
+    color: white;
+    padding: 0.4125rem 0.9375rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.modalSubmitBtn:hover {
+    background: var(--color-primary-hover);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(12px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.cardMuted {
+    opacity: 0.4;
+    pointer-events: none;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-style 0.3s ease;
+    border-style: dashed !important;
+}
+
+.tableWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.toolbarWrapper {
+    margin-bottom: 1rem;
+}
+
+.filterIcon {
+    margin-right: 6px;
+}
+
+.tableMessageState {
+    padding: 3rem;
+    text-align: center;
+    color: var(--text-light);
+}
+
+.defaultLogoIcon {
+    font-size: 16px;
+    line-height: 28px;
+}
+
+

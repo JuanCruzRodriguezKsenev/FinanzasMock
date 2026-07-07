@@ -1,0 +1,377 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.125rem, 2.25vw, 1.875rem);
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-card);
+}
+
+.emptyIcon {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  opacity: 0.5;
+}
+
+.accordionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.accordionItem {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.accordionItemOpen {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.accordionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.125rem 1.5rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.accordionHeader:hover {
+  background-color: rgba(255, 255, 255, 0.01);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.typeIcon {
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1.5px solid var(--border-card);
+  border-radius: 50%;
+}
+
+.assetMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.assetName {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.assetType {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.headerValueGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.currentVal {
+  font-size: var(--fs-md);
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.gainLossBadge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.gain {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: var(--color-success);
+}
+
+.loss {
+  background-color: rgba(244, 63, 94, 0.12);
+  color: var(--color-danger);
+}
+
+.chevron {
+  color: var(--text-light);
+  transition: transform 0.3s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.deleteBtnWrapper {
+  display: flex;
+  align-items: center;
+}
+
+.accordionBody {
+  border-top: 1.5px solid var(--border-card);
+  background-color: rgba(0, 0, 0, 0.1);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+/* Tabs */
+.tabsHeader {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-card);
+  padding-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tabBtn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+
+.tabBtn:hover {
+  color: var(--text-main);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.tabActive {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light) !important;
+  font-weight: 600;
+}
+
+.tabContent {
+  animation: fadeIn 0.3s ease;
+  min-height: 80px;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+.fieldLabel {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.fieldVal {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.gainText {
+  color: var(--color-success);
+}
+
+.lossText {
+  color: var(--color-danger);
+}
+
+.typeSpecificDetails {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  background-color: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  color: var(--text-main);
+}
+
+.typeSpecificDetails p {
+  margin: 0.375rem 0;
+}
+
+.descriptionBlock {
+  margin-top: 1.25rem;
+  font-size: var(--fs-sm);
+  color: var(--text-main);
+}
+
+.descriptionBlock p {
+  margin: 0.375rem 0 0 0;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Tab List Views for Incomes & Expenses */
+.tabSubHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.tabSubHeader h4 {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.recordsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.recordRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-sm);
+}
+
+.recordMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.recordName {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.recordSub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.recordExpenseAmt {
+  font-weight: 700;
+  color: var(--color-danger);
+  font-size: var(--fs-sm);
+}
+
+.recordIncomeAmt {
+  font-weight: 700;
+  color: var(--color-success);
+  font-size: var(--fs-sm);
+}
+
+.noRecords {
+  font-size: var(--fs-sm);
+  color: var(--text-light);
+  font-style: italic;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.inlineForm {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-card);
+  padding: 1.25rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
+  animation: slideDown 0.3s ease;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.checkboxGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+}
+
+.checkboxInput {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--border-card);
+  background: rgba(255,255,255,0.02);
+  cursor: pointer;
+}
+
+.checkboxLabel {
+  font-size: var(--fs-sm);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; max-height: 0; transform: translateY(-8px); overflow: hidden; }
+  to { opacity: 1; max-height: 500px; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .row {
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+}
+
+.addRecordBtn {
+  padding: 0.25rem 0.5rem !important;
+  font-size: 0.75rem !important;
+}

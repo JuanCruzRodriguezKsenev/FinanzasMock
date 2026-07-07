@@ -1,90 +1,60 @@
 "use client";
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import Link from 'next/link';
-import { Card } from '@/shared/ui/Card/Card';
-import { DonutChart, DonutChartItem } from '@/shared/ui/DonutChart/DonutChart';
-import dashboardStyles from '../styles/Dashboard.module.css';
-
-import { useState, useEffect } from 'react';
+import { Card } from '@/shared/ui/display/Card/Card';
+import { DonutChart, DonutChartItem } from '@/shared/ui/display/DonutChart/DonutChart';
+import { formatCurrency } from '@/shared/utils/format';
+import { useTransactions } from '@/shared/lib/swr';
+import dashboardStyles from './Dashboard.module.css';
 
 const categoryColors: { [key: string]: string } = {
-    'vivienda': '#0a52f5',
-    'alimentación': '#10b981',
-    'transporte': '#f59e0b',
-    'entretenimiento': '#8b5cf6',
-    'ahorro': '#0369a1',
-    'compras': '#cbd5e1',
-    'otros': '#cbd5e1'
+    'vivienda': 'var(--color-primary)',
+    'alimentación': 'var(--color-success)',
+    'transporte': 'var(--color-warning)',
+    'entretenimiento': 'var(--color-purple)',
+    'ahorro': 'var(--color-primary-hover)',
+    'compras': 'var(--text-light)',
+    'otros': 'var(--text-muted)'
 };
 
-interface Transaction {
-    id: string;
-    date: string;
-    description: string;
-    subDescription: string;
-    account: string;
-    accountSub: string;
-    category: string;
-    categoryIcon: string;
-    categoryIconBg: string;
-    categoryIconColor: string;
-    type: 'income' | 'expense' | 'transfer';
-    typeLabel: string;
-    amount: number;
-    paymentMethod: string;
-    paymentMethodSub?: string;
-    logoBg: string;
-}
+import type { Transaction } from '@/shared/db/db';
 
-export const ExpensesDonut: React.FC = () => {
-    const [donutData, setDonutData] = useState<DonutChartItem[]>([]);
-    const [totalExpenses, setTotalExpenses] = useState(0);
-    const [loading, setLoading] = useState(true);
+export function ExpensesDonut() {
+    const { data: txns = [], isLoading } = useTransactions();
 
-    useEffect(() => {
-        fetch('/api/transactions')
-            .then((res) => res.json())
-            .then((txns: Transaction[]) => {
-                const expenses = txns.filter(t => t.type === 'expense');
-                const total = expenses.reduce((sum, t) => sum + Math.abs(t.amount), 0);
-                
-                const groups: { [key: string]: { label: string; amount: number } } = {};
-                
-                expenses.forEach((t) => {
-                    const cat = t.category;
-                    if (!groups[cat]) {
-                        groups[cat] = {
-                            label: cat,
-                            amount: 0
-                        };
-                    }
-                    groups[cat].amount += Math.abs(t.amount);
-                });
-                
-                const items = Object.values(groups).map((g) => ({
-                    color: categoryColors[g.label.toLowerCase()] || '#cbd5e1',
-                    label: g.label,
-                    pct: total > 0 ? Math.round((g.amount / total) * 100) : 0,
-                    val: `$${Math.round(g.amount).toLocaleString('en-US')}`
-                }));
-                
-                // Sort items from highest percentage to lowest for aesthetic layout
-                items.sort((a, b) => b.pct - a.pct);
+    const { donutData, totalExpenses } = useMemo(() => {
+        const expenses = txns.filter(t => t.type === 'expense');
+        const total = expenses.reduce((sum, t) => sum + Math.abs(t.amount), 0);
+        
+        const groups: { [key: string]: { label: string; amount: number } } = {};
+        
+        expenses.forEach((t) => {
+            const cat = t.category;
+            if (!groups[cat]) {
+                groups[cat] = {
+                    label: cat,
+                    amount: 0
+                };
+            }
+            groups[cat].amount += Math.abs(t.amount);
+        });
+        
+        const items = Object.values(groups).map((g) => ({
+            color: categoryColors[g.label.toLowerCase()] || 'var(--text-muted)',
+            label: g.label,
+            pct: total > 0 ? Math.round((g.amount / total) * 100) : 0,
+            val: formatCurrency(Math.round(g.amount), 0)
+        }));
+        
+        // Sort items from highest percentage to lowest for aesthetic layout
+        items.sort((a, b) => b.pct - a.pct);
 
-                setDonutData(items);
-                setTotalExpenses(total);
-                setLoading(false);
-            })
-            .catch((err) => {
-                console.error("Error loading expenses distribution:", err);
-                setLoading(false);
-            });
-    }, []);
-
-    const formatCurrency = (val: number) => {
-        return `$${val.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
-    };
+        return {
+            donutData: items,
+            totalExpenses: total
+        };
+    }, [txns]);
 
     return (
         <Card>
@@ -92,8 +62,8 @@ export const ExpensesDonut: React.FC = () => {
                 <h3 className={dashboardStyles.widgetTitle}>Distribución de gastos</h3>
                 <Link href="/es/reportes" className={dashboardStyles.widgetLink}>Ver reporte</Link>
             </div>
-            {loading ? (
-                <div style={{ height: '140px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-light)', fontSize: 'var(--fs-xs)' }}>
+            {isLoading ? (
+                <div className={dashboardStyles.loadingContainer}>
                     Cargando distribución...
                 </div>
             ) : (
@@ -108,4 +78,4 @@ export const ExpensesDonut: React.FC = () => {
             )}
         </Card>
     );
-};
+}

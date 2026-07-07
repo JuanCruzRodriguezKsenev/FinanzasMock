@@ -1,0 +1,28 @@
+import { pgTable, text, boolean, timestamp } from "drizzle-orm/pg-core";
+
+export const users = pgTable("users", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  emailVerified: timestamp("emailVerified", { mode: "date" }),
+  image: text("image"),
+  password: text("password"),
+  role: text("role").default("user"),
+  phone: text("phone"),
+  currency: text("currency").default("ARS").notNull(),
+  timezone: text("timezone").default("America/Argentina/Buenos_Aires").notNull(),
+  bio: text("bio"),
+  theme: text("theme").default("dark").notNull(),
+  defaultView: text("default_view").default("dashboard").notNull(),
+  fastLogin: boolean("fast_login").default(false).notNull(),
+  weeklyStart: text("weekly_start").default("monday").notNull(),
+  dateFormat: text("date_format").default("DD/MM/YYYY").notNull(),
+  numberFormat: text("number_format").default("es-AR").notNull(),
+  roundAmounts: boolean("round_amounts").default(false).notNull(),
+  includeTransfers: boolean("include_transfers").default(true).notNull(),
+  defaultAccount: text("default_account"),
+  planName: text("plan_name").default("Gratis").notNull(),
+  planBilling: text("plan_billing"),
+  planNextCharge: text("plan_next_charge"),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});

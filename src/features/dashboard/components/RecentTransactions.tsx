@@ -1,25 +1,18 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { Card } from '@/shared/ui/Card/Card';
-import dashboardStyles from '../styles/Dashboard.module.css';
+import { Card } from '@/shared/ui/display/Card/Card';
+import { Table } from '@/shared/ui/display/Table/Table';
+import { ListItem } from '@/shared/ui/display/ListItem/ListItem';
+import { formatCurrency as formatCurrencyGlobal } from '@/shared/utils/format';
+import { useTransactions } from '@/shared/lib/swr';
+import dashboardStyles from './Dashboard.module.css';
 import styles from './RecentTransactions.module.css';
 
-interface Transaction {
-    id: string;
-    description: string;
-    subDescription: string;
-    category: string;
-    categoryIconBg: string;
-    categoryIconColor: string;
-    type: 'income' | 'expense' | 'transfer';
-    typeLabel: string;
-    amount: number;
-    date: string;
-}
+import type { Transaction } from '@/shared/db/db';
 
-const getCategoryIcon = (category: string) => {
+function getCategoryIcon(category: string) {
     const cat = category.toLowerCase();
     switch (cat) {
         case 'alimentación':
@@ -52,31 +45,16 @@ const getCategoryIcon = (category: string) => {
                 <circle cx="12" cy="12" r="10" />
             );
     }
-};
+}
 
-export const RecentTransactions: React.FC = () => {
-    const [txns, setTxns] = useState<Transaction[]>([]);
-    const [loading, setLoading] = useState(true);
+export function RecentTransactions() {
+    const { data: txns = [], isLoading } = useTransactions(5);
 
-    useEffect(() => {
-        fetch('/api/transactions?limit=5')
-            .then((res) => res.json())
-            .then((data) => {
-                setTxns(data);
-                setLoading(false);
-            })
-            .catch((err) => {
-                console.error("Error loading recent transactions:", err);
-                setLoading(false);
-            });
-    }, []);
-
-    const formatCurrency = (txn: Transaction) => {
+    function formatCurrency(txn: Transaction) {
         const isIncome = txn.type === 'income';
         const sign = isIncome ? '+' : '-';
-        const absVal = Math.abs(txn.amount);
-        return `${sign}$${absVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    };
+        return `${sign}${formatCurrencyGlobal(Math.abs(txn.amount))}`;
+    }
 
     return (
         <Card noPadding>
@@ -84,40 +62,40 @@ export const RecentTransactions: React.FC = () => {
                 <h3 className={dashboardStyles.widgetTitle}>Transacciones recientes</h3>
                 <Link href="/es/transacciones" className={dashboardStyles.widgetLink}>Ver todas</Link>
             </div>
-            {loading ? (
-                <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-light)', fontSize: 'var(--fs-xs)' }}>
+            {isLoading ? (
+                <div className={dashboardStyles.emptyContainer}>
                     Cargando transacciones...
                 </div>
-            ) : txns.length === 0 ? (
-                <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-light)', fontSize: 'var(--fs-xs)' }}>
-                    No hay transacciones registradas.
-                </div>
             ) : (
-                <table className={styles.listTable}>
-                    <tbody>
-                        {txns.map((t) => (
-                            <tr key={t.id} className={styles.listTableRow}>
-                                <td className={`${styles.listTableCell} ${styles.txnIconCell}`}>
-                                    <div className={styles.txnIconCircle} style={{ background: t.categoryIconBg }}>
+                <Table
+                    data={txns}
+                    hideHeaders
+                    headers={['Detalles']}
+                    emptyMessage="No hay transacciones registradas."
+                    className={styles.dashboardTable}
+                    renderRow={(t: Transaction) => (
+                        <tr key={t.id} className={styles.listTableRow}>
+                            <td className={styles.tableCellReset}>
+                                <ListItem
+                                    icon={
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={t.categoryIconColor} strokeWidth="2">
                                             {getCategoryIcon(t.category)}
                                         </svg>
-                                    </div>
-                                </td>
-                                <td className={styles.listTableCell}>
-                                    <div className={styles.txnName}>{t.description}</div>
-                                    <div className={styles.txnMeta}>{t.date} · {t.category}</div>
-                                </td>
-                                <td className={`${styles.listTableCell} ${styles.txnAmountCell}`}>
-                                    <span className={`${styles.txnAmount} ${t.type === 'income' ? styles.amountPlus : styles.amountMinus}`}>
-                                        {formatCurrency(t)}
-                                    </span>
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
+                                    }
+                                    iconBg={t.categoryIconBg}
+                                    title={t.description}
+                                    subtitle={`${t.date} · ${t.category}`}
+                                    rightContent={
+                                        <span className={`${styles.txnAmount} ${t.type === 'income' ? styles.amountPlus : styles.amountMinus}`}>
+                                            {formatCurrency(t)}
+                                        </span>
+                                    }
+                                />
+                            </td>
+                        </tr>
+                    )}
+                />
             )}
         </Card>
     );
-};
+}

@@ -1,0 +1,350 @@
+.wrapper {
+    position: relative;
+    min-height: 0;
+    /* El grid le da la altura via span, necesitamos propagarla */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.inner {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    border-radius: var(--radius-md);
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+}
+
+.widgetCard {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.editMode .inner {
+    outline: 1.5px dashed var(--color-primary);
+    outline-offset: -1.5px;
+    box-shadow: 0 0 11.25px rgba(59, 130, 246, 0.12);
+}
+
+.dragging {
+    opacity: 0.35;
+    transform: scale(0.97);
+    z-index: 10;
+}
+
+.dragOver .inner {
+    outline: 1.5px solid var(--color-primary);
+    background: rgba(59, 130, 246, 0.03);
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.18);
+}
+
+.dragHandleBar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10.5px;
+    cursor: grab;
+    z-index: 50;
+    border-top-left-radius: var(--radius-md);
+    border-top-right-radius: var(--radius-md);
+    background: linear-gradient(180deg, rgba(59,130,246,0.14) 0%, transparent 100%);
+}
+
+.dragHandleBar:active { cursor: grabbing; }
+
+.actionPill {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    background: var(--bg-card-glass, rgba(255, 255, 255, 0.75));
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid var(--border-card-glass, rgba(0, 0, 0, 0.08));
+    border-radius: var(--radius-md, 8px);
+    box-shadow: var(--shadow-sm);
+    z-index: 60;
+    transition: var(--transition-smooth, all 0.2s cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+[data-theme="dark"] .actionPill {
+    background: var(--bg-card-glass, rgba(18, 24, 36, 0.75));
+    border-color: var(--border-card-glass, rgba(255, 255, 255, 0.08));
+}
+
+.actionPill:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-card);
+    transform: translateY(-1px);
+}
+
+.settingsBtn,
+.deleteBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm, 6px);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: var(--transition-smooth, all 0.2s ease);
+}
+
+.settingsBtn {
+    color: var(--text-muted, #475569);
+}
+
+.settingsBtn:hover {
+    color: var(--color-primary-text, var(--color-primary, #0a52f5));
+    background: var(--color-primary-light, rgba(10, 82, 245, 0.08));
+}
+
+.settingsBtn:active {
+    transform: scale(0.92);
+}
+
+.deleteBtn {
+    color: var(--text-muted, #475569);
+}
+
+.deleteBtn:hover {
+    color: var(--color-danger-text, var(--color-danger, #f43f5e));
+    background: var(--color-danger-light, rgba(244, 63, 94, 0.08));
+}
+
+.deleteBtn:active {
+    transform: scale(0.92);
+}
+
+.actionDivider {
+    width: 1px;
+    height: 14px;
+    background: var(--border-card, #e2e8f0);
+    margin: 0 3px;
+}
+
+/* ── RESIZE HANDLES (8 Directions and Corners) ── */
+
+.resizeHandleRight {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 6px;
+    cursor: ew-resize;
+    z-index: 54;
+    transition: background-color 0.2s ease;
+}
+.resizeHandleRight:hover {
+    background-color: rgba(59, 130, 246, 0.25);
+}
+
+.resizeHandleLeft {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 6px;
+    cursor: ew-resize;
+    z-index: 54;
+    transition: background-color 0.2s ease;
+}
+.resizeHandleLeft:hover {
+    background-color: rgba(59, 130, 246, 0.25);
+}
+
+.resizeHandleBottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    cursor: ns-resize;
+    z-index: 54;
+    transition: background-color 0.2s ease;
+}
+.resizeHandleBottom:hover {
+    background-color: rgba(59, 130, 246, 0.25);
+}
+
+.resizeHandleTop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 6px;
+    cursor: ns-resize;
+    z-index: 54;
+    transition: background-color 0.2s ease;
+}
+.resizeHandleTop:hover {
+    background-color: rgba(59, 130, 246, 0.25);
+}
+
+/* Corners */
+.resizeHandleCornerBR {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    cursor: nwse-resize;
+    z-index: 55;
+    background: linear-gradient(135deg, transparent 40%, rgba(59, 130, 246, 0.45) 100%);
+    border-bottom-right-radius: var(--radius-md);
+}
+.resizeHandleCornerBR:hover {
+    background: linear-gradient(135deg, transparent 30%, var(--color-primary) 100%);
+}
+
+.resizeHandleCornerBL {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    cursor: nesw-resize;
+    z-index: 55;
+    background: linear-gradient(225deg, transparent 40%, rgba(59, 130, 246, 0.45) 100%);
+    border-bottom-left-radius: var(--radius-md);
+}
+.resizeHandleCornerBL:hover {
+    background: linear-gradient(225deg, transparent 30%, var(--color-primary) 100%);
+}
+
+.resizeHandleCornerTR {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    cursor: nesw-resize;
+    z-index: 55;
+    background: linear-gradient(45deg, transparent 40%, rgba(59, 130, 246, 0.45) 100%);
+    border-top-right-radius: var(--radius-md);
+}
+.resizeHandleCornerTR:hover {
+    background: linear-gradient(45deg, transparent 30%, var(--color-primary) 100%);
+}
+
+.resizeHandleCornerTL {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    cursor: nwse-resize;
+    z-index: 55;
+    background: linear-gradient(315deg, transparent 40%, rgba(59, 130, 246, 0.45) 100%);
+    border-top-left-radius: var(--radius-md);
+}
+.resizeHandleCornerTL:hover {
+    background: linear-gradient(315deg, transparent 30%, var(--color-primary) 100%);
+}
+
+@media (max-width: 768px) {
+    .resizeHandleRight,
+    .resizeHandleLeft,
+    .resizeHandleBottom,
+    .resizeHandleTop,
+    .resizeHandleCornerBR,
+    .resizeHandleCornerBL,
+    .resizeHandleCornerTR,
+    .resizeHandleCornerTL {
+        display: none !important;
+    }
+    .dragHandleBar {
+        display: none !important;
+    }
+}
+
+.limitingGlow.editMode .inner {
+    outline: 1.5px solid var(--color-warning, #f59e0b) !important;
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.35) !important;
+    transition: outline-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.resizeTooltip {
+    position: absolute;
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-light, #e4e4e7);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm, 4px);
+    font-size: 9px;
+    font-weight: 700;
+    pointer-events: none;
+    z-index: var(--z-toolbar-popup, 200);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    white-space: nowrap;
+    animation: tooltipFadeIn 0.1s ease-out;
+}
+
+.tooltipLimit {
+    background: rgba(245, 158, 11, 0.955) !important;
+    border-color: #f59e0b !important;
+    color: #0f172a !important;
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.25) !important;
+}
+
+/* Direcciones */
+.tooltipRIGHT {
+    top: 50%;
+    right: -32px;
+    transform: translateY(-50%);
+}
+.tooltipLEFT {
+    top: 50%;
+    left: -32px;
+    transform: translateY(-50%);
+}
+.tooltipBOTTOM {
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.tooltipTOP {
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.tooltipBR {
+    bottom: -25px;
+    right: -25px;
+}
+.tooltipBL {
+    bottom: -25px;
+    left: -25px;
+}
+.tooltipTR {
+    top: -25px;
+    right: -25px;
+}
+.tooltipTL {
+    top: -25px;
+    left: -25px;
+}
+
+@keyframes tooltipFadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.resizing {
+    z-index: var(--z-toolbar-popup, 200) !important;
+}
+

@@ -1,43 +1,21 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { Card } from '@/shared/ui/Card/Card';
-import { Button } from '@/shared/ui/Button/Button';
-import { ProgressBar } from '@/shared/ui/ProgressBar/ProgressBar';
-import dashboardStyles from '../styles/Dashboard.module.css';
+import { Card } from '@/shared/ui/display/Card/Card';
+import { Button } from '@/shared/ui/forms/Button/Button';
+import { ProgressBar } from '@/shared/ui/display/ProgressBar/ProgressBar';
+import { formatCurrency } from '@/shared/utils/format';
+import { useGoals } from '@/shared/lib/swr';
+import dashboardStyles from './Dashboard.module.css';
 import styles from './GoalsSummary.module.css';
 
-interface Goal {
-    id: string;
-    name: string;
-    current: number;
-    total: number;
-    color: string;
-    tag: string;
-    date: string;
-}
+import type { Goal } from '@/shared/db/db';
 
-export const GoalsSummary: React.FC = () => {
-    const [goals, setGoals] = useState<Goal[]>([]);
-    const [loading, setLoading] = useState(true);
+export function GoalsSummary() {
+    const { data: goals = [], isLoading } = useGoals();
 
-    useEffect(() => {
-        fetch('/api/goals')
-            .then((res) => res.json())
-            .then((data) => {
-                setGoals(data);
-                setLoading(false);
-            })
-            .catch((err) => {
-                console.error("Error loading goals:", err);
-                setLoading(false);
-            });
-    }, []);
-
-    const formatCurrency = (val: number) => {
-        return `$${val.toLocaleString('en-US')}`;
-    };
+    // Removed local formatCurrency in favor of global utility
 
     return (
         <Card>
@@ -45,42 +23,36 @@ export const GoalsSummary: React.FC = () => {
                 <h3 className={dashboardStyles.widgetTitle}>Metas</h3>
                 <Link href="/es/metas" className={dashboardStyles.widgetLink}>Ver todas</Link>
             </div>
-            {loading ? (
-                <div style={{ height: '140px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-light)', fontSize: 'var(--fs-xs)' }}>
+            {isLoading ? (
+                <div className={dashboardStyles.loadingContainer}>
                     Cargando metas...
                 </div>
             ) : goals.length === 0 ? (
-                <div style={{ padding: '2rem 0', textAlign: 'center', color: 'var(--text-light)', fontSize: 'var(--fs-xs)' }}>
+                <div className={dashboardStyles.emptyContainer}>
                     No tienes metas registradas
                 </div>
             ) : (
-                goals.map((meta) => {
-                    const pct = meta.total > 0 ? Math.round((meta.current / meta.total) * 100) : 0;
-                    return (
-                        <div key={meta.id} className={styles.metaBlock}>
-                            <div className={styles.metaTopRow}>
-                                <span className={styles.metaName}>{meta.name}</span>
-                                <span className={styles.metaAmounts}>
-                                    {formatCurrency(meta.current)} / {formatCurrency(meta.total)}
-                                </span>
-                            </div>
-                            <div className={styles.metaPctRow}>
-                                <span className={styles.metaPct}>{pct}%</span>
-                            </div>
-                            <ProgressBar 
-                                percentage={pct} 
-                                color={meta.color} 
-                                className={styles.metaProgressTrack} 
-                            />
-                            <div className={styles.metaFooterRow}>
-                                <span>{meta.tag}</span>
-                                <span>{meta.date}</span>
-                            </div>
-                        </div>
-                    );
-                })
+                <div className={styles.goalsListContainer}>
+                    {goals.map((meta) => {
+                         const pct = meta.total > 0 ? Math.round((meta.current / meta.total) * 100) : 0;
+                         return (
+                             <ProgressBar
+                                 key={meta.id}
+                                 percentage={pct}
+                                 color={meta.color}
+                                 height="0.4rem"
+                                 label={meta.name}
+                                 dotColor={meta.color}
+                                 percentageLabel={`${pct}%`}
+                                 bottomLeftLabel={formatCurrency(meta.current, 0)}
+                                 bottomRightLabel={formatCurrency(meta.total, 0)}
+                                 className={styles.metaProgressTrack}
+                             />
+                         );
+                    })}
+                </div>
             )}
             <Button variant="secondary" className={styles.newMetaBtn}>+ Nueva meta</Button>
         </Card>
     );
-};
+}

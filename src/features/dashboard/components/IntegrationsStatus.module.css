@@ -1,0 +1,81 @@
+.widgetHeaderPadding {
+    padding: 1.125rem 1.125rem 0;
+    margin-bottom: 0.375rem;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.syncBlock {
+    padding: 0 1.125rem 0.8625rem 1.125rem;
+    border-bottom: 0.75px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.1125rem;
+}
+
+.syncLabel {
+    font-size: 7.5px;
+    color: var(--text-light);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.0375em;
+}
+
+.syncAmount {
+    font-size: var(--fs-md);
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.015em;
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.1875rem;
+}
+
+.syncDivider {
+    color: var(--text-light);
+    font-size: var(--fs-sm);
+    font-weight: 400;
+}
+
+.bankList {
+    display: flex;
+    flex-direction: column;
+}
+
+.bankItem {
+    border-bottom: 0.75px solid var(--border-subtle);
+}
+
+.bankItem:last-child {
+    border-bottom: none;
+}
+
+.bankInitials {
+    font-size: 6px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+}
+
+.statusBadge {
+    font-size: 6.75px;
+    font-weight: 700;
+    padding: 1.5px 4.5px;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.015em;
+}
+
+.statusConnected {
+    background-color: var(--color-success-light, rgba(16, 185, 129, 0.1));
+    color: var(--color-success, #10b981);
+}
+
+.statusDisconnected {
+    background-color: var(--border-card, rgba(255, 255, 255, 0.05));
+    color: var(--text-light, #94a3b8);
+}

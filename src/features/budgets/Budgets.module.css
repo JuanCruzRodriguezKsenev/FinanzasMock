@@ -1,0 +1,851 @@
+/* ==========================================================================
+   FinanzIA - Presupuestos Module CSS Modules (Dark Glassmorphism Theme)
+   ========================================================================== */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+    color: var(--text-main);
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.375rem;
+}
+
+.titleGroup h1 {
+    font-size: var(--fs-xl);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--text-main);
+    margin-bottom: 0.1875rem;
+}
+
+.titleGroup p {
+    font-size: var(--fs-sm);
+    color: var(--text-light);
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+}
+
+/* Glassmorphism Base Card Override */
+.glassCard {
+    background: rgba(30, 41, 59, 0.45) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 0.75px solid var(--border-card) !important;
+    box-shadow: 0 6px 24px 0 rgba(0, 0, 0, 0.25) !important;
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+}
+
+.glassCard:hover {
+    border-color: var(--border-card) !important;
+    box-shadow: 0 9px 30px 0 rgba(0, 0, 0, 0.35) !important;
+}
+
+/* ==========================================================================
+   SELECTOR DE MES
+   ========================================================================== */
+.monthSelector {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-bottom: 0.375rem;
+}
+
+.monthDropdown {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.4125rem 0.75rem;
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    background: rgba(30, 41, 59, 0.4);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+}
+
+.monthDropdown:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--border-card);
+}
+
+.monthNavBtn {
+    width: 24px;
+    height: 24px;
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    background: rgba(30, 41, 59, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-light);
+    transition: var(--transition-smooth);
+}
+
+.monthNavBtn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+    border-color: var(--border-card);
+}
+
+/* ==========================================================================
+   RESUMEN SUPERIOR: 4 TARJETAS
+   ========================================================================== */
+.summaryGrid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 0.9375rem;
+    margin-bottom: 0.375rem;
+    align-items: stretch;
+}
+
+.summaryCard {
+    composes: glassCard;
+    padding: 1.0125rem 1.125rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    position: relative;
+}
+
+.summaryCardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.375rem;
+}
+
+.summaryCardTitle {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+/* Tarjeta principal: Resumen de mayo */
+.summaryCardMain {
+    /* composes summaryCard */
+}
+
+.summaryMainValues {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 0.5625rem;
+}
+
+.summarySublabel {
+    font-size: 8.25px;
+    color: var(--text-light);
+    margin-bottom: 0.1125rem;
+    font-weight: 500;
+}
+
+.summaryBigval {
+    font-size: var(--fs-md);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--text-main);
+}
+
+.summaryProgressTrack {
+    width: 100%;
+    height: 5.25px;
+    background: var(--border-card);
+    border-radius: 75px;
+    overflow: hidden;
+    margin-bottom: 0.3rem;
+}
+
+.summaryProgressFill {
+    height: 100%;
+    background-color: var(--color-primary);
+    border-radius: 75px;
+}
+
+.summaryPctLabel {
+    font-size: var(--fs-xs);
+    color: var(--text-light);
+}
+
+.pctBold {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* Icono flotante en las tarjetas chicas */
+.summaryIconBox {
+    position: absolute;
+    top: 0.9375rem;
+    right: 0.9375rem;
+    width: 31.5px;
+    height: 31.5px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.summaryHighlightVal {
+    font-size: var(--fs-lg);
+    font-weight: 800;
+    letter-spacing: -0.0225em;
+    margin-top: auto;
+}
+
+.summaryHighlightVal.success { color: var(--color-success); }
+.summaryHighlightVal.neutral { color: var(--text-main); }
+
+.summarySubPct {
+    font-size: var(--fs-xs);
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   GRID PRINCIPAL: CATEGORÍAS + TRANSACCIONES
+   ========================================================================== */
+.budgetMainGrid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 1.125rem;
+    margin-bottom: 0.375rem;
+    align-items: start;
+}
+
+.categoriesCard {
+    composes: glassCard;
+    padding: 1.125rem 0 0 0;
+    overflow: hidden;
+}
+
+.categoriesCard .widgetHeader {
+    padding: 0 1.125rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.9375rem;
+}
+
+.widgetTitle {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.0075em;
+}
+
+.widgetLink {
+    font-size: var(--fs-xs);
+    color: var(--color-primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.widgetLink:hover { text-decoration: underline; }
+
+/* ==========================================================================
+   TABLA DE CATEGORÍAS
+   ========================================================================== */
+.catTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.catTable th {
+    padding: 0.4875rem 1.125rem;
+    font-size: 8.25px;
+    font-weight: 600;
+    color: var(--text-light);
+    border-bottom: 0.75px solid var(--border-card);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.catTable td {
+    padding: 0.75rem 1.125rem;
+    border-bottom: 0.75px solid rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+    font-size: var(--fs-sm);
+}
+
+.catTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.catTable tbody tr:hover td {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Celda categoría: icono + nombre */
+.catCell {
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+}
+
+.catIconCircle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.catName {
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+}
+
+/* Presupuestado */
+.catBudget {
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+}
+
+/* Barra de progreso dentro de la tabla */
+.catProgressCell {
+    width: 75px;
+    padding-right: 0.375rem !important;
+}
+
+.catProgressTrack {
+    width: 75px;
+    height: 4.5px;
+    background-color: rgba(255, 255, 255, 0.10);
+    border-radius: 75px;
+    overflow: hidden;
+}
+
+.catProgressFill {
+    height: 100%;
+    border-radius: 75px;
+    transition: width 0.4s ease;
+}
+
+/* Gastado */
+.catSpent {
+    font-weight: 600;
+    color: var(--text-main);
+    font-size: var(--fs-xs);
+    white-space: nowrap;
+}
+
+.catPct {
+    color: var(--text-light);
+    font-size: 8.25px;
+    font-weight: 500;
+    margin-top: 1.5px;
+}
+
+.catPct.overspent {
+    color: var(--color-danger);
+    font-weight: 700;
+}
+
+/* Disponible */
+.catAvailable {
+    font-weight: 700;
+    font-size: var(--fs-xs);
+    white-space: nowrap;
+}
+
+.catAvailable.positive { color: var(--color-success); }
+.catAvailable.negative { color: var(--color-danger); }
+
+/* Flecha de fila */
+.catArrow {
+    text-align: right;
+    cursor: pointer;
+    opacity: 0.4;
+    transition: var(--transition-smooth);
+}
+
+.catTable tbody tr:hover .catArrow {
+    opacity: 1;
+}
+
+/* Fila "Agregar categoría" */
+.addCatRow {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.825rem 1.125rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+    border-top: 0.75px solid var(--border-card);
+    transition: var(--transition-smooth);
+    background: rgba(30, 41, 59, 0.2);
+}
+
+.addCatRow:hover {
+    background-color: rgba(10, 82, 245, 0.1);
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   TRANSACCIONES RECIENTES (columna derecha)
+   ========================================================================== */
+.recentTxnTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0.75rem;
+}
+
+.recentTxnTable th {
+    font-size: 8.25px;
+    font-weight: 600;
+    color: var(--text-light);
+    padding: 0.375rem 0.375rem 0.5625rem;
+    border-bottom: 0.75px solid var(--border-card);
+    text-align: left;
+}
+
+.recentTxnTable td {
+    padding: 0.6rem 0.375rem;
+    border-bottom: 0.75px solid rgba(255, 255, 255, 0.05);
+    font-size: var(--fs-xs);
+    vertical-align: middle;
+}
+
+.recentTxnTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.rtxnDate {
+    color: var(--text-light);
+    white-space: nowrap;
+    font-size: 8.25px !important;
+}
+
+.rtxnCell {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
+}
+
+.rtxnIcon {
+    width: 21px;
+    height: 21px;
+    min-width: 21px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.rtxnBadge {
+    display: inline-flex;
+    padding: 0.15rem 0.4125rem;
+    border-radius: 75px;
+    font-size: 8.25px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.rtxnAmount {
+    text-align: right;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.rtxnAmount.minus { color: var(--color-danger); }
+.rtxnAmount.plus  { color: var(--color-success); }
+
+/* Botón "Ver todas las transacciones" */
+.verTodasBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    width: 100%;
+    padding: 0.6rem;
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer;
+    background: rgba(30, 41, 59, 0.2);
+    transition: var(--transition-smooth);
+    margin-top: 0.1875rem;
+}
+
+.verTodasBtn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+/* ==========================================================================
+   BANNER CONSEJO
+   ========================================================================== */
+.tipBanner {
+    composes: glassCard;
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+    padding: 0.75rem 1.125rem;
+    font-size: var(--fs-xs);
+    color: var(--text-light);
+}
+
+/* ==========================================================================
+   FORMULARIO DEL MODAL
+   ========================================================================== */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9375rem;
+    margin-top: 0.375rem;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3375rem;
+}
+
+.formGroup label {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.input {
+    width: 100%;
+    padding: 0.5625rem 0.75rem;
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-sm);
+    background: rgba(15, 23, 42, 0.6);
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+}
+
+.input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2.25px rgba(10, 82, 245, 0.15);
+}
+
+.colorPresets {
+    display: flex;
+    gap: 0.5625rem;
+    flex-wrap: wrap;
+    margin-top: 0.1875rem;
+}
+
+.colorOption {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.colorOption:hover {
+    transform: scale(1.1);
+}
+
+.colorOptionActive {
+    border-color: var(--text-main);
+    box-shadow: 0 0 7.5px rgba(255, 255, 255, 0.5);
+}
+
+.formActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5625rem;
+    margin-top: 0.5625rem;
+}
+
+/* ==========================================================================
+   RESPONSIVIDAD
+   ========================================================================== */
+@media (max-width: 768px) {
+    .summaryGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .budgetMainGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .summaryGrid {
+        grid-template-columns: 1fr;
+    }
+    
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    
+    .headerActions {
+        width: 100%;
+    }
+    
+    .headerActions button {
+        flex: 1;
+    }
+
+    .catTable th:nth-child(3),
+    .catTable td:nth-child(3) {
+        display: none; /* Ocultar barra de progreso intermedia en pantallas chicas */
+    }
+}
+
+/* ==========================================================================
+   Rediseño BUDGET HERO CARD
+   ========================================================================== */
+.budgetHeroCard {
+    border-radius: var(--radius-md);
+    padding: 1.3125rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    color: white;
+    border: none;
+    transition: background 0.5s ease;
+    box-shadow: 0 6px 24px 0 rgba(0, 0, 0, 0.25);
+}
+
+.heroNormal {
+    background: linear-gradient(135deg, #0a3fa8 0%, #0d2b6e 100%);
+}
+
+.heroWarning {
+    background: linear-gradient(135deg, #d97706 0%, #78350f 100%);
+}
+
+.heroDanger {
+    background: linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%);
+}
+
+.heroContent {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.heroHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.8625rem;
+}
+
+.heroLabel {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.0375em;
+    text-shadow: 0 0.75px 2.25px rgba(0, 0, 0, 0.3);
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+}
+
+.visibilityButton {
+    background: none;
+    border: none;
+    padding: 3px;
+    color: rgba(255, 255, 255, 0.75);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, transform 0.1s ease;
+    border-radius: var(--radius-sm);
+    outline: none;
+}
+
+.visibilityButton:hover {
+    color: white;
+}
+
+.visibilityButton:active {
+    transform: scale(0.95);
+}
+
+.pctPill {
+    font-size: 8.25px;
+    font-weight: 700;
+    color: white;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 0.1875rem 0.4875rem;
+    border-radius: 75px;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    text-shadow: 0 0.75px 1.5px rgba(0, 0, 0, 0.2);
+}
+
+.valuesContainer {
+    display: flex;
+    align-items: center;
+    gap: 1.125rem;
+    margin: 0.1875rem 0 0.9375rem 0;
+}
+
+.valueGroupMain {
+    display: flex;
+    flex-direction: column;
+    flex: 1.2;
+}
+
+.valueGroupSec {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    opacity: 0.75;
+}
+
+.valueDivider {
+    width: 0.75px;
+    height: 1.3125rem;
+    background-color: rgba(255, 255, 255, 0.2);
+    align-self: center;
+}
+
+.valueLabel {
+    font-size: 8.25px;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 0.1125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.015em;
+}
+
+.valueText {
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.015em;
+    text-shadow: 0 0.75px 2.25px rgba(0, 0, 0, 0.3);
+}
+
+.valueGroupMain .valueText {
+    font-size: clamp(1.0125rem, 1.35vw, 1.35rem);
+}
+
+.valueGroupSec .valueText {
+    font-size: clamp(0.7875rem, 0.9375vw, 0.9375rem);
+}
+
+.barContext {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 0.375rem;
+}
+
+.anchorRow {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 0.2625rem;
+    padding: 0 1.5px;
+}
+
+.heroProgressBar {
+    box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.15);
+}
+
+.infoRow {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 0.375rem;
+    padding: 0 1.5px;
+    text-shadow: 0 0.75px 1.5px rgba(0, 0, 0, 0.2);
+}
+
+.pulse {
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+.heroSkeletonLabel {
+    height: 10.5px;
+    width: 60px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+}
+
+.heroSkeletonValue {
+    height: 24px;
+    width: 105px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 4.5px;
+    margin-bottom: 6px;
+    margin-top: 3px;
+}
+
+.heroSkeletonTrend {
+    height: 9px;
+    width: 82.5px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+}
+
+.emptyState {
+    padding: 2rem;
+    text-align: center;
+    color: #94a3b8;
+}
+
+.catIcon {
+    font-size: 15px;
+}
+
+.rtxnIconSpan {
+    font-size: 13px;
+}
+
+

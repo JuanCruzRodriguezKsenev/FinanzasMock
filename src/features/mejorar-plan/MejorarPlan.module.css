@@ -1,0 +1,559 @@
+.darkThemeContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+    color: var(--text-main);
+    background-color: var(--bg-app);
+    margin: -2.25rem;
+    padding: 2.25rem;
+    min-height: 100vh;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.125rem;
+}
+
+.greeting {
+    font-size: var(--fs-xl);
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.015em;
+    margin-bottom: 0.1875rem;
+}
+
+.subtitle {
+    font-size: var(--fs-sm);
+    color: var(--text-light);
+}
+
+/* Layout */
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 210px;
+    gap: 1.125rem;
+    align-items: start;
+}
+
+.leftCol {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+}
+
+.rightCol {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+}
+
+/* Hero Banner */
+.heroBanner {
+    background: linear-gradient(135deg, var(--border-card) 0%, var(--bg-sidebar) 100%);
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.0125rem 1.3125rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.125rem;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+}
+
+.heroLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.heroIcon {
+    width: 34.5px;
+    height: 34.5px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0a52f5, #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.heroTitle {
+    font-size: var(--fs-base);
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 0.15rem;
+}
+
+.heroDesc {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.heroBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3375rem 0.75rem;
+    background-color: var(--color-success-light);
+    border: 0.75px solid var(--color-success);
+    border-radius: 75px;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-success-text);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Billing Toggle */
+.billingToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6375rem;
+    margin-bottom: 1.125rem;
+}
+
+.billingLabel {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-light);
+    transition: var(--transition-smooth);
+}
+
+.billingLabelActive {
+    color: var(--text-main);
+}
+
+.toggleSwitch {
+    position: relative;
+    width: 34.5px;
+    height: 19.5px;
+    flex-shrink: 0;
+}
+
+.toggleSwitch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.toggleTrack {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: var(--color-primary);
+    border-radius: 75px;
+    transition: var(--transition-smooth);
+}
+
+.toggleTrack::before {
+    content: '';
+    position: absolute;
+    height: 15px;
+    width: 15px;
+    left: 2.25px;
+    bottom: 2.25px;
+    background-color: white;
+    border-radius: 50%;
+    transition: var(--transition-smooth);
+    box-shadow: 0 0.75px 2.25px rgba(0, 0, 0, 0.15);
+    transform: translateX(15px);
+}
+
+.toggleSwitch input:not(:checked) + .toggleTrack::before {
+    transform: translateX(0px);
+}
+
+.savingsBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.45rem;
+    background-color: var(--color-success-light);
+    border-radius: 75px;
+    font-size: 8.25px;
+    font-weight: 700;
+    color: var(--color-success-text);
+}
+
+/* Cards Grid */
+.cardsGrid {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr 1fr;
+    gap: 0.75rem;
+    align-items: start;
+}
+
+.planCard {
+    background-color: var(--bg-card);
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.3125rem 1.125rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+.planCard:hover {
+    box-shadow: 0 6px 22.5px rgba(0, 0, 0, 0.35);
+    transform: translateY(-1.5px);
+    border-color: var(--border-card);
+}
+
+.planCardFeatured {
+    border: 1.5px solid var(--color-primary);
+    box-shadow: 0 6px 18px rgba(10, 82, 245, 0.25);
+    padding-top: 2.0625rem;
+}
+
+.planCardFeatured:hover {
+    box-shadow: 0 9px 24px rgba(10, 82, 245, 0.35);
+    transform: translateY(-1.5px);
+}
+
+.popularBadge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--color-primary);
+    color: white;
+    text-align: center;
+    font-size: 8.25px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.3375rem 0;
+    border-radius: calc(var(--radius-md) - 1.5px) calc(var(--radius-md) - 1.5px) 0 0;
+}
+
+.planName {
+    font-size: var(--fs-md);
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 0.2625rem;
+}
+
+.planNamePro {
+    color: var(--color-primary);
+}
+
+.planTagline {
+    font-size: var(--fs-xs);
+    color: var(--text-light);
+    line-height: 1.4;
+    margin-bottom: 0.9375rem;
+    min-height: 2.1em;
+}
+
+.priceRow {
+    display: flex;
+    align-items: baseline;
+    gap: 0.2625rem;
+    margin-bottom: 0.225rem;
+}
+
+.price {
+    font-size: clamp(1.35rem, 1.875vw, 1.6875rem);
+    font-weight: 900;
+    letter-spacing: -0.0225em;
+    color: var(--text-main);
+}
+
+.priceUnit {
+    font-size: var(--fs-xs);
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.billingNote {
+    font-size: var(--fs-xs);
+    color: var(--text-light);
+    margin-bottom: 1.125rem;
+    min-height: 1.05em;
+}
+
+/* Plan buttons */
+.planBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.5625rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    margin-bottom: 1.125rem;
+    border: none;
+}
+
+.planBtnCurrent {
+    background-color: var(--border-card);
+    border: 0.75px solid var(--border-card);
+    color: var(--text-light);
+    cursor: default;
+}
+
+.planBtnPrimary {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.planBtnPrimary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.planBtnOutline {
+    background-color: var(--border-card);
+    border: 1.125px solid var(--border-card);
+    color: var(--text-main);
+}
+
+.planBtnOutline:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background-color: rgba(10, 82, 245, 0.1);
+}
+
+/* Features */
+.featuresLabel {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 0.6375rem;
+}
+
+.featuresList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4875rem;
+}
+
+.featureItem {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.featureCheck {
+    color: var(--color-success);
+    flex-shrink: 0;
+}
+
+/* Guarantee Banner */
+.guaranteeBanner {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.825rem 1.125rem;
+    background-color: var(--bg-card);
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.guaranteeIcon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: rgba(16, 185, 129, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.guaranteeTitle {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.1125rem;
+}
+
+.guaranteeDesc {
+    font-size: var(--fs-xs);
+    color: var(--text-light);
+    line-height: 1.4;
+}
+
+/* Widget Card */
+.widgetCard {
+    background-color: var(--bg-card);
+    border: 0.75px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1.125rem;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+}
+
+.widgetTitle {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    letter-spacing: -0.0075em;
+    color: var(--text-main);
+    margin-bottom: 0.9375rem;
+}
+
+/* Benefits list */
+.benefitsList {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.benefitItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6375rem;
+    padding: 0.675rem 0;
+    border-bottom: 0.75px solid var(--border-subtle);
+}
+
+.benefitItem:last-child {
+    border-bottom: none;
+}
+
+.benefitIcon {
+    width: 27px;
+    height: 27px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.benefitBody {
+    min-width: 0;
+}
+
+.benefitTitle {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.15rem;
+}
+
+.benefitDesc {
+    font-size: var(--fs-xs);
+    color: var(--text-light);
+    line-height: 1.4;
+}
+
+/* FAQ panel */
+.faqList {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.faqItem {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 0.75px solid var(--border-subtle);
+    padding: 0.675rem 0;
+}
+
+.faqItem:last-child {
+    border-bottom: none;
+}
+
+.faqHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.375rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.faqHeader:hover .faqQuestion {
+    color: var(--color-primary);
+}
+
+.faqQuestion {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+}
+
+.faqChevron {
+    color: var(--text-light);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.faqChevronOpen {
+    transform: rotate(90deg);
+}
+
+.faqAnswer {
+    font-size: var(--fs-xs);
+    color: var(--text-light);
+    line-height: 1.5;
+    padding-top: 0.375rem;
+    animation: slideDown 0.2s ease-out;
+}
+
+.faqLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.225rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+    margin-top: 0.75rem;
+}
+
+.faqLink:hover {
+    text-decoration: underline;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-3.75px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 825px) {
+    .cardsGrid {
+        grid-template-columns: 1fr;
+        gap: 1.125rem;
+    }
+    .planCardFeatured {
+        padding-top: 1.3125rem;
+    }
+    .popularBadge {
+        display: none; /* Hide top badge on mobile stacked views to fit */
+    }
+}
+
+@media (max-width: 768px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .darkThemeContainer {
+        margin: -1.125rem;
+        padding: 1.125rem;
+    }
+    .heroBanner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+}
