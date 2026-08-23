@@ -1,3 +1,34 @@
+.logoThemeWrapper {
+  position: relative;
+  width: var(--logo-size, 28px);
+  height: var(--logo-size, 28px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .logoImg {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+}
+
+.logoImgLight {
+  display: block;
+}
+
+.logoImgDark {
+  display: none;
+}
+
+:global([data-theme="dark"]) .logoImgLight {
+  display: none;
+}
+
+:global([data-theme="dark"]) .logoImgDark {
+  display: block;
+}
+
+:global([data-theme="dark"]) .logoImg[src*="bbva"] {
+  filter: brightness(0) invert(1) !important;
 }

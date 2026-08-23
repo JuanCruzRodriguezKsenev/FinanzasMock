@@ -8,8 +8,11 @@ import { Button } from '@/shared/ui/forms/Button/Button'
 import type { NewSubscription, SubscriptionCategory, BillingCycle, SubscriptionWithStats } from '../types'
 import { getLogoConfig, LOGO_MAP } from '../utils/logoMap'
 import { SubscriptionIcon } from './SubscriptionIcon'
-import { getBrandMetadata, BrandMetadata } from '@/shared/services/brand.service'
+import { getBrandMetadata, BrandMetadata, searchBrands } from '@/shared/services/brand.service'
 import styles from './AddSubscriptionModal.module.css'
+import countriesData from '@/shared/db/countries.json'
+
+
 
 interface AddSubscriptionModalProps {
   open: boolean
@@ -108,6 +111,62 @@ export function AddSubscriptionModal({
   const [isSearching, setIsSearching] = useState(false)
   const [brandDetails, setBrandDetails] = useState<BrandMetadata | null>(null)
   const [activeBrandTab, setActiveBrandTab] = useState<'info' | 'colors' | 'context' | 'products'>('info')
+  const [isOnlineResults, setIsOnlineResults] = useState(false)
+  const [selectedCountry, setSelectedCountry] = useState<any>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const savedCode = localStorage.getItem('finanzas-mock-search-country-code')
+        if (savedCode) {
+          const found = countriesData.find(c => c.code === savedCode)
+          if (found) return found
+        }
+      } catch (e) {
+        // Ignore
+      }
+    }
+    return countriesData[0] // Default is Argentina
+  })
+
+  // Pre-select country based on timezone if no explicit preference is saved
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const savedCode = localStorage.getItem('finanzas-mock-search-country-code')
+        if (savedCode) return // Keep persisted preference
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone.toLowerCase()
+      let defaultCountryCode = 'AR' // Default fallback
+      if (tz.includes('sao_paulo') || tz.includes('manaus') || tz.includes('recife') || tz.includes('brazil')) {
+        defaultCountryCode = 'BR'
+      } else if (tz.includes('madrid') || tz.includes('iberia') || tz.includes('europe/')) {
+        if (tz.includes('madrid')) defaultCountryCode = 'ES'
+      } else if (tz.includes('mexico')) {
+        defaultCountryCode = 'MX'
+      } else if (tz.includes('bogota') || tz.includes('colombia')) {
+        defaultCountryCode = 'CO'
+      } else if (tz.includes('santiago') || tz.includes('chile')) {
+        defaultCountryCode = 'CL'
+      } else if (tz.includes('new_york') || tz.includes('los_angeles') || tz.includes('chicago') || tz.includes('america/')) {
+        if (tz.includes('new_york') || tz.includes('los_angeles') || tz.includes('chicago')) {
+          defaultCountryCode = 'US'
+        }
+      }
+      
+      const found = countriesData.find(c => c.code === defaultCountryCode)
+      if (found) {
+        setSelectedCountry(found)
+      }
+    } catch (e) {
+      // Ignore
+    }
+  }, [])
+
+
 
   const suggestionsRef = useRef<HTMLDivElement>(null)
   const searchInputRef = useRef<HTMLInputElement>(null)
@@ -118,6 +177,8 @@ export function AddSubscriptionModal({
 
   // Autocomplete filtering
   useEffect(() => {
+    if (isOnlineResults) return
+
     if (!searchTerm.trim()) {
       setSuggestions([])
       setHighlightedIndex(-1)
@@ -147,7 +208,7 @@ export function AddSubscriptionModal({
 
     setSuggestions(nextSuggestions)
     setHighlightedIndex(0)
-  }, [searchTerm])
+  }, [searchTerm, isOnlineResults])
 
   // Click outside to close dropdown
   useEffect(() => {
@@ -169,17 +230,27 @@ export function AddSubscriptionModal({
     setIsSearching(true)
     setShowSuggestions(false)
     setSearchTerm('')
+    setIsOnlineResults(false)
     try {
       const data = await getBrandMetadata(brand.domain || brand.name)
       if (data) {
+        const lightLogo = data.logos?.find(l => l.theme === 'light')
+        const darkLogo = data.logos?.find(l => l.theme === 'dark')
+        let defaultLogoKey = data.logoUrl
+
+        if (lightLogo && darkLogo) {
+          defaultLogoKey = `${lightLogo.src}|${darkLogo.src}`
+        }
+
         setForm((f) => ({
           ...f,
           name: data.name,
-          logoKey: data.logoUrl,
+          logoKey: defaultLogoKey,
           color: data.primaryColor,
           category: (brand.category || f.category) as SubscriptionCategory,
         }))
         setBrandDetails(data)
+
       } else {
         setForm((f) => ({
           ...f,
@@ -199,19 +270,58 @@ export function AddSubscriptionModal({
 
   async function selectSearchOnline(query: string) {
     setIsSearching(true)
-    setShowSuggestions(false)
     try {
-      const data = await getBrandMetadata(query)
-      if (data) {
-        setForm((f) => ({
-          ...f,
-          name: data.name,
-          logoKey: data.logoUrl,
-          color: data.primaryColor,
-        }))
-        setBrandDetails(data)
+      const hasSpaces = query.trim().includes(' ')
+      const [results, directMatch] = await Promise.all([
+        searchBrands(query, selectedCountry.name, selectedCountry.tld),
+        hasSpaces ? Promise.resolve(null) : getBrandMetadata(query).catch(() => null)
+      ])
+
+
+      const nextSuggestions: any[] = []
+
+      // 1. If there's a direct domain match, put it first (preserves previous behavior for bbva -> bbva.com)
+      if (directMatch && directMatch.name) {
+        nextSuggestions.push({
+          name: directMatch.name,
+          domain: directMatch.domain,
+          logoKey: directMatch.logoUrl,
+          color: directMatch.primaryColor,
+        })
+      }
+
+      // 2. Add search results, avoiding duplicates with the direct match
+      if (results && results.length > 0) {
+        results.forEach(r => {
+          const isDuplicate = directMatch && (
+            r.domain.toLowerCase() === directMatch.domain.toLowerCase() ||
+            r.name.toLowerCase() === directMatch.name.toLowerCase()
+          )
+          if (!isDuplicate) {
+            nextSuggestions.push({
+              name: r.name,
+              domain: r.domain,
+              logoKey: r.logoKey,
+              color: '#6B7280', // Default color, will be updated on selection
+            })
+          }
+        })
+      }
+
+      if (nextSuggestions.length > 0) {
+        // Also add the custom option just in case
+        nextSuggestions.push({
+          type: 'custom',
+          name: `✏️ Crear personalizada: "${query}"`,
+          query: query,
+        })
+
+        setIsOnlineResults(true)
+        setSuggestions(nextSuggestions)
+        setHighlightedIndex(0)
+        setShowSuggestions(true)
       } else {
-        // Fallback to custom
+        // Fallback directly to custom if no results found
         setForm((f) => ({
           ...f,
           name: query,
@@ -219,14 +329,17 @@ export function AddSubscriptionModal({
           color: CUSTOM_COLORS[0],
         }))
         setBrandDetails(null)
+        setShowSuggestions(false)
+        setIsOnlineResults(false)
+        setSearchTerm('')
       }
-      setSearchTerm('')
     } catch (e) {
       console.error(e)
     } finally {
       setIsSearching(false)
     }
   }
+
 
   // Load brand details if we are editing an existing brand on mount
   useEffect(() => {
@@ -235,15 +348,20 @@ export function AddSubscriptionModal({
       if (isBrandLogo) {
         let domain = ''
         try {
-          if (editingData.logoKey.includes('logo.clearbit.com/')) {
-            domain = editingData.logoKey.split('logo.clearbit.com/')[1]
+          const cleanKey = editingData.logoKey.includes('|') 
+            ? editingData.logoKey.split('|')[0] 
+            : editingData.logoKey;
+
+          if (cleanKey.includes('logo.clearbit.com/')) {
+            domain = cleanKey.split('logo.clearbit.com/')[1]
           } else {
-            const url = new URL(editingData.logoKey)
+            const url = new URL(cleanKey)
             domain = url.hostname
           }
         } catch (e) {
           domain = editingData.name.toLowerCase().replace(/\s+/g, '') + '.com'
         }
+
         
         if (domain) {
           getBrandMetadata(domain)
@@ -266,6 +384,7 @@ export function AddSubscriptionModal({
     setBrandDetails(null)
     setSearchTerm('')
     setShowSuggestions(false)
+    setIsOnlineResults(false)
   }
 
   function handleSuggestionSelect(index: number) {
@@ -359,20 +478,49 @@ export function AddSubscriptionModal({
         <div className={styles.leftCol}>
           <div className={styles.searchContainer}>
             <span className={styles.fieldLabel}>Buscador de marca o servicio</span>
-            <input
-              ref={searchInputRef}
-              type="text"
-              className={styles.searchInput}
-              placeholder="Escribe Netflix, Spotify, Gimnasio..."
-              value={searchTerm}
-              onChange={(e) => {
-                setSearchTerm(e.target.value)
-                setShowSuggestions(true)
-              }}
-              onFocus={() => setShowSuggestions(true)}
-              onKeyDown={handleKeyDown}
-              disabled={isSearching}
-            />
+            <div className={styles.searchRow}>
+              <select
+                className={styles.countrySelect}
+                value={selectedCountry.code}
+                onChange={(e) => {
+                  const found = countriesData.find(c => c.code === e.target.value)
+                  if (found) {
+                    setSelectedCountry(found)
+                    try {
+                      localStorage.setItem('finanzas-mock-search-country-code', found.code)
+                    } catch (err) {
+                      // Ignore
+                    }
+                  }
+                }}
+                disabled={isSearching}
+
+              >
+                {countriesData.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+              <input
+                ref={searchInputRef}
+                type="text"
+                className={styles.searchInput}
+                placeholder="Escribe Netflix, Spotify, Gimnasio..."
+                value={searchTerm}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value)
+                  setIsOnlineResults(false)
+                  setShowSuggestions(true)
+                }}
+                onFocus={() => setShowSuggestions(true)}
+                onKeyDown={handleKeyDown}
+                disabled={isSearching}
+              />
+            </div>
+            <span className={styles.searchHelperText}>
+              ¿No encuentras la empresa? Ingresa su URL completa (ej. <code>https://www.netflix.com</code>) y la buscaremos por ti.
+            </span>
 
             {showSuggestions && suggestions.length > 0 && (
               <div ref={suggestionsRef} className={styles.suggestionsMenu}>
@@ -388,21 +536,32 @@ export function AddSubscriptionModal({
                     >
                       {!sugg.type ? (
                         <>
-                          <img
-                            src={sugg.logoKey}
-                            alt=""
-                            width={16}
-                            height={16}
-                            className={styles.suggestionLogo}
-                            onError={(e) => {
-                              ;(e.target as HTMLElement).style.display = 'none'
-                            }}
-                          />
-                          <span>{sugg.name} ({sugg.domain})</span>
+                          {!sugg.logoKey ? (
+                            <span style={{ marginRight: '8px' }}>🌐</span>
+                          ) : (
+                            <img
+
+                              src={sugg.logoKey}
+                              alt=""
+                              width={16}
+                              height={16}
+                              className={styles.suggestionLogo}
+                              onError={(e) => {
+                                ;(e.target as HTMLElement).style.display = 'none'
+                              }}
+                            />
+                          )}
+                          <span>
+                            {sugg.name.toLowerCase() === sugg.domain.toLowerCase()
+                              ? sugg.domain
+                              : `${sugg.name} (${sugg.domain})`}
+                          </span>
                         </>
+
                       ) : (
                         <span>{sugg.name}</span>
                       )}
+
                     </button>
                   )
                 })}
@@ -558,6 +717,86 @@ export function AddSubscriptionModal({
                       )
                     })}
                   </div>
+
+                  {/* Selector de Logotipos e Icono Genérico integrado en la pestaña de Identidad */}
+                  {brandDetails.logos && brandDetails.logos.length > 0 && (
+                    <div className={styles.logoPickerSection}>
+                      <p className={`${styles.detailDesc} ${styles.boldHeading}`}>
+                        Icono / Logo de la Suscripción:
+                      </p>
+                      <div className={styles.logoPickerGrid}>
+                        {/* 1. Opción Automático por Tema (si hay variantes claras y oscuras) */}
+                        {(() => {
+                          const lightLogo = brandDetails.logos.find(l => l.theme === 'light')
+                          const darkLogo = brandDetails.logos.find(l => l.theme === 'dark')
+                          if (lightLogo && darkLogo && brandDetails.logos.length > 1) {
+                            const combinedKey = `${lightLogo.src}|${darkLogo.src}`
+                            const isSelected = form.logoKey === combinedKey
+                            return (
+                              <button
+                                type="button"
+                                className={`${styles.logoPickerBtn} ${isSelected ? styles.logoPickerBtnActive : ''}`}
+                                onClick={() => setForm((f) => ({ ...f, logoKey: combinedKey }))}
+                                title="Automático: Cambia según el tema claro u oscuro"
+                              >
+                                <div className={styles.logoPickerIconWrapper}>
+                                  <span style={{ fontSize: '14px', marginBottom: '2px' }}>🌓</span>
+                                  <span style={{ fontSize: '10px', fontWeight: 'bold' }}>Auto</span>
+                                </div>
+                              </button>
+                            )
+                          }
+                          return null
+                        })()}
+
+                        {/* 2. Logotipos resueltos por las APIs Ilimitadas */}
+                        {brandDetails.logos.map((logo, index) => {
+                          const isSelected = form.logoKey === logo.src
+                          return (
+                            <button
+                              key={index}
+                              type="button"
+                              className={`${styles.logoPickerBtn} ${isSelected ? styles.logoPickerBtnActive : ''}`}
+                              onClick={() => setForm((f) => ({ ...f, logoKey: logo.src }))}
+                              title={`Variante ${logo.type} (${logo.theme})`}
+                            >
+                              <img
+                                src={logo.src}
+                                alt=""
+                                width={24}
+                                height={24}
+                                className={styles.logoPickerImg}
+                                onError={(e) => {
+                                  ;(e.target as HTMLElement).style.display = 'none'
+                                }}
+                              />
+                              <span className={styles.logoPickerBadge}>
+                                {logo.theme === 'dark' ? '🌙' : '☀️'}
+                              </span>
+                            </button>
+                          )
+                        })}
+
+                        {/* 3. Opción de Icono Genérico (Checkmark / Globo) del Sistema */}
+                        {(() => {
+                          const isSelected = form.logoKey === 'default'
+                          return (
+                            <button
+                              type="button"
+                              className={`${styles.logoPickerBtn} ${isSelected ? styles.logoPickerBtnActive : ''}`}
+                              onClick={() => setForm((f) => ({ ...f, logoKey: 'default' }))}
+                              title="Usar Icono Genérico"
+                            >
+                              <div className={styles.logoPickerIconWrapper}>
+                                <span style={{ fontSize: '14px', marginBottom: '2px' }}>🌐</span>
+                                <span style={{ fontSize: '10px', fontWeight: 'bold' }}>Genérico</span>
+                              </div>
+                            </button>
+                          )
+                        })()}
+                      </div>
+                    </div>
+                  )}
 
                   {(brandDetails.brandVoice?.attributes || brandDetails.brandStyle?.attributes) && (
                     <div className={`${styles.voiceStyleGrid} ${styles.voiceStyleGridDetails}`}>

@@ -18,6 +18,7 @@ export function MetricsVisibilityProvider({ children }: { children: React.ReactN
     useEffect(() => {
         const stored = localStorage.getItem('metrics-balances-visible');
         if (stored !== null) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setIsContentVisible(stored === 'true');
         }
     }, []);

@@ -34,7 +34,7 @@ const NewSubscriptionSchema = z.object({
   logoKey: z.string().min(1).max(1000),
   price: z.number().positive().max(99_999),
   billingCycle: z.enum(['monthly', 'yearly']),
-  color: z.string().regex(/^#[0-9A-Fa-f]{3,6}$/),
+  color: z.string().regex(/^#[0-9A-Fa-f]{3,8}$/),
   category: z.enum(['design', 'productivity', 'entertainment', 'fitness', 'security', 'storage', 'other']),
 })
 

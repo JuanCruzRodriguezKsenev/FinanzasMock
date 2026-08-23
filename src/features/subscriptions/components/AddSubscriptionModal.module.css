@@ -683,4 +683,117 @@
   opacity: 0.6;
 }
 
+.searchRow {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.countrySelect {
+  padding: 0.5rem;
+  background-color: var(--border-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--text-color);
+  max-width: 140px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.15s ease;
+}
+
+.countrySelect:hover {
+  border-color: var(--text-muted);
+  background-color: var(--border-subtle);
+}
+
+.countrySelect:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.searchHelperText {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+.searchHelperText code {
+  background-color: var(--border-subtle);
+  padding: 1px 3px;
+  border-radius: 3px;
+  font-family: monospace;
+}
+
+.logoPickerGrid {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.logoPickerBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border-color);
+  background-color: var(--background-elevated, rgba(255,255,255,0.05));
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 4px;
+}
+
+.logoPickerBtn:hover {
+  border-color: var(--text-muted);
+  transform: translateY(-1px);
+}
+
+.logoPickerBtnActive {
+  border-color: var(--color-primary, #3b82f6);
+  background-color: rgba(59, 130, 246, 0.1);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.logoPickerImg {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.logoPickerBadge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  font-size: 10px;
+  background-color: var(--background-default, #18181b);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.logoPickerIconWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-color);
+}
+
+.logoPickerSection {
+  margin-top: 1.5rem;
+  border-top: 1px dashed var(--border-card, rgba(148, 163, 184, 0.12));
+  padding-top: 1.25rem;
+}
+
+
 
